@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>每日信息参考｜2026.12.26：AI投资下半场、存储周期预警与AI4Science破局</title>
+<title>AI投资下半场、存储寒冬预警与AI生物学破局｜12.26参考</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -23,62 +23,73 @@
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
     line-height: 1.7;
   }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 28px 20px 64px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 18px 60px; }
   header.hero {
     background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
     color: #fff;
     border-radius: 14px;
-    padding: 28px 30px;
-    margin-bottom: 24px;
+    padding: 24px 26px;
+    margin-bottom: 18px;
   }
-  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .date-pill { font-size: 13px; color: #93c5fd; letter-spacing: 0.8px; font-weight: 600; }
-  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .date-pill { font-size: 12.5px; color: #93c5fd; letter-spacing: 0.6px; font-weight: 600; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .btn {
-    border: 0; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600;
-    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    border: 0; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
   }
   .btn-primary { background: #3b82f6; color: #fff; }
   .btn-primary:hover { background: #2563eb; }
   .btn-ghost { background: rgba(255,255,255,0.12); color: #e2e8f0; }
   .btn-ghost:hover { background: rgba(255,255,255,0.22); }
-  header.hero h1 { margin: 12px 0 8px; font-size: 24px; line-height: 1.35; }
-  header.hero p.sub { margin: 0; color: #cbd5e1; font-size: 14.5px; }
-  .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  header.hero h1 { margin: 12px 0 8px; font-size: 22px; line-height: 1.38; }
+  header.hero p.sub { margin: 0; color: #cbd5e1; font-size: 14px; }
+  .takeaways {
+    background: #ffffff; border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 18px;
+  }
+  .tk-title { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+  .takeaways ul { margin: 0; padding-left: 18px; color: var(--ink); font-size: 14px; }
+  .takeaways li { margin-bottom: 4px; }
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
   .pill {
     background: var(--card); border: 1px solid var(--border); color: var(--body);
-    text-decoration: none; font-size: 13px; padding: 5px 12px; border-radius: 999px;
+    text-decoration: none; font-size: 12.5px; padding: 5px 11px; border-radius: 999px;
   }
   .pill:hover { border-color: var(--accent); color: var(--accent); }
   h2.sec-title {
-    font-size: 18px; margin: 30px 0 14px; padding-bottom: 8px;
+    font-size: 17.5px; margin: 26px 0 12px; padding-bottom: 7px;
     border-bottom: 2px solid var(--accent); color: var(--ink);
   }
   .card {
     background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-    padding: 18px 20px; margin-bottom: 14px;
+    padding: 16px 18px; margin-bottom: 14px;
   }
   .card-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
   .badge { background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
   .badge-muted { background: #f1f5f9; color: #475569; }
   .src-tag { font-size: 12.5px; color: var(--muted); }
-  .deep-card h3, .radar-card h4 { margin: 0 0 8px; font-size: 17px; line-height: 1.45; }
+  .deep-card h3, .radar-card h4 { margin: 0 0 8px; font-size: 16.5px; line-height: 1.45; }
   .deep-card h3 a, .radar-card h4 a, .brief-title a { color: var(--ink); text-decoration: none; }
   .deep-card h3 a:hover, .radar-card h4 a:hover, .brief-title a:hover { color: var(--accent); text-decoration: underline; }
   .num { color: var(--accent); margin-right: 4px; }
   .summary { margin: 0 0 10px; color: var(--body); font-size: 14.5px; }
   .why { background: #f8fafc; border-left: 3px solid var(--accent); padding: 8px 12px; font-size: 13.5px; color: #1e3a8a; border-radius: 4px; margin-bottom: 10px; }
   .card-foot, .brief-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .src-link { font-size: 12.5px; color: var(--accent); text-decoration: none; font-weight: 500; }
-  .src-link:hover { text-decoration: underline; }
-  .domain-block { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
-  .domain-block h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+  .src-link {
+    font-size: 12.5px; color: var(--accent); background: var(--accent-soft);
+    padding: 4px 11px; border-radius: 999px; text-decoration: none; font-weight: 600;
+    display: inline-block;
+  }
+  .src-link:hover { background: #dbeafe; }
+  .domain-block { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+  .domain-block h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--accent); }
   .brief-list { list-style: none; margin: 0; padding: 0; }
-  .brief-item { padding: 10px 0; border-top: 1px solid #f1f5f9; }
+  .brief-item { padding: 11px 0; border-top: 1px solid #f1f5f9; }
   .brief-item:first-child { border-top: 0; padding-top: 0; }
-  .brief-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
-  .brief-summary { margin: 0 0 6px; font-size: 14px; color: var(--body); }
-  .radar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+  .brief-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; line-height: 1.45; }
+  .brief-summary { margin: 0 0 8px; font-size: 14px; color: var(--body); }
+  .radar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
   .toast {
     position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: #fff;
     padding: 10px 16px; border-radius: 8px; font-size: 13.5px; opacity: 0;
@@ -86,23 +97,30 @@
   }
   .toast.show { opacity: 1; }
   #wechat-payload { display: none; }
-  footer { margin-top: 36px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  footer { margin-top: 32px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  @media (max-width: 640px) {
+    .wrap { padding: 14px 12px 48px; }
+    header.hero { padding: 18px 16px; border-radius: 12px; }
+    header.hero h1 { font-size: 19px; }
+    .card, .domain-block { padding: 14px 14px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
     <div class="hero-top">
-      <span class="date-pill">每日信息参考 · 2026-12-26</span>
+      <span class="date-pill">2026-12-26 · 约 5 分钟阅读 · 共 20 条</span>
       <div class="actions">
         <button id="copy-wechat-btn" class="btn btn-primary" onclick="copyWechat()">📋 一键复制公众号排版</button>
-        <a class="btn btn-ghost" href="cover.png" target="_blank">查看封面图</a>
         <a class="btn btn-ghost" href="../index.html">历史归档</a>
       </div>
     </div>
-    <h1>每日信息参考｜2026.12.26：AI投资下半场、存储周期预警与AI4Science破局</h1>
+    <h1>AI投资下半场、存储寒冬预警与AI生物学破局｜12.26参考</h1>
     <p class="sub">付鹏推演2027年AI投资关键分水岭；法巴警示NAND存储周期下行；Anthropic加码AI生物学假说验证；DeepSeek开放低价图片搜索API。</p>
   </header>
+
+  <div class="takeaways"><div class="tk-title">30 秒速览 · 今日核心信号</div><ul><li>付鹏：美国AI投资进入下半场，2027年年中是检验应用商业模式的关键窗口</li><li>法巴预警NAND未来4-6季或大跌60%-70%，存储板块分化加剧</li><li>Anthropic以1亿美元悬赏验证AI生成的数万个生物学猜想，DeepSeek开放千次5元图片搜索API</li></ul></div>
 
   <nav class="nav-pills">
     <a class="pill" href="#deep">今日重点提炼</a>
@@ -153,7 +171,7 @@
   <p class="brief-summary">DeepSeek正式开放图片搜索API，支持以文搜图、以图搜图及局部区域搜索，继续以极致性价比拉低多模态检索门槛。</p>
   <div class="brief-foot">
     <span class="src-tag">量子位（2026-12-26）</span>
-    <a class="src-link" href="https://www.qbitai.com/2026/12/519626.html" target="_blank" rel="noopener">信息源链接 ↗</a>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/519626.html" target="_blank" rel="noopener">前往源头 ↗</a>
   </div>
 </li><li class="brief-item">
   <div class="brief-title">
@@ -162,7 +180,7 @@
   <p class="brief-summary">双方针对大模型强化学习（RL）训练环境开展20余项沙箱基础设施优化，提升大规模轨迹采样与执行效率。</p>
   <div class="brief-foot">
     <span class="src-tag">量子位（2026-12-25）</span>
-    <a class="src-link" href="https://www.qbitai.com/2026/12/519501.html" target="_blank" rel="noopener">信息源链接 ↗</a>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/519501.html" target="_blank" rel="noopener">前往源头 ↗</a>
   </div>
 </li><li class="brief-item">
   <div class="brief-title">
@@ -171,7 +189,7 @@
   <p class="brief-summary">鹏城实验室披露2026世界算力网大会最新研判，国家级算力基础设施正从单纯跨区互联转向面向应用的标准化能力交付。</p>
   <div class="brief-foot">
     <span class="src-tag">鹏城实验室（2026-12-21）</span>
-    <a class="src-link" href="https://www.pcl.ac.cn/html/943/2026-12-21/content-4764.html" target="_blank" rel="noopener">信息源链接 ↗</a>
+    <a class="src-link" href="https://www.pcl.ac.cn/html/943/2026-12-21/content-4764.html" target="_blank" rel="noopener">前往源头 ↗</a>
   </div>
 </li></ul>
 </section><section class="domain-block" id="hard_tech">
@@ -183,7 +201,7 @@
   <p class="brief-summary">探讨AI在芯片设计全链路的落地前景、高质量EDA/设计数据壁垒，以及AI辅助芯片设计赛道的竞争格局。</p>
   <div class="brief-foot">
     <span class="src-tag">量子位（2026-12-26）</span>
-    <a class="src-link" href="https://www.qbitai.com/2026/12/519644.html" target="_blank" rel="noopener">信息源链接 ↗</a>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/519644.html" target="_blank" rel="noopener">前往源头 ↗</a>
   </div>
 </li><li class="brief-item">
   <div class="brief-title">
@@ -192,7 +210,7 @@
   <p class="brief-summary">端边云协同视觉计算标准体系迈出关键一步，为大规模视觉感知与边缘智能硬件互联提供统一标准基础。</p>
   <div class="brief-foot">
     <span class="src-tag">鹏城实验室（2026-11-30）</span>
-    <a class="src-link" href="https://www.pcl.ac.cn/html/943/2026-11-30/content-4758.html" target="_blank" rel="noopener">信息源链接 ↗</a>
+    <a class="src-link" href="https://www.pcl.ac.cn/html/943/2026-11-30/content-4758.html" target="_blank" rel="noopener">前往源头 ↗</a>
   </div>
 </li></ul>
 </section><section class="domain-block" id="digital_econ">
@@ -204,7 +222,7 @@
   <p class="brief-summary">DeepSeek拟首次面向C端普通用户推出付费机制，但放弃传统订阅包月路径，选择了一种更克制的商业化方式。</p>
   <div class="brief-foot">
     <span class="src-tag">晚点 LatePost（2026-12）</span>
-    <a class="src-link" href="https://www.latepost.com/news/dj_detail?id=3872" target="_blank" rel="noopener">信息源链接 ↗</a>
+    <a class="src-link" href="https://www.latepost.com/news/dj_detail?id=3872" target="_blank" rel="noopener">前往源头 ↗</a>
   </div>
 </li><li class="brief-item">
   <div class="brief-title">
@@ -213,7 +231,7 @@
   <p class="brief-summary">解析消费税征收环节后移对汽车主机厂、经销商与地方税收利益分配格局的深层影响。</p>
   <div class="brief-foot">
     <span class="src-tag">晚点 LatePost（2026-12-23）</span>
-    <a class="src-link" href="https://www.latepost.com/news/dj_detail?id=3876" target="_blank" rel="noopener">信息源链接 ↗</a>
+    <a class="src-link" href="https://www.latepost.com/news/dj_detail?id=3876" target="_blank" rel="noopener">前往源头 ↗</a>
   </div>
 </li><li class="brief-item">
   <div class="brief-title">
@@ -222,7 +240,7 @@
   <p class="brief-summary">在2027年全国渠道商会上，贵州茅台完善非标产品代售模式激励机制并引入赛马机制，渠道商佣金最高升至8%。</p>
   <div class="brief-foot">
     <span class="src-tag">华尔街见闻（2026-12-26）</span>
-    <a class="src-link" href="https://wallstreetcn.com/articles/3788976" target="_blank" rel="noopener">信息源链接 ↗</a>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3788976" target="_blank" rel="noopener">前往源头 ↗</a>
   </div>
 </li></ul>
 </section><section class="domain-block" id="macro_finance">
@@ -234,7 +252,7 @@
   <p class="brief-summary">央行四季度例会将债市表述由三季度的“关注长期收益率变化”调整为“密切关注主要投资者的非理性交易行为”，意在防止长债收益率过度下行。</p>
   <div class="brief-foot">
     <span class="src-tag">华尔街见闻（2026-12-26）</span>
-    <a class="src-link" href="https://wallstreetcn.com/articles/3788973" target="_blank" rel="noopener">信息源链接 ↗</a>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3788973" target="_blank" rel="noopener">前往源头 ↗</a>
   </div>
 </li><li class="brief-item">
   <div class="brief-title">
@@ -243,7 +261,7 @@
   <p class="brief-summary">天风证券报告显示，近期固收理财净值回暖、最大回撤收敛，但破净率与兑付达标率仍偏弱，后续企稳需看净值修复与巨额到期续作情况。</p>
   <div class="brief-foot">
     <span class="src-tag">华尔街见闻（2026-12-26）</span>
-    <a class="src-link" href="https://wallstreetcn.com/articles/3788977" target="_blank" rel="noopener">信息源链接 ↗</a>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3788977" target="_blank" rel="noopener">前往源头 ↗</a>
   </div>
 </li><li class="brief-item">
   <div class="brief-title">
@@ -252,7 +270,7 @@
   <p class="brief-summary">聚焦财富管理体系升级与海南自贸港跨境金融创新开放的制度空间。</p>
   <div class="brief-foot">
     <span class="src-tag">财经杂志 / 财经十一人（2026-12-26）</span>
-    <a class="src-link" href="https://economy.caijing.com.cn/20261226/5199191.shtml" target="_blank" rel="noopener">信息源链接 ↗</a>
+    <a class="src-link" href="https://economy.caijing.com.cn/20261226/5199191.shtml" target="_blank" rel="noopener">前往源头 ↗</a>
   </div>
 </li></ul>
 </section><section class="domain-block" id="science_strategy">
@@ -264,7 +282,7 @@
   <p class="brief-summary">中科院科技战略咨询研究院发布年度研究前沿报告，系统梳理全球自然科学与社会科学热点与新兴前沿。</p>
   <div class="brief-foot">
     <span class="src-tag">中国科学院科技战略咨询研究院（CASISD）（2026-12-10）</span>
-    <a class="src-link" href="http://www.casisd.cn/ttxw1/zlyjytt/202612/t20261210_8323526.html" target="_blank" rel="noopener">信息源链接 ↗</a>
+    <a class="src-link" href="http://www.casisd.cn/ttxw1/zlyjytt/202612/t20261210_8323526.html" target="_blank" rel="noopener">前往源头 ↗</a>
   </div>
 </li><li class="brief-item">
   <div class="brief-title">
@@ -273,7 +291,7 @@
   <p class="brief-summary">呈现2026年全国区域创新格局与科技资源空间分布演化趋势。</p>
   <div class="brief-foot">
     <span class="src-tag">中国科学技术发展战略研究院（CASTED）（2026-11-27）</span>
-    <a class="src-link" href="http://www.casted.org.cn/p91/zlyxw/20261127/271103.html" target="_blank" rel="noopener">信息源链接 ↗</a>
+    <a class="src-link" href="http://www.casted.org.cn/p91/zlyxw/20261127/271103.html" target="_blank" rel="noopener">前往源头 ↗</a>
   </div>
 </li></ul>
 </section>
@@ -289,7 +307,7 @@
   </div>
   <h4><a href="https://sv101.fireside.fm/279" target="_blank" rel="noopener">E265｜AI十倍速的一周：聊聊Skydive、Astra6.3和被吃掉的垂直模型</a></h4>
   <p class="summary">复盘OpenAI旗舰模型GPT-6.3 Astra与高响应电脑操作Agent Skydive发布后的实测表现，以及通用大模型对垂直赛道的挤压。</p>
-  <div class="card-foot"><a class="src-link" href="https://sv101.fireside.fm/279" target="_blank" rel="noopener">直达链接 ↗</a></div>
+  <div class="card-foot"><a class="src-link" href="https://sv101.fireside.fm/279" target="_blank" rel="noopener">直达源头 ↗</a></div>
 </article><article class="card radar-card">
   <div class="card-meta">
     <span class="badge badge-muted">报告</span>
@@ -297,7 +315,7 @@
   </div>
   <h4><a href="https://tisi.org/33617/" target="_blank" rel="noopener">超级个体时代｜腾讯研究院3万字报告</a></h4>
   <p class="summary">围绕AI赋能下个体能力边界扩张与新型组织形态变革的系统性深度研究。</p>
-  <div class="card-foot"><a class="src-link" href="https://tisi.org/33617/" target="_blank" rel="noopener">直达链接 ↗</a></div>
+  <div class="card-foot"><a class="src-link" href="https://tisi.org/33617/" target="_blank" rel="noopener">直达源头 ↗</a></div>
 </article><article class="card radar-card">
   <div class="card-meta">
     <span class="badge badge-muted">调研</span>
@@ -305,7 +323,7 @@
   </div>
   <h4><a href="https://tisi.org/33664/" target="_blank" rel="noopener">人是最慢的节点，还怎么管AI Agent？｜AI跃迁者调研</a></h4>
   <p class="summary">探讨当AI Agent执行速度远超人类审批节拍时，企业组织架构与人机协作治理应如何重构。</p>
-  <div class="card-foot"><a class="src-link" href="https://tisi.org/33664/" target="_blank" rel="noopener">直达链接 ↗</a></div>
+  <div class="card-foot"><a class="src-link" href="https://tisi.org/33664/" target="_blank" rel="noopener">直达源头 ↗</a></div>
 </article><article class="card radar-card">
   <div class="card-meta">
     <span class="badge badge-muted">封面</span>
@@ -313,18 +331,18 @@
   </div>
   <h4><a href="https://weekly.caixin.com/2026-12-26/102519140.html" target="_blank" rel="noopener">AI震动“考试共和国”</a></h4>
   <p class="summary">财新周刊最新一期关注生成式AI对传统应试教育与选拔评价体系的冲击。</p>
-  <div class="card-foot"><a class="src-link" href="https://weekly.caixin.com/2026-12-26/102519140.html" target="_blank" rel="noopener">直达链接 ↗</a></div>
+  <div class="card-foot"><a class="src-link" href="https://weekly.caixin.com/2026-12-26/102519140.html" target="_blank" rel="noopener">直达源头 ↗</a></div>
 </article>
     </div>
   </section>
 
   <footer>
-    每日信息参考 · 网页版支持直接点击前往源头阅读
+    每日信息参考 · 点击任意条目标题或按钮即可前往源头阅读
   </footer>
 </div>
 
 <div id="wechat-payload"><section style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',sans-serif;font-size:15px;line-height:1.75;color:#222222;letter-spacing:0.3px;padding:4px 2px;">
-<section style="background:#f4f7fb;border-left:4px solid #1e40af;padding:14px 16px;border-radius:4px;margin-bottom:24px;"><p style="margin:0 0 6px 0;font-size:12px;color:#1e40af;font-weight:600;letter-spacing:1px;">每日信息参考 · 2026-12-26</p><p style="margin:0;font-size:14px;color:#334155;line-height:1.65;">付鹏推演2027年AI投资关键分水岭；法巴警示NAND存储周期下行；Anthropic加码AI生物学假说验证；DeepSeek开放低价图片搜索API。</p></section>
+<section style="background:#f4f7fb;border-left:4px solid #1e40af;padding:14px 16px 12px 16px;border-radius:4px;margin-bottom:26px;"><p style="margin:0 0 8px 0;font-size:12px;color:#1e40af;font-weight:600;letter-spacing:0.6px;">2026-12-26 · 约 5 分钟阅读 · 共 20 条精选</p><p style="margin:0 0 10px 0;font-size:13.5px;color:#475569;line-height:1.65;">付鹏推演2027年AI投资关键分水岭；法巴警示NAND存储周期下行；Anthropic加码AI生物学假说验证；DeepSeek开放低价图片搜索API。</p><section style="border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:4px;"><p style="margin:0 0 6px 0;font-size:12px;font-weight:700;color:#0f172a;">30 秒速览 · 今日核心信号</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>付鹏：美国AI投资进入下半场，2027年年中是检验应用商业模式的关键窗口</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>法巴预警NAND未来4-6季或大跌60%-70%，存储板块分化加剧</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>Anthropic以1亿美元悬赏验证AI生成的数万个生物学猜想，DeepSeek开放千次5元图片搜索API</p></section></section>
 <section style="margin-bottom:28px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">一、今日重点深度提炼</p>
 <section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">01</span>AI投资进入下半场：2027年资本市场的验证窗口</p>
 <p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">宏观金融 / AI 前沿</span></p>
@@ -343,31 +361,32 @@
 <p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 华尔街见闻（2026-12-26）</p></section>
 </section>
 <section style="margin-bottom:28px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">二、五大领域快讯</p>
-<p style="margin:16px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ AI 前沿、大模型与算力底座</p>
-<p style="margin:0 0 10px 0;font-size:14.5px;color:#1e293b;line-height:1.7;"><strong>• DeepSeek开放图片搜索API，千次调用仅5元</strong>：DeepSeek正式开放图片搜索API，支持以文搜图、以图搜图及局部区域搜索，继续以极致性价比拉低多模态检索门槛。 <span style="font-size:12px;color:#64748b;">[量子位（2026-12-26）]</span></p>
-<p style="margin:0 0 10px 0;font-size:14.5px;color:#1e293b;line-height:1.7;"><strong>• 腾讯云联合MiniMax完成20余项沙箱优化，加速大模型强化学习</strong>：双方针对大模型强化学习（RL）训练环境开展20余项沙箱基础设施优化，提升大规模轨迹采样与执行效率。 <span style="font-size:12px;color:#64748b;">[量子位（2026-12-25）]</span></p>
-<p style="margin:0 0 10px 0;font-size:14.5px;color:#1e293b;line-height:1.7;"><strong>• 2026世界算力网大会：算力网从“资源互联”迈向“能力交付”</strong>：鹏城实验室披露2026世界算力网大会最新研判，国家级算力基础设施正从单纯跨区互联转向面向应用的标准化能力交付。 <span style="font-size:12px;color:#64748b;">[鹏城实验室（2026-12-21）]</span></p>
-<p style="margin:16px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 硬科技、半导体与先进制造</p>
-<p style="margin:0 0 10px 0;font-size:14.5px;color:#1e293b;line-height:1.7;"><strong>• 对话北坡：“2027年AI+芯片会像Vibe Coding一样爆发”</strong>：探讨AI在芯片设计全链路的落地前景、高质量EDA/设计数据壁垒，以及AI辅助芯片设计赛道的竞争格局。 <span style="font-size:12px;color:#64748b;">[量子位（2026-12-26）]</span></p>
-<p style="margin:0 0 10px 0;font-size:14.5px;color:#1e293b;line-height:1.7;"><strong>• 数字视网膜系统1.0标准体系建设完成</strong>：端边云协同视觉计算标准体系迈出关键一步，为大规模视觉感知与边缘智能硬件互联提供统一标准基础。 <span style="font-size:12px;color:#64748b;">[鹏城实验室（2026-11-30）]</span></p>
-<p style="margin:16px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 数字经济、商业化与产业落地</p>
-<p style="margin:0 0 10px 0;font-size:14.5px;color:#1e293b;line-height:1.7;"><strong>• 晚点独家：DeepSeek将首次向普通用户收费，但不是包月模式</strong>：DeepSeek拟首次面向C端普通用户推出付费机制，但放弃传统订阅包月路径，选择了一种更克制的商业化方式。 <span style="font-size:12px;color:#64748b;">[晚点 LatePost（2026-12）]</span></p>
-<p style="margin:0 0 10px 0;font-size:14.5px;color:#1e293b;line-height:1.7;"><strong>• 消费税后移：一辆车的利润明年开始重新分配</strong>：解析消费税征收环节后移对汽车主机厂、经销商与地方税收利益分配格局的深层影响。 <span style="font-size:12px;color:#64748b;">[晚点 LatePost（2026-12-23）]</span></p>
-<p style="margin:0 0 10px 0;font-size:14.5px;color:#1e293b;line-height:1.7;"><strong>• 茅台公布渠道新政：非标产品代售佣金最高档升至8%</strong>：在2027年全国渠道商会上，贵州茅台完善非标产品代售模式激励机制并引入赛马机制，渠道商佣金最高升至8%。 <span style="font-size:12px;color:#64748b;">[华尔街见闻（2026-12-26）]</span></p>
-<p style="margin:16px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 宏观经济、金融政策与资本市场</p>
-<p style="margin:0 0 10px 0;font-size:14.5px;color:#1e293b;line-height:1.7;"><strong>• 央行点名债市：密切关注主要投资者非理性交易行为</strong>：央行四季度例会将债市表述由三季度的“关注长期收益率变化”调整为“密切关注主要投资者的非理性交易行为”，意在防止长债收益率过度下行。 <span style="font-size:12px;color:#64748b;">[华尔街见闻（2026-12-26）]</span></p>
-<p style="margin:0 0 10px 0;font-size:14.5px;color:#1e293b;line-height:1.7;"><strong>• 理财企稳了吗？2027年1月与3月封闭式理财到期均超9000亿元</strong>：天风证券报告显示，近期固收理财净值回暖、最大回撤收敛，但破净率与兑付达标率仍偏弱，后续企稳需看净值修复与巨额到期续作情况。 <span style="font-size:12px;color:#64748b;">[华尔街见闻（2026-12-26）]</span></p>
-<p style="margin:0 0 10px 0;font-size:14.5px;color:#1e293b;line-height:1.7;"><strong>• 屠光绍：财富管理在高质量发展中意义重大，海南自贸港应发挥创新引领作用</strong>：聚焦财富管理体系升级与海南自贸港跨境金融创新开放的制度空间。 <span style="font-size:12px;color:#64748b;">[财经杂志 / 财经十一人（2026-12-26）]</span></p>
-<p style="margin:16px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 国家科技战略与基础科学风向</p>
-<p style="margin:0 0 10px 0;font-size:14.5px;color:#1e293b;line-height:1.7;"><strong>• 《2026研究前沿》发布暨研讨会在京举行</strong>：中科院科技战略咨询研究院发布年度研究前沿报告，系统梳理全球自然科学与社会科学热点与新兴前沿。 <span style="font-size:12px;color:#64748b;">[中国科学院科技战略咨询研究院（CASISD）（2026-12-10）]</span></p>
-<p style="margin:0 0 10px 0;font-size:14.5px;color:#1e293b;line-height:1.7;"><strong>• 中国科学技术发展战略研究院发布《中国创新地图2026》</strong>：呈现2026年全国区域创新格局与科技资源空间分布演化趋势。 <span style="font-size:12px;color:#64748b;">[中国科学技术发展战略研究院（CASTED）（2026-11-27）]</span></p>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ AI 前沿、大模型与算力底座</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• DeepSeek开放图片搜索API，千次调用仅5元</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">DeepSeek正式开放图片搜索API，支持以文搜图、以图搜图及局部区域搜索，继续以极致性价比拉低多模态检索门槛。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-26）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 腾讯云联合MiniMax完成20余项沙箱优化，加速大模型强化学习</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">双方针对大模型强化学习（RL）训练环境开展20余项沙箱基础设施优化，提升大规模轨迹采样与执行效率。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-25）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 2026世界算力网大会：算力网从“资源互联”迈向“能力交付”</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">鹏城实验室披露2026世界算力网大会最新研判，国家级算力基础设施正从单纯跨区互联转向面向应用的标准化能力交付。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">鹏城实验室（2026-12-21）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 硬科技、半导体与先进制造</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 对话北坡：“2027年AI+芯片会像Vibe Coding一样爆发”</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">探讨AI在芯片设计全链路的落地前景、高质量EDA/设计数据壁垒，以及AI辅助芯片设计赛道的竞争格局。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-26）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 数字视网膜系统1.0标准体系建设完成</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">端边云协同视觉计算标准体系迈出关键一步，为大规模视觉感知与边缘智能硬件互联提供统一标准基础。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">鹏城实验室（2026-11-30）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 数字经济、商业化与产业落地</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 晚点独家：DeepSeek将首次向普通用户收费，但不是包月模式</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">DeepSeek拟首次面向C端普通用户推出付费机制，但放弃传统订阅包月路径，选择了一种更克制的商业化方式。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">晚点 LatePost（2026-12）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 消费税后移：一辆车的利润明年开始重新分配</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">解析消费税征收环节后移对汽车主机厂、经销商与地方税收利益分配格局的深层影响。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">晚点 LatePost（2026-12-23）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 茅台公布渠道新政：非标产品代售佣金最高档升至8%</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">在2027年全国渠道商会上，贵州茅台完善非标产品代售模式激励机制并引入赛马机制，渠道商佣金最高升至8%。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-26）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 宏观经济、金融政策与资本市场</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 央行点名债市：密切关注主要投资者非理性交易行为</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">央行四季度例会将债市表述由三季度的“关注长期收益率变化”调整为“密切关注主要投资者的非理性交易行为”，意在防止长债收益率过度下行。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-26）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 理财企稳了吗？2027年1月与3月封闭式理财到期均超9000亿元</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">天风证券报告显示，近期固收理财净值回暖、最大回撤收敛，但破净率与兑付达标率仍偏弱，后续企稳需看净值修复与巨额到期续作情况。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-26）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 屠光绍：财富管理在高质量发展中意义重大，海南自贸港应发挥创新引领作用</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">聚焦财富管理体系升级与海南自贸港跨境金融创新开放的制度空间。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财经杂志 / 财经十一人（2026-12-26）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 国家科技战略与基础科学风向</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 《2026研究前沿》发布暨研讨会在京举行</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">中科院科技战略咨询研究院发布年度研究前沿报告，系统梳理全球自然科学与社会科学热点与新兴前沿。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">中国科学院科技战略咨询研究院（CASISD）（2026-12-10）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 中国科学技术发展战略研究院发布《中国创新地图2026》</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">呈现2026年全国区域创新格局与科技资源空间分布演化趋势。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">中国科学技术发展战略研究院（CASTED）（2026-11-27）</p></section>
 </section>
 <section style="margin-bottom:24px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">三、近期重磅报告与播客雷达</p>
-<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">播客</span>E265｜AI十倍速的一周：聊聊Skydive、Astra6.3和被吃掉的垂直模型</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;">复盘OpenAI旗舰模型GPT-6.3 Astra与高响应电脑操作Agent Skydive发布后的实测表现，以及通用大模型对垂直赛道的挤压。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 《硅谷 101》（2026-12-20）</p></section>
-<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">报告</span>超级个体时代｜腾讯研究院3万字报告</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;">围绕AI赋能下个体能力边界扩张与新型组织形态变革的系统性深度研究。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 腾讯研究院（近期）</p></section>
-<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">调研</span>人是最慢的节点，还怎么管AI Agent？｜AI跃迁者调研</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;">探讨当AI Agent执行速度远超人类审批节拍时，企业组织架构与人机协作治理应如何重构。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 腾讯研究院（近期）</p></section>
-<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">封面</span>AI震动“考试共和国”</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;">财新周刊最新一期关注生成式AI对传统应试教育与选拔评价体系的冲击。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 财新周刊（2026-12-26） · 仅公开摘要</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">播客</span>E265｜AI十倍速的一周：聊聊Skydive、Astra6.3和被吃掉的垂直模型</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">复盘OpenAI旗舰模型GPT-6.3 Astra与高响应电脑操作Agent Skydive发布后的实测表现，以及通用大模型对垂直赛道的挤压。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 《硅谷 101》（2026-12-20）</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">报告</span>超级个体时代｜腾讯研究院3万字报告</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">围绕AI赋能下个体能力边界扩张与新型组织形态变革的系统性深度研究。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 腾讯研究院（近期）</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">调研</span>人是最慢的节点，还怎么管AI Agent？｜AI跃迁者调研</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">探讨当AI Agent执行速度远超人类审批节拍时，企业组织架构与人机协作治理应如何重构。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 腾讯研究院（近期）</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">封面</span>AI震动“考试共和国”</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">财新周刊最新一期关注生成式AI对传统应试教育与选拔评价体系的冲击。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 财新周刊（2026-12-26） · 仅公开摘要</p></section>
 </section>
+<section style="margin-top:20px;padding:12px 14px;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;font-size:13px;color:#475569;line-height:1.6;">↙ 点击文末左下角 <strong style="color:#1e40af;">「阅读原文」</strong>，进入今日网页版，所有条目均可一键直达源头阅读。</section>
 </section></div>
 <div id="toast" class="toast">已复制公众号排版，可直接到公众号后台粘贴（Cmd+V）</div>
 
