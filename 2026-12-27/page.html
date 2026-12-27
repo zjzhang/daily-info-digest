@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纯代码破局、比亚迪投地平线与银企防线｜12.27参考</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --body: #334155;
+    --muted: #64748b;
+    --accent: #1e40af;
+    --accent-soft: #eff6ff;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 18px 60px; }
+  header.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 18px;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .date-pill { font-size: 12.5px; color: #93c5fd; letter-spacing: 0.6px; font-weight: 600; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 0; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn-primary { background: #3b82f6; color: #fff; }
+  .btn-primary:hover { background: #2563eb; }
+  .btn-ghost { background: rgba(255,255,255,0.12); color: #e2e8f0; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+  header.hero h1 { margin: 12px 0 8px; font-size: 22px; line-height: 1.38; }
+  header.hero p.sub { margin: 0; color: #cbd5e1; font-size: 14px; }
+  .takeaways {
+    background: #ffffff; border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 18px;
+  }
+  .tk-title { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+  .takeaways ul { margin: 0; padding-left: 18px; color: var(--ink); font-size: 14px; }
+  .takeaways li { margin-bottom: 4px; }
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .pill {
+    background: var(--card); border: 1px solid var(--border); color: var(--body);
+    text-decoration: none; font-size: 12.5px; padding: 5px 11px; border-radius: 999px;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+  h2.sec-title {
+    font-size: 17.5px; margin: 26px 0 12px; padding-bottom: 7px;
+    border-bottom: 2px solid var(--accent); color: var(--ink);
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; margin-bottom: 14px;
+  }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .badge { background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .badge-muted { background: #f1f5f9; color: #475569; }
+  .src-tag { font-size: 12.5px; color: var(--muted); }
+  .deep-card h3, .radar-card h4 { margin: 0 0 8px; font-size: 16.5px; line-height: 1.45; }
+  .deep-card h3 a, .radar-card h4 a, .brief-title a { color: var(--ink); text-decoration: none; }
+  .deep-card h3 a:hover, .radar-card h4 a:hover, .brief-title a:hover { color: var(--accent); text-decoration: underline; }
+  .num { color: var(--accent); margin-right: 4px; }
+  .summary { margin: 0 0 10px; color: var(--body); font-size: 14.5px; }
+  .why { background: #f8fafc; border-left: 3px solid var(--accent); padding: 8px 12px; font-size: 13.5px; color: #1e3a8a; border-radius: 4px; margin-bottom: 10px; }
+  .card-foot, .brief-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .src-link {
+    font-size: 12.5px; color: var(--accent); background: var(--accent-soft);
+    padding: 4px 11px; border-radius: 999px; text-decoration: none; font-weight: 600;
+    display: inline-block;
+  }
+  .src-link:hover { background: #dbeafe; }
+  .domain-block { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+  .domain-block h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--accent); }
+  .brief-list { list-style: none; margin: 0; padding: 0; }
+  .brief-item { padding: 11px 0; border-top: 1px solid #f1f5f9; }
+  .brief-item:first-child { border-top: 0; padding-top: 0; }
+  .brief-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; line-height: 1.45; }
+  .brief-summary { margin: 0 0 8px; font-size: 14px; color: var(--body); }
+  .radar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: #fff;
+    padding: 10px 16px; border-radius: 8px; font-size: 13.5px; opacity: 0;
+    transition: opacity 0.2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  #wechat-payload { display: none; }
+  footer { margin-top: 32px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  @media (max-width: 640px) {
+    .wrap { padding: 14px 12px 48px; }
+    header.hero { padding: 18px 16px; border-radius: 12px; }
+    header.hero h1 { font-size: 19px; }
+    .card, .domain-block { padding: 14px 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <span class="date-pill">2026-12-27 · 约 7 分钟阅读 · 共 24 条</span>
+      <div class="actions">
+        <button id="copy-wechat-btn" class="btn btn-primary" onclick="copyWechat()">📋 一键复制公众号排版</button>
+        <a class="btn btn-ghost" href="../index.html">历史归档</a>
+      </div>
+    </div>
+    <h1>纯代码破局、比亚迪投地平线与银企防线｜12.27参考</h1>
+    <p class="sub">OpenAI翁家翌用237行纯代码击败AlexNet；比亚迪拟至多7.8亿港元加码地平线；AI工具攻击银企直联链条引全行业排查。</p>
+  </header>
+
+  <div class="takeaways"><div class="tk-title">30 秒速览 · 今日核心信号</div><ul><li>OpenAI工程师翁家翌用GPT-6.3 Astra生成的237行纯Python代码在ImageNet跑出66.0%准确率，正面击败AlexNet，引发对神经网络唯一路径的反思</li><li>比亚迪与地平线签署五年全方位战略合作协议，拟先认购约3.9亿港元股份并附带认股权证，悉数行权后总投资约7.8亿港元</li><li>黑客借助AI探测企业侧OA/ERP漏洞并借银企直联划转资金，天融信详解攻防链条；Claude Code负责人直言好框架都在做减法删减封装</li></ul></div>
+
+  <nav class="nav-pills">
+    <a class="pill" href="#deep">今日重点提炼</a>
+    <a class="pill" href="#ai_frontier">AI 前沿、大模型与算力底座</a><a class="pill" href="#hard_tech">硬科技、半导体与先进制造</a><a class="pill" href="#digital_econ">数字经济、商业化与产业落地</a><a class="pill" href="#macro_finance">宏观经济、金融政策与资本市场</a><a class="pill" href="#science_strategy">国家科技战略与基础科学风向</a>
+    <a class="pill" href="#radar">报告与播客雷达</a>
+  </nav>
+
+  <section id="deep">
+    <h2 class="sec-title">一、今日重点深度提炼</h2>
+    <article class="card deep-card">
+  <div class="card-meta">
+    <span class="badge">AI 前沿</span>
+    <span class="src-tag">量子位（2026-12-27）</span>
+  </div>
+  <h3><span class="num">01</span> <a href="https://www.qbitai.com/2026/12/519778.html" target="_blank" rel="noopener">237行纯Python代码击败AlexNet，OpenAI翁家翌提出“启发式学习”新范式</a></h3>
+  <p class="summary">OpenAI研究工程师翁家翌（开源强化学习库Tianshou、EnvPool作者）发布《Beating Neural Nets with Code》实验，在不依赖任何神经网络与梯度下降的前提下，由GPT-6.3 Astra生成仅237行纯Python代码，结合Fisher向量特征提取与岭回归，在ImageNet图像分类任务上取得66.0%准确率，正面超越深度学习经典模型AlexNet。他据此提出“启发式学习（Heuristic Learning）”思路，探讨神经网络是否只是通向AGI的过渡性“脚手架”，当大模型能直接合成高质量算法时，白盒化代码正展现出替代部分黑盒模型的潜力。</p>
+  <div class="why"><strong>观察要点：</strong>当大模型的代码生成能力强到足以直接搜索并合成高效算法，“AI生成白盒代码”可能在部分视觉与推理任务上反向替代高耗能的神经网络训练。</div>
+  <div class="card-foot"><a class="src-link" href="https://www.qbitai.com/2026/12/519778.html" target="_blank" rel="noopener">查看原文 ↗</a></div>
+</article><article class="card deep-card">
+  <div class="card-meta">
+    <span class="badge">硬科技 / 半导体</span>
+    <span class="src-tag">华尔街见闻（2026-12-27）</span>
+  </div>
+  <h3><span class="num">02</span> <a href="https://wallstreetcn.com/livenews/3221333" target="_blank" rel="noopener">比亚迪与地平线达成五年战略合作，拟出资至多约7.8亿港元加码智驾芯</a></h3>
+  <p class="summary">地平线公告宣布与比亚迪签署为期五年的全方位战略合作框架协议，比亚迪将在原有持股基础上进一步扩大战略投资。根据协议，比亚迪拟以每股3.439港元认购地平线约1.134亿股B类普通股，对应认购金额约3.9亿港元；同时地平线将向比亚迪发行约0.929亿份非上市认股权证，初始行使价为每股4.20港元，若认股权证悉数行使，潜在总投资金额将达约7.8亿港元。双方将重点围绕智能驾驶、智能座舱、具身智能及全球供应链安全与协同展开深度绑定。</p>
+  <div class="why"><strong>观察要点：</strong>头部整车厂与国产智驾芯片龙头的股权和五年期框架深度绑定，意味着车载计算平台竞争已从单点器件采购转向长期生态与供应链安全协同。</div>
+  <div class="card-foot"><a class="src-link" href="https://wallstreetcn.com/livenews/3221333" target="_blank" rel="noopener">查看原文 ↗</a></div>
+</article><article class="card deep-card">
+  <div class="card-meta">
+    <span class="badge">数字经济 / 安全</span>
+    <span class="src-tag">华尔街见闻（2026-12-27）</span>
+  </div>
+  <h3><span class="num">03</span> <a href="https://wallstreetcn.com/articles/3788996" target="_blank" rel="noopener">银企直联遭遇AI赋能入侵，天融信拆解“银行未破而企业失守”攻防链</a></h3>
+  <p class="summary">针对近期部分企业ERP、财务与资金管理系统疑似遭攻击导致银企直联账户资金异常划转的风险事件，网络安全企业天融信发布专题研判并推出全链路防护方案。拆解指出，此类攻击并未直接攻破银行核心系统，银行验签机制全程正常放行；真正失守的是防护相对薄弱的企业侧OA、ERP及司库业务节点——攻击者借助AI工具高效探测漏洞并潜入内网，在企业侧伪造或篡改转账指令后，直接借合法的银企直联信任通道完成资金转出。天融信建议企业开展终端、接口与审批流的全链路排查。</p>
+  <div class="why"><strong>观察要点：</strong>AI大幅降低了黑客挖掘ERP/OA侧业务漏洞与伪造指令的门槛，金融风控边界必须从银行核心向企业内网司库与合法凭证调用链延伸。</div>
+  <div class="card-foot"><a class="src-link" href="https://wallstreetcn.com/articles/3788996" target="_blank" rel="noopener">查看原文 ↗</a></div>
+</article>
+  </section>
+
+  <section id="domains">
+    <h2 class="sec-title">二、五大领域快讯</h2>
+    <section class="domain-block" id="ai_frontier">
+  <h3>AI 前沿、大模型与算力底座</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/519770.html" target="_blank" rel="noopener">Claude Code负责人直言：多Agent未现涌现，好框架都在删减Harness</a>
+  </div>
+  <p class="brief-summary">Claude Code相关负责人在访谈中指出，多Agent架构在实际工程中并未如预期涌现出质变，复杂RAG有时反而不如直接输入纯文本高效，优秀工程框架正普遍做减法以删减冗余封装。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-27）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/519770.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/519757.html" target="_blank" rel="noopener">OpenAI内部模型提出“算术张量几何”，向abc猜想与黎曼猜想发起冲击</a>
+  </div>
+  <p class="brief-summary">OpenAI内部前沿模型先构建《张量渐近谱中的欧几里得几何》，再演化出“算术张量几何”框架并用于推导abc猜想与扩展黎曼猜想相关证明，引发学界对AI自主开创原创数学理论的震动。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-27）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/519757.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/519715.html" target="_blank" rel="noopener">蚂蚁百灵开源Ling-3.3-flash：560B MoE激活25B，登顶开源Flash榜</a>
+  </div>
+  <p class="brief-summary">12月26日蚂蚁百灵开源Ling-3.3-flash，支持1M上下文并在Artificial Analysis指数获41分、居开源Flash模型首位，同时完成对平头哥真武AI芯片的适配。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-26）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/519715.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.pcl.ac.cn/html/943/2026-12-14/content-4762.html" target="_blank" rel="noopener">鹏城实验室两项成果获2026年中国通信学会科学技术奖一等奖</a>
+  </div>
+  <p class="brief-summary">鹏城实验室公布，实验室有两项科研成果获评2026年中国通信学会科学技术奖一等奖。</p>
+  <div class="brief-foot">
+    <span class="src-tag">鹏城实验室（2026-12-14）</span>
+    <a class="src-link" href="https://www.pcl.ac.cn/html/943/2026-12-14/content-4762.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="hard_tech">
+  <h3>硬科技、半导体与先进制造</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.caixin.com/2026-12-27/102519409.html" target="_blank" rel="noopener">卫蓝新能源完成约20亿元Pre-IPO轮融资</a>
+  </div>
+  <p class="brief-summary">财新网公开标题披露，固态电池企业卫蓝新能源完成约20亿元Pre-IPO轮融资（付费墙全文未展开）。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财新网（2026-12-27） · 仅公开摘要</span>
+    <a class="src-link" href="https://www.caixin.com/2026-12-27/102519409.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/519737.html" target="_blank" rel="noopener">旧时代密码告危，量子计算创业与后量子安全投资升温</a>
+  </div>
+  <p class="brief-summary">伴随量子计算硬件路线加速突破，传统RSA/ECC加密体系面临潜在失效风险，后量子密码迁移与中性原子等量子计算创业项目正引发资本抢投。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-26）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/519737.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://opinion.caixin.com/2026-12-27/102519376.html" target="_blank" rel="noopener">火线评论｜智能车扬帆出海，本地化征途漫漫</a>
+  </div>
+  <p class="brief-summary">财新网评论聚焦中国智能汽车出海进程中面临的海外合规、供应链协同与本地化运营挑战（付费墙全文未展开）。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财新网（2026-12-27） · 仅公开摘要</span>
+    <a class="src-link" href="https://opinion.caixin.com/2026-12-27/102519376.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="digital_econ">
+  <h3>数字经济、商业化与产业落地</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://tisi.org/33600/" target="_blank" rel="noopener">腾讯研究院：AI让生产效率不再是瓶颈，挑战转向“组织与人”的协同</a>
+  </div>
+  <p class="brief-summary">腾讯研究院“AI跃迁者调研”指出，AI Agent已大幅抹平个体执行成本，但局部提效未必自动转化为整体产出，组织正从传统分工转向“AI Agent协同与流程重构”的AI原生形态。</p>
+  <div class="brief-foot">
+    <span class="src-tag">腾讯研究院（近期）</span>
+    <a class="src-link" href="https://tisi.org/33600/" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://tisi.org/33483/" target="_blank" rel="noopener">T-ask调研：AI用户整体付费率约9.8%，首次付费成商业化引爆点</a>
+  </div>
+  <p class="brief-summary">腾讯研究院调研显示，AI使用频率与付费意愿高度正相关，日活用户付费率显著高于低频群体；用户开始为生产力增量付费，标志着AI消费市场迈入深度商业闭环。</p>
+  <div class="brief-foot">
+    <span class="src-tag">腾讯研究院（近期）</span>
+    <a class="src-link" href="https://tisi.org/33483/" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.iii.tsinghua.edu.cn/info/1242/5255.htm" target="_blank" rel="noopener">朱岩：智能体资源规划（ARP），开启数智时代产业发展新范式</a>
+  </div>
+  <p class="brief-summary">清华大学互联网产业研究院院长朱岩阐述“智能体资源规划（ARP）”与“算气化时代”演进逻辑，探讨数字空间、可信数据与产业智能体对产业组织方式的改造。</p>
+  <div class="brief-foot">
+    <span class="src-tag">清华大学互联网产业研究院（近期）</span>
+    <a class="src-link" href="https://www.iii.tsinghua.edu.cn/info/1242/5255.htm" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://economy.caijing.com.cn/20261227/5199232.shtml" target="_blank" rel="noopener">王忠民：AI原生推动企业指数级增长，头部企业应提供外部性补偿</a>
+  </div>
+  <p class="brief-summary">财经杂志刊发王忠民观点指出，AI原生正推动企业实现指数级增长，同时呼吁行业头部企业在获取技术红利时向社会提供相应的外部性补偿。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财经杂志 / 财经十一人（2026-12-27）</span>
+    <a class="src-link" href="https://economy.caijing.com.cn/20261227/5199232.shtml" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="macro_finance">
+  <h3>宏观经济、金融政策与资本市场</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3788997" target="_blank" rel="noopener">央行购金进入新阶段：更多央行加入，但单家买得更少且更看重价格</a>
+  </div>
+  <p class="brief-summary">东方汇理投资研究院报告指出，随着先行买家接近配置目标，单家央行购金规模或趋于收敛并对金价更敏感，但在美元走弱与全球债务扩张下，预计2027年底金价有望突破5000美元。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2026-12-27）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3788997" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3788995" target="_blank" rel="noopener">国金证券：MATCH法案与AI美元叙事承压，关注非AI资产分化机遇</a>
+  </div>
+  <p class="brief-summary">国金证券认为A股弱反弹正步入平台期，MATCH法案逆风将加速AI美元叙事循环承压，建议关注美元指数见顶回落后K型分化收敛下的非AI细分资产机遇。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2026-12-27）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3788995" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://finance.caixin.com/2026-12-27/102519388.html" target="_blank" rel="noopener">人身险保单可以避债吗？最高法明确保单价值可成为执行标的</a>
+  </div>
+  <p class="brief-summary">财新网公开标题显示，最高法明确保单价值可成为强制执行标的，厘清人身险保单在债务清偿中的执行边界（付费墙全文未展开）。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财新网（2026-12-27） · 仅公开摘要</span>
+    <a class="src-link" href="https://finance.caixin.com/2026-12-27/102519388.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://economy.caijing.com.cn/20261227/5199229.shtml" target="_blank" rel="noopener">高培勇：建设更高水平开放型经济体制，推动海南自贸港高质量发展</a>
+  </div>
+  <p class="brief-summary">高培勇撰文围绕海南自贸港封关运行背景下的开放型经济体制建设，论述以高水平制度型开放激发区域高质量发展动能。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财经杂志 / 财经十一人（2026-12-27）</span>
+    <a class="src-link" href="https://economy.caijing.com.cn/20261227/5199229.shtml" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="science_strategy">
+  <h3>国家科技战略与基础科学风向</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.casted.org.cn/p91/zlyxw/20261210/271113.html" target="_blank" rel="noopener">CASTED代表团赴南非参加2026年非洲科学外交大会并主办分论坛</a>
+  </div>
+  <p class="brief-summary">中国科学技术发展战略研究院代表团赴南非出席2026年非洲科学外交大会及南非科学论坛，并举办“科学中的女性与女童”分论坛，推进国际科学外交与政策交流。</p>
+  <div class="brief-foot">
+    <span class="src-tag">中国科学技术发展战略研究院（CASTED）（2026-12-10）</span>
+    <a class="src-link" href="http://www.casted.org.cn/p91/zlyxw/20261210/271113.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.casisd.cn/ttxw1/zlyjytt/202612/t20261207_8322491.html" target="_blank" rel="noopener">CASISD召开全体党员大会部署国家科技战略咨询重点工作</a>
+  </div>
+  <p class="brief-summary">中国科学院科技战略咨询研究院召开全体党员大会，推动党建引领与国家高端科技智库决策咨询主责主业深度融合。</p>
+  <div class="brief-foot">
+    <span class="src-tag">中国科学院科技战略咨询研究院（CASISD）（2026-12-07）</span>
+    <a class="src-link" href="http://www.casisd.cn/ttxw1/zlyjytt/202612/t20261207_8322491.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section>
+  </section>
+
+  <section id="radar">
+    <h2 class="sec-title">三、近期重磅报告与播客雷达</h2>
+    <div class="radar-grid">
+      <article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">智库</span>
+    <span class="src-tag">清华大学五道口金融学院（近期）</span>
+  </div>
+  <h4><a href="https://www.pbcsf.tsinghua.edu.cn/info/1154/10814.htm" target="_blank" rel="noopener">人民币强币之路的理论探讨和突破丨GEG50闭门研讨会</a></h4>
+  <p class="summary">全球经济治理五十人论坛（GEG50）与清华五道口举办闭门研讨会，多位学者围绕全球货币变局下人民币国际化、强币改革路径及理论框架突破展开深入研讨。</p>
+  <div class="card-foot"><a class="src-link" href="https://www.pbcsf.tsinghua.edu.cn/info/1154/10814.htm" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">期刊</span>
+    <span class="src-tag">《管理世界》（近期） · 仅公开摘要</span>
+  </div>
+  <h4><a href="http://www.mwm.net.cn/web/xq?leafId=226&amp;docId=6337" target="_blank" rel="noopener">地方政府融资平台的集团化与债务风险扩散</a></h4>
+  <p class="summary">《管理世界》最新期论文探讨地方政府融资平台集团化运作特征及其带来的债务风险扩散效应（付费墙全文未展开）。</p>
+  <div class="card-foot"><a class="src-link" href="http://www.mwm.net.cn/web/xq?leafId=226&amp;docId=6337" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">期刊</span>
+    <span class="src-tag">《管理世界》（近期） · 仅公开摘要</span>
+  </div>
+  <h4><a href="http://www.mwm.net.cn/web/xq?leafId=226&amp;docId=6336" target="_blank" rel="noopener">外需冲击、国内供应链与贸易信贷——来自中国企业供应链大数据的证据</a></h4>
+  <p class="summary">《管理世界》最新期论文基于中国企业供应链大数据，研究外部需求冲击如何沿国内供应链网络传导并影响贸易信贷行为（付费墙全文未展开）。</p>
+  <div class="card-foot"><a class="src-link" href="http://www.mwm.net.cn/web/xq?leafId=226&amp;docId=6336" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">周刊</span>
+    <span class="src-tag">财新周刊（2026-12-26） · 仅公开摘要</span>
+  </div>
+  <h4><a href="https://weekly.caixin.com/2026-12-26/102519166.html" target="_blank" rel="noopener">养老机构融资如何破题</a></h4>
+  <p class="summary">《财新周刊》深度报道关注老龄化背景下养老服务机构的融资困境与可持续商业化资金路径探索（付费墙全文未展开）。</p>
+  <div class="card-foot"><a class="src-link" href="https://weekly.caixin.com/2026-12-26/102519166.html" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article>
+    </div>
+  </section>
+
+  <footer>
+    SFU视野 · 点击任意条目标题或按钮即可前往源头阅读
+  </footer>
+</div>
+
+<div id="wechat-payload"><section style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',sans-serif;font-size:15px;line-height:1.75;color:#222222;letter-spacing:0.3px;padding:4px 2px;">
+<section style="background:#f4f7fb;border-left:4px solid #1e40af;padding:14px 16px 12px 16px;border-radius:4px;margin-bottom:26px;"><p style="margin:0 0 8px 0;font-size:12px;color:#1e40af;font-weight:600;letter-spacing:0.6px;">2026-12-27 · 约 7 分钟阅读 · 共 24 条精选</p><p style="margin:0 0 10px 0;font-size:13.5px;color:#475569;line-height:1.65;">OpenAI翁家翌用237行纯代码击败AlexNet；比亚迪拟至多7.8亿港元加码地平线；AI工具攻击银企直联链条引全行业排查。</p><section style="border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:4px;"><p style="margin:0 0 6px 0;font-size:12px;font-weight:700;color:#0f172a;">30 秒速览 · 今日核心信号</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>OpenAI工程师翁家翌用GPT-6.3 Astra生成的237行纯Python代码在ImageNet跑出66.0%准确率，正面击败AlexNet，引发对神经网络唯一路径的反思</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>比亚迪与地平线签署五年全方位战略合作协议，拟先认购约3.9亿港元股份并附带认股权证，悉数行权后总投资约7.8亿港元</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>黑客借助AI探测企业侧OA/ERP漏洞并借银企直联划转资金，天融信详解攻防链条；Claude Code负责人直言好框架都在做减法删减封装</p></section></section>
+<section style="margin-bottom:28px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">一、今日重点深度提炼</p>
+<section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">01</span>237行纯Python代码击败AlexNet，OpenAI翁家翌提出“启发式学习”新范式</p>
+<p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">AI 前沿</span></p>
+<p style="margin:0 0 8px 0;font-size:14.5px;color:#334155;text-align:justify;">OpenAI研究工程师翁家翌（开源强化学习库Tianshou、EnvPool作者）发布《Beating Neural Nets with Code》实验，在不依赖任何神经网络与梯度下降的前提下，由GPT-6.3 Astra生成仅237行纯Python代码，结合Fisher向量特征提取与岭回归，在ImageNet图像分类任务上取得66.0%准确率，正面超越深度学习经典模型AlexNet。他据此提出“启发式学习（Heuristic Learning）”思路，探讨神经网络是否只是通向AGI的过渡性“脚手架”，当大模型能直接合成高质量算法时，白盒化代码正展现出替代部分黑盒模型的潜力。</p>
+<p style="margin:0 0 8px 0;font-size:13.5px;color:#1e3a8a;background:#f8fafc;padding:8px 10px;border-radius:4px;"><strong>观察要点：</strong>当大模型的代码生成能力强到足以直接搜索并合成高效算法，“AI生成白盒代码”可能在部分视觉与推理任务上反向替代高耗能的神经网络训练。</p>
+<p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 量子位（2026-12-27）</p></section>
+<section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">02</span>比亚迪与地平线达成五年战略合作，拟出资至多约7.8亿港元加码智驾芯</p>
+<p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">硬科技 / 半导体</span></p>
+<p style="margin:0 0 8px 0;font-size:14.5px;color:#334155;text-align:justify;">地平线公告宣布与比亚迪签署为期五年的全方位战略合作框架协议，比亚迪将在原有持股基础上进一步扩大战略投资。根据协议，比亚迪拟以每股3.439港元认购地平线约1.134亿股B类普通股，对应认购金额约3.9亿港元；同时地平线将向比亚迪发行约0.929亿份非上市认股权证，初始行使价为每股4.20港元，若认股权证悉数行使，潜在总投资金额将达约7.8亿港元。双方将重点围绕智能驾驶、智能座舱、具身智能及全球供应链安全与协同展开深度绑定。</p>
+<p style="margin:0 0 8px 0;font-size:13.5px;color:#1e3a8a;background:#f8fafc;padding:8px 10px;border-radius:4px;"><strong>观察要点：</strong>头部整车厂与国产智驾芯片龙头的股权和五年期框架深度绑定，意味着车载计算平台竞争已从单点器件采购转向长期生态与供应链安全协同。</p>
+<p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 华尔街见闻（2026-12-27）</p></section>
+<section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">03</span>银企直联遭遇AI赋能入侵，天融信拆解“银行未破而企业失守”攻防链</p>
+<p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">数字经济 / 安全</span></p>
+<p style="margin:0 0 8px 0;font-size:14.5px;color:#334155;text-align:justify;">针对近期部分企业ERP、财务与资金管理系统疑似遭攻击导致银企直联账户资金异常划转的风险事件，网络安全企业天融信发布专题研判并推出全链路防护方案。拆解指出，此类攻击并未直接攻破银行核心系统，银行验签机制全程正常放行；真正失守的是防护相对薄弱的企业侧OA、ERP及司库业务节点——攻击者借助AI工具高效探测漏洞并潜入内网，在企业侧伪造或篡改转账指令后，直接借合法的银企直联信任通道完成资金转出。天融信建议企业开展终端、接口与审批流的全链路排查。</p>
+<p style="margin:0 0 8px 0;font-size:13.5px;color:#1e3a8a;background:#f8fafc;padding:8px 10px;border-radius:4px;"><strong>观察要点：</strong>AI大幅降低了黑客挖掘ERP/OA侧业务漏洞与伪造指令的门槛，金融风控边界必须从银行核心向企业内网司库与合法凭证调用链延伸。</p>
+<p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 华尔街见闻（2026-12-27）</p></section>
+</section>
+<section style="margin-bottom:28px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">二、五大领域快讯</p>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ AI 前沿、大模型与算力底座</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• Claude Code负责人直言：多Agent未现涌现，好框架都在删减Harness</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">Claude Code相关负责人在访谈中指出，多Agent架构在实际工程中并未如预期涌现出质变，复杂RAG有时反而不如直接输入纯文本高效，优秀工程框架正普遍做减法以删减冗余封装。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-27）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• OpenAI内部模型提出“算术张量几何”，向abc猜想与黎曼猜想发起冲击</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">OpenAI内部前沿模型先构建《张量渐近谱中的欧几里得几何》，再演化出“算术张量几何”框架并用于推导abc猜想与扩展黎曼猜想相关证明，引发学界对AI自主开创原创数学理论的震动。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-27）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 蚂蚁百灵开源Ling-3.3-flash：560B MoE激活25B，登顶开源Flash榜</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">12月26日蚂蚁百灵开源Ling-3.3-flash，支持1M上下文并在Artificial Analysis指数获41分、居开源Flash模型首位，同时完成对平头哥真武AI芯片的适配。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-26）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 鹏城实验室两项成果获2026年中国通信学会科学技术奖一等奖</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">鹏城实验室公布，实验室有两项科研成果获评2026年中国通信学会科学技术奖一等奖。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">鹏城实验室（2026-12-14）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 硬科技、半导体与先进制造</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 卫蓝新能源完成约20亿元Pre-IPO轮融资</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财新网公开标题披露，固态电池企业卫蓝新能源完成约20亿元Pre-IPO轮融资（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财新网（2026-12-27） · 仅公开摘要</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 旧时代密码告危，量子计算创业与后量子安全投资升温</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">伴随量子计算硬件路线加速突破，传统RSA/ECC加密体系面临潜在失效风险，后量子密码迁移与中性原子等量子计算创业项目正引发资本抢投。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-26）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 火线评论｜智能车扬帆出海，本地化征途漫漫</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财新网评论聚焦中国智能汽车出海进程中面临的海外合规、供应链协同与本地化运营挑战（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财新网（2026-12-27） · 仅公开摘要</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 数字经济、商业化与产业落地</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 腾讯研究院：AI让生产效率不再是瓶颈，挑战转向“组织与人”的协同</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">腾讯研究院“AI跃迁者调研”指出，AI Agent已大幅抹平个体执行成本，但局部提效未必自动转化为整体产出，组织正从传统分工转向“AI Agent协同与流程重构”的AI原生形态。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">腾讯研究院（近期）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• T-ask调研：AI用户整体付费率约9.8%，首次付费成商业化引爆点</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">腾讯研究院调研显示，AI使用频率与付费意愿高度正相关，日活用户付费率显著高于低频群体；用户开始为生产力增量付费，标志着AI消费市场迈入深度商业闭环。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">腾讯研究院（近期）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 朱岩：智能体资源规划（ARP），开启数智时代产业发展新范式</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">清华大学互联网产业研究院院长朱岩阐述“智能体资源规划（ARP）”与“算气化时代”演进逻辑，探讨数字空间、可信数据与产业智能体对产业组织方式的改造。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">清华大学互联网产业研究院（近期）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 王忠民：AI原生推动企业指数级增长，头部企业应提供外部性补偿</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财经杂志刊发王忠民观点指出，AI原生正推动企业实现指数级增长，同时呼吁行业头部企业在获取技术红利时向社会提供相应的外部性补偿。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财经杂志 / 财经十一人（2026-12-27）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 宏观经济、金融政策与资本市场</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 央行购金进入新阶段：更多央行加入，但单家买得更少且更看重价格</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">东方汇理投资研究院报告指出，随着先行买家接近配置目标，单家央行购金规模或趋于收敛并对金价更敏感，但在美元走弱与全球债务扩张下，预计2027年底金价有望突破5000美元。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-27）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 国金证券：MATCH法案与AI美元叙事承压，关注非AI资产分化机遇</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">国金证券认为A股弱反弹正步入平台期，MATCH法案逆风将加速AI美元叙事循环承压，建议关注美元指数见顶回落后K型分化收敛下的非AI细分资产机遇。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-27）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 人身险保单可以避债吗？最高法明确保单价值可成为执行标的</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财新网公开标题显示，最高法明确保单价值可成为强制执行标的，厘清人身险保单在债务清偿中的执行边界（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财新网（2026-12-27） · 仅公开摘要</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 高培勇：建设更高水平开放型经济体制，推动海南自贸港高质量发展</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">高培勇撰文围绕海南自贸港封关运行背景下的开放型经济体制建设，论述以高水平制度型开放激发区域高质量发展动能。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财经杂志 / 财经十一人（2026-12-27）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 国家科技战略与基础科学风向</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• CASTED代表团赴南非参加2026年非洲科学外交大会并主办分论坛</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">中国科学技术发展战略研究院代表团赴南非出席2026年非洲科学外交大会及南非科学论坛，并举办“科学中的女性与女童”分论坛，推进国际科学外交与政策交流。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">中国科学技术发展战略研究院（CASTED）（2026-12-10）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• CASISD召开全体党员大会部署国家科技战略咨询重点工作</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">中国科学院科技战略咨询研究院召开全体党员大会，推动党建引领与国家高端科技智库决策咨询主责主业深度融合。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">中国科学院科技战略咨询研究院（CASISD）（2026-12-07）</p></section>
+</section>
+<section style="margin-bottom:24px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">三、近期重磅报告与播客雷达</p>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">智库</span>人民币强币之路的理论探讨和突破丨GEG50闭门研讨会</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">全球经济治理五十人论坛（GEG50）与清华五道口举办闭门研讨会，多位学者围绕全球货币变局下人民币国际化、强币改革路径及理论框架突破展开深入研讨。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 清华大学五道口金融学院（近期）</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">期刊</span>地方政府融资平台的集团化与债务风险扩散</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">《管理世界》最新期论文探讨地方政府融资平台集团化运作特征及其带来的债务风险扩散效应（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 《管理世界》（近期） · 仅公开摘要</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">期刊</span>外需冲击、国内供应链与贸易信贷——来自中国企业供应链大数据的证据</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">《管理世界》最新期论文基于中国企业供应链大数据，研究外部需求冲击如何沿国内供应链网络传导并影响贸易信贷行为（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 《管理世界》（近期） · 仅公开摘要</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">周刊</span>养老机构融资如何破题</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">《财新周刊》深度报道关注老龄化背景下养老服务机构的融资困境与可持续商业化资金路径探索（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 财新周刊（2026-12-26） · 仅公开摘要</p></section>
+</section>
+<section style="margin-top:20px;padding:12px 14px;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;font-size:13px;color:#475569;line-height:1.6;">↙ 点击文末左下角 <strong style="color:#1e40af;">「阅读原文」</strong>，进入今日网页版，所有条目均可一键直达源头阅读。</section>
+</section></div>
+<div id="toast" class="toast">已复制公众号排版，可直接到公众号后台粘贴（Cmd+V）</div>
+
+<script>
+if (location.protocol !== 'file:') {
+  const btn = document.getElementById('copy-wechat-btn');
+  if (btn) btn.style.display = 'none';
+}
+async function copyWechat() {
+  const htmlContent = document.getElementById('wechat-payload').innerHTML;
+  const plainText = document.getElementById('wechat-payload').innerText;
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      const item = new ClipboardItem({
+        'text/html': new Blob([htmlContent], { type: 'text/html' }),
+        'text/plain': new Blob([plainText], { type: 'text/plain' })
+      });
+      await navigator.clipboard.write([item]);
+    } else {
+      const el = document.getElementById('wechat-payload');
+      el.style.display = 'block';
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand('copy');
+      sel.removeAllRanges();
+      el.style.display = 'none';
+    }
+    showToast('已复制公众号排版，可直接到公众号后台粘贴（Cmd+V）');
+  } catch (err) {
+    showToast('复制失败，请打开 wechat.html 手动全选复制');
+  }
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+</script>
+</body>
+</html>
