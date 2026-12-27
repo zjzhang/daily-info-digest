@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人间退场志｜12.27：义诊老医、雨林族长与回村养鸡的年轻人</title>
+<style>
+  :root {
+    --bg: #f6f3ed;
+    --card: #fcfaf7;
+    --ink: #1c1917;
+    --body: #3f3a36;
+    --muted: #78716c;
+    --accent: #8c6b4f;
+    --accent-soft: #ede6da;
+    --border: #e5dfd5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Songti SC", serif;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 24px 16px 64px; }
+  .top-switch {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: 14px; flex-wrap: wrap; font-size: 13px;
+  }
+  .top-switch a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .top-switch a:hover { text-decoration: underline; }
+  header.dusk {
+    background: #1c1917; color: #f5f0e8; border-radius: 12px; padding: 26px 24px 22px;
+    border-top: 3px solid #a67c52; margin-bottom: 24px;
+  }
+  .kicker { font-size: 12px; color: #bba892; letter-spacing: 2px; font-weight: 600; }
+  .big-count { font-size: 34px; font-weight: 700; margin: 6px 0 4px; color: #fafaf9; }
+  .big-count small { font-size: 15px; font-weight: 400; color: #d6d0c4; }
+  .sub-rate { font-size: 13px; color: #a8a29e; margin-bottom: 14px; }
+  .metaphor { border-top: 1px solid #332e2a; padding-top: 12px; font-size: 14.5px; color: #dfd9ce; margin: 0; }
+  .copy-btn {
+    margin-top: 12px; background: #8c6b4f; color: #fff; border: 0; border-radius: 6px;
+    padding: 6px 12px; font-size: 12.5px; cursor: pointer; font-weight: 600;
+  }
+  h2.sec {
+    text-align: center; font-size: 18px; margin: 32px 0 6px; color: var(--ink);
+  }
+  .sec-sub { text-align: center; font-size: 13.5px; color: var(--muted); margin: 0 0 18px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .panel {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px;
+  }
+  .panel h3 { margin: 0 0 12px; font-size: 14.5px; color: #44403c; }
+  .bar-row { margin-bottom: 11px; }
+  .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+  .bar-track { background: #e7e2d8; height: 6px; border-radius: 3px; overflow: hidden; }
+  .bar-fill { background: var(--accent); height: 6px; border-radius: 3px; }
+  .bar-fill.olive { background: #6b705c; }
+  .bar-note { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .method-note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .method-note a { color: var(--accent); }
+  .life-card {
+    background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    border-radius: 8px; padding: 18px 20px; margin-bottom: 16px;
+  }
+  .life-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+  .tag { background: var(--accent-soft); color: #6b4f35; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .lifespan { font-size: 12.5px; color: var(--muted); }
+  .life-card h3 { margin: 0 0 4px; font-size: 18px; }
+  .epithet { font-size: 13.5px; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+  .story { margin: 0 0 12px; font-size: 14.5px; color: var(--body); text-align: justify; }
+  .trace { background: #f2ede4; padding: 9px 12px; border-radius: 5px; font-size: 13.5px; margin-bottom: 10px; }
+  .life-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .src-name { font-size: 12px; color: var(--muted); }
+  .src-btn {
+    font-size: 12px; color: #6b4f35; background: var(--accent-soft); padding: 4px 11px;
+    border-radius: 999px; text-decoration: none; font-weight: 600;
+  }
+  .src-btn:hover { background: #e2d6c3; }
+  .roll-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 18px; }
+  .roll-list { list-style: none; margin: 0; padding: 0; }
+  .roll-group-hdr { padding: 14px 0 4px; font-size: 13px; font-weight: 700; color: var(--accent); border-top: 1px dashed #dcd4c6; margin-top: 6px; }
+  .roll-group-hdr:first-child { border-top: 0; margin-top: 0; padding-top: 8px; }
+  .roll-item { padding: 10px 0; border-bottom: 1px solid #ece7df; }
+  .roll-item:last-child { border-bottom: 0; }
+  .roll-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .roll-name { font-weight: 700; font-size: 15px; }
+  .roll-name a { color: var(--ink); text-decoration: none; }
+  .roll-name a:hover { color: var(--accent); text-decoration: underline; }
+  .roll-name small { font-weight: 400; color: var(--muted); font-size: 13px; }
+  .roll-meta { font-size: 12px; color: var(--muted); }
+  .roll-desc { font-size: 13.5px; color: var(--body); margin-top: 3px; }
+  .unnamed-wall {
+    margin-top: 14px; padding: 18px; background: #efe9de; border: 1px dashed #c7bba8;
+    border-radius: 10px; text-align: center;
+  }
+  .unnamed-wall h4 { margin: 0 0 6px; font-size: 15.5px; }
+  .unnamed-wall p { margin: 0; font-size: 13.5px; color: var(--body); }
+  .mirror {
+    background: #1c1917; color: #f5f0e8; border-radius: 10px; padding: 20px 22px; margin-top: 16px;
+  }
+  .mirror p { margin: 0 0 10px; font-size: 14.5px; color: #e7e2d8; }
+  .mirror .closing { margin: 0; text-align: right; color: #bba892; font-style: italic; font-size: 13.5px; }
+  #wechat-payload { display: none; }
+  footer { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-switch">
+    <a href="page.html">← 返回当期《每日信息参考》</a>
+    <a href="../index.html">全部历史归档</a>
+  </div>
+
+  <header class="dusk">
+    <div class="kicker">人间退场志 · 2026-12-27</div>
+    <div class="big-count">≈ 182,200 <small>人</small></div>
+    <div class="sub-rate">过去 24 小时全球离世估算 · 平均每秒约 2.1 人谢幕</div>
+    <p class="metaphor">这相当于在一天之内，两千架满载的宽体客机先后降落后旅客悉数散入夜色，再无返程；平均每过一秒钟，地球上就有 2.1 盏生命的灯火轻轻熄灭。绝大多数人离开时没有头条、没有讣闻，只在某个家庭的餐桌旁留下了一副从此空出的碗筷。</p>
+    <button id="copy-btn" class="copy-btn" onclick="copyWechat()">📋 复制公众号次条排版</button>
+  </header>
+
+  <h2 class="sec">Ⅰ · 众生画像：沉默的大多数</h2>
+  <p class="sec-sub">过去24小时全球约18.22万人走完一生。伦敦九旬义诊全科女医生、不在乎诺奖的哈佛化学顽童、秘鲁亚马孙守林族长、坐轮椅守冰场的花滑教母与36岁济南返乡养鸡青年同页谢幕。</p>
+  <div class="grid-2">
+    <div class="panel">
+      <h3>年龄与性别分布估算</h3>
+      <div class="bar-row">
+  <div class="bar-head"><span>男性</span><span>约 97,300 人 · <strong>53.4%</strong></span></div>
+  <div class="bar-track"><div class="bar-fill " style="width:53.4%"></div></div>
+  <div class="bar-note">各年龄段死亡率普遍高于女性</div>
+</div><div class="bar-row">
+  <div class="bar-head"><span>女性</span><span>约 84,900 人 · <strong>46.6%</strong></span></div>
+  <div class="bar-track"><div class="bar-fill " style="width:46.6%"></div></div>
+  <div class="bar-note">平均预期寿命更高，高龄段人数占比更高</div>
+</div>
+      <hr style="border:0;border-top:1px dashed #e5dfd5;margin:12px 0;">
+      <div class="bar-row">
+  <div class="bar-head"><span>70 岁及以上</span><span>约 96,600 人 · <strong>53.0%</strong></span></div>
+  <div class="bar-track"><div class="bar-fill " style="width:53.0%"></div></div>
+  <div class="bar-note">走过古稀之年的自然谢幕</div>
+</div><div class="bar-row">
+  <div class="bar-head"><span>50 – 69 岁</span><span>约 44,600 人 · <strong>24.5%</strong></span></div>
+  <div class="bar-track"><div class="bar-fill " style="width:24.5%"></div></div>
+  <div class="bar-note">心脑血管与肿瘤等慢病高发段</div>
+</div><div class="bar-row">
+  <div class="bar-head"><span>15 – 49 岁</span><span>约 21,900 人 · <strong>12.0%</strong></span></div>
+  <div class="bar-track"><div class="bar-fill " style="width:12.0%"></div></div>
+  <div class="bar-note">意外伤害、突发疾病与局部冲突</div>
+</div><div class="bar-row">
+  <div class="bar-head"><span>5 – 14 岁</span><span>约 4,000 人 · <strong>2.2%</strong></span></div>
+  <div class="bar-track"><div class="bar-fill " style="width:2.2%"></div></div>
+  <div class="bar-note">人类全生命周期死亡率最低的少年阶段</div>
+</div><div class="bar-row">
+  <div class="bar-head"><span>0 – 4 岁</span><span>约 15,100 人 · <strong>8.3%</strong></span></div>
+  <div class="bar-track"><div class="bar-fill " style="width:8.3%"></div></div>
+  <div class="bar-note">新生儿期并发症与低收入地区感染</div>
+</div>
+    </div>
+    <div class="panel">
+      <h3>告别原因与大洲分布估算</h3>
+      <div class="bar-row">
+  <div class="bar-head"><span>心血管疾病（冠心病、卒中等）</span><span>约 59,200 人 · <strong>32.5%</strong></span></div>
+  <div class="bar-track"><div class="bar-fill olive" style="width:32.5%"></div></div>
+  <div class="bar-note">全球头号死因，冬季尤为高发</div>
+</div><div class="bar-row">
+  <div class="bar-head"><span>神经退行性、糖尿病等其他慢病</span><span>约 33,200 人 · <strong>18.2%</strong></span></div>
+  <div class="bar-track"><div class="bar-fill olive" style="width:18.2%"></div></div>
+  <div class="bar-note">含阿尔茨海默病、肾脏病等</div>
+</div><div class="bar-row">
+  <div class="bar-head"><span>恶性肿瘤（各类癌症）</span><span>约 30,600 人 · <strong>16.8%</strong></span></div>
+  <div class="bar-track"><div class="bar-fill olive" style="width:16.8%"></div></div>
+  <div class="bar-note">全球约六分之一的告别源于癌症</div>
+</div><div class="bar-row">
+  <div class="bar-head"><span>传染病、孕产与新生儿疾病</span><span>约 24,600 人 · <strong>13.5%</strong></span></div>
+  <div class="bar-track"><div class="bar-fill olive" style="width:13.5%"></div></div>
+  <div class="bar-note">集中于中低收入国家与高龄感染</div>
+</div><div class="bar-row">
+  <div class="bar-head"><span>慢性呼吸疾病与下呼吸道感染</span><span>约 20,400 人 · <strong>11.2%</strong></span></div>
+  <div class="bar-track"><div class="bar-fill olive" style="width:11.2%"></div></div>
+  <div class="bar-note">慢阻肺与肺炎等</div>
+</div><div class="bar-row">
+  <div class="bar-head"><span>意外伤害与外部原因</span><span>约 14,200 人 · <strong>7.8%</strong></span></div>
+  <div class="bar-track"><div class="bar-fill olive" style="width:7.8%"></div></div>
+  <div class="bar-note">交通事故、跌倒、自然灾害与冲突等</div>
+</div>
+      <hr style="border:0;border-top:1px dashed #e5dfd5;margin:12px 0;">
+      <div class="bar-row">
+  <div class="bar-head"><span>亚洲</span><span>约 99,300 人 · <strong>54.5%</strong></span></div>
+  <div class="bar-track"><div class="bar-fill olive" style="width:54.5%"></div></div>
+  <div class="bar-note">人口基数最大，东亚老龄化、南亚与东南亚人口叠加</div>
+</div><div class="bar-row">
+  <div class="bar-head"><span>非洲</span><span>约 31,900 人 · <strong>17.5%</strong></span></div>
+  <div class="bar-track"><div class="bar-fill olive" style="width:17.5%"></div></div>
+  <div class="bar-note">人口年轻，但传染病与婴幼儿死亡占比偏高</div>
+</div><div class="bar-row">
+  <div class="bar-head"><span>欧洲</span><span>约 26,400 人 · <strong>14.5%</strong></span></div>
+  <div class="bar-track"><div class="bar-fill olive" style="width:14.5%"></div></div>
+  <div class="bar-note">深度老龄化社会，粗死亡率居各洲之首</div>
+</div><div class="bar-row">
+  <div class="bar-head"><span>美洲</span><span>约 23,100 人 · <strong>12.7%</strong></span></div>
+  <div class="bar-track"><div class="bar-fill olive" style="width:12.7%"></div></div>
+  <div class="bar-note">北美与拉丁美洲合计</div>
+</div><div class="bar-row">
+  <div class="bar-head"><span>大洋洲</span><span>约 1,500 人 · <strong>0.8%</strong></span></div>
+  <div class="bar-track"><div class="bar-fill olive" style="width:2.0%"></div></div>
+  <div class="bar-note">人口基数最小</div>
+</div>
+    </div>
+  </div>
+  <p class="method-note">
+    * 数据方法论：基于联合国人口司《世界人口展望》(UN WPP) 年度死亡率模型（年均约6360万人、日均基线17.42万人）与世卫组织《全球卫生估计》(WHO GHE) 结构折算，并计入北半球冬季心脑血管与呼吸道季节波动系数（统计模型估算值，非实时户籍汇总）。参考源：
+    <a href="https://population.un.org/wpp/" target="_blank" rel="noopener">UN World Population Prospects</a> ·
+    <a href="https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates" target="_blank" rel="noopener">WHO Global Health Estimates</a>
+  </p>
+
+  <h2 class="sec">Ⅱ · 被讲述的一生</h2>
+  <p class="sec-sub">所有具体人物均严格依据官方或权威媒体公开讣告核实</p>
+  <article class="life-card">
+  <div class="life-meta">
+    <div><span class="tag">普通人微光</span> <span class="tag" style="background:#e6dfd3;color:#57534e;margin-left:4px;">欧洲 · 英国伦敦</span></div>
+    <span class="lifespan">1935 – 2026.12（12.27 讣告）· 91 岁</span>
+  </div>
+  <h3>查米安·戈德温（Charmian &quot;Chum&quot; Goldwyn）</h3>
+  <div class="epithet">英国社区全科女医生 · 66岁退休后背起听诊器走进移民拘留中心义诊二十年</div>
+  <p class="story">她在伦敦社区诊所做了35年普通全科医生（GP），直到2001年退休。按理说66岁正是含饴弄孙、侍弄花园的年纪，七十多岁的她却重新背起出诊包，义务走进英国各地的移民拘留中心，替那些被拒签、身无分文且语言不通的寻求庇护者查验陈旧伤情、撰写详尽的医学法律报告。孙女在今日刊出的追忆文章里写到，奶奶把人生最后的二十多年，全部留给了那些在异国他乡最无人倾听的陌生人。</p>
+  <div class="trace"><strong>留痕：</strong>退休不是生命的收尾——有人在70岁以后，才刚刚开启自己最温柔也最勇敢的第二段人生。</div>
+  <div class="life-foot">
+    <span class="src-name">据 The Guardian · Other Lives（2026-12-27）</span>
+    <a class="src-btn" href="https://www.theguardian.com/society/2026/dec/27/charmian-goldwyn-obituary" target="_blank" rel="noopener">查看讣告出处 ↗</a>
+  </div>
+</article><article class="life-card">
+  <div class="life-meta">
+    <div><span class="tag">科学顽童</span> <span class="tag" style="background:#e6dfd3;color:#57534e;margin-left:4px;">北美 · 美国哈佛</span></div>
+    <span class="lifespan">1939 – 2026.11.19（12.25 讣告）· 87 岁</span>
+  </div>
+  <h3>乔治·怀特塞兹（George M. Whitesides）</h3>
+  <div class="epithet">哈佛大学化学大师 · 拿遍除诺奖外所有大奖，却笑着说“谁在乎呢”</div>
+  <p class="story">名下拥有逾130项专利、H指数一度高居全球在世化学家榜首，开创了软光刻与微流控技术。他几乎拿遍了化学界所有重磅荣誉，唯独屡次与诺贝尔奖擦肩而过——同事与弟子们年年替他意难平，老头自己却两手一摊笑答：“谁在乎呢？（Who cares?）”他一辈子把高深莫测的分子实验当成孩童搭积木般的创造性游戏，晚年最引以为傲的作品，是用几美分一张的折叠滤纸为缺医少药的贫穷地区制作便携疾病试纸。</p>
+  <div class="trace"><strong>留痕：</strong>真正的大家从不被某一枚奖章定义；把好奇心玩到87岁，本身就是最高级的勋章。</div>
+  <div class="life-foot">
+    <span class="src-name">据 The New York Times · Obituaries（2026-12-25）</span>
+    <a class="src-btn" href="https://www.nytimes.com/2026/12/25/science/george-whitesides-dead.html" target="_blank" rel="noopener">查看讣告出处 ↗</a>
+  </div>
+</article><article class="life-card">
+  <div class="life-meta">
+    <div><span class="tag">雨林守林人</span> <span class="tag" style="background:#e6dfd3;color:#57534e;margin-left:4px;">拉美 · 秘鲁亚马孙</span></div>
+    <span class="lifespan">1959 – 2026.12.26· 67 岁</span>
+  </div>
+  <h3>沙皮奥姆·诺宁戈·塞森（Shapiom Noningo Sesén）</h3>
+  <div class="epithet">秘鲁万皮斯原住民领袖 · 替一百三十万公顷亚马孙雨林立下自治契约的人</div>
+  <p class="story">生于秘鲁北部圣地亚哥河流域的热带雨林深处。面对非法采金汞污染、滥伐林木与输油管泄漏对祖辈水系的侵蚀，他用数十年时间划着独木舟串联起散落丛林的数十个村落，在2015年推动组建秘鲁首个原住民自治领地政府（万皮斯民族自治政府），将逾130万公顷原始森林与河流纳入族人共同守护之下。昨日他因病并发症离世，亚马孙流域的原住民社群纷纷发声致哀。</p>
+  <div class="trace"><strong>留痕：</strong>地球的肺叶之所以还在呼吸，是因为在遥远南美河谷里，真有人用一辈子替不会说话的森林站岗。</div>
+  <div class="life-foot">
+    <span class="src-name">据 Servindi 拉美原住民通讯社 / Wikidata（2026-12-26）</span>
+    <a class="src-btn" href="https://www.servindi.org/seccion-pueblos-indigenas-actualidad-noticias/26/12/2026/dolorosa-perdida-fallece-shapiom-noningo" target="_blank" rel="noopener">查看讣告出处 ↗</a>
+  </div>
+</article><article class="life-card">
+  <div class="life-meta">
+    <div><span class="tag">冰场造梦师</span> <span class="tag" style="background:#e6dfd3;color:#57534e;margin-left:4px;">欧洲 · 俄罗斯</span></div>
+    <span class="lifespan">1947 – 2026.12.27· 79 岁</span>
+  </div>
+  <h3>塔季扬娜·塔拉索娃（Tatiana Tarasova）</h3>
+  <div class="epithet">花样滑冰名人堂传奇教母 · 19岁因伤告别赛场，在挡板外托起7枚冬奥金牌</div>
+  <p class="story">19岁刚夺得世界大冬会双人滑冠军，便因严重肩伤被迫永远脱下比赛冰鞋。命运关上了她做明星选手的门，她却转身在冰冷的场边挡板外站了整整五十八年——她执教的弟子累计摘下7枚冬奥会金牌和41枚世锦赛、欧锦赛金牌，涵盖亚古丁、浅田真央等不同国籍的冰上名将，成为冬奥史上带出冠军最多的花滑教练。晚年坐上轮椅后，她仍裹着厚大衣守在冰场边盯着年轻人的每一次落冰，今日在莫斯科病逝。</p>
+  <div class="trace"><strong>留痕：</strong>自己折翼于19岁，却把后半生变成了一阵风，把一代又一代年轻人送上了最高领奖台。</div>
+  <div class="life-foot">
+    <span class="src-name">据 CTV News / Wikipedia (EN)（2026-12-27）</span>
+    <a class="src-btn" href="https://en.wikipedia.org/wiki/Tatiana_Tarasova" target="_blank" rel="noopener">查看讣告出处 ↗</a>
+  </div>
+</article><article class="life-card">
+  <div class="life-meta">
+    <div><span class="tag">山村养鸡人</span> <span class="tag" style="background:#e6dfd3;color:#57534e;margin-left:4px;">东亚 · 中国山东</span></div>
+    <span class="lifespan">1990 – 2026.12.25（12.26 讣告）· 36 岁</span>
+  </div>
+  <h3>李洪文（“小李教练回村养鸡”）</h3>
+  <div class="epithet">原济南驾校教练、返乡新农人 · 以为背痛只是山里受凉，倒在36岁冬日下午</div>
+  <p class="story">他原本是山东济南一名普通的学车教练，前些年选择回到南部山区承包山林生态养鸡，每天拍下拌饲料、修鸡舍与山间晨雾的琐碎日常，凭着实在肯干攒下两百多万爱看他过日子的观众。家属透露，出事前几天他曾提过背部疼痛，但以为只是冬日山里干活受了凉，没舍得停下手里的活去医院检查；12月25日午后突发急性心肌梗死，匆匆离世，年仅36岁。</p>
+  <div class="trace"><strong>留痕：</strong>冬季是急性心梗最凶险的时节，不典型的背痛与胸闷往往是身体最后的报警。再忙着奔生活，也请替家人顾惜自己的身体。</div>
+  <div class="life-foot">
+    <span class="src-name">据 澎湃新闻 / 家属公开讣告（2026-12-26）</span>
+    <a class="src-btn" href="https://www.thepaper.cn/newsDetail_forward_34797727" target="_blank" rel="noopener">查看讣告出处 ↗</a>
+  </div>
+</article>
+
+  <h2 class="sec">Ⅲ · 近日留名录</h2>
+  <p class="sec-sub">点击姓名可跳转至公开百科或讣告来源</p>
+  <div class="roll-box">
+    <ul class="roll-list"><li class="roll-group-hdr">▍ 美洲（北美与拉丁美洲）</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://en.wikipedia.org/wiki/Larry_Kentera" target="_blank" rel="noopener">拉里·肯特拉（Larry Kentera）</a> <small>· 102 岁</small></span>
+    <span class="roll-meta">12.26 · 美国 · 亚利桑那 · Wikipedia (EN)</span>
+  </div>
+  <div class="roll-desc">美国大学橄榄球老教练，走过整整一个世纪零两年的漫长赛场人生。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://en.wikipedia.org/wiki/Rog%C3%A9rio_M%C3%A1rcico" target="_blank" rel="noopener">罗热里奥·马尔西科（Rogério Márcico）</a> <small>· 96 岁</small></span>
+    <span class="roll-meta">12.25 · 巴西 · Wikipedia (EN)</span>
+  </div>
+  <div class="roll-desc">巴西资深戏剧与电视演员，曾出演经典温情剧集《我亲爱的甜橙树》。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://www.nytimes.com/2026/12/25/us/russell-targ-dead.html" target="_blank" rel="noopener">罗素·塔格（Russell Targ）</a> <small>· 92 岁</small></span>
+    <span class="roll-meta">12.25讣告 · 美国 · 加州 · The New York Times</span>
+  </div>
+  <div class="roll-desc">激光物理学家，早年参与激光技术先驱研发，后因在斯坦福研究所主持超心理学“遥视”实验一生饱受热议。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://www.nytimes.com/2026/12/23/us/robert-eisenman-dead.html" target="_blank" rel="noopener">罗伯特·艾森曼（Robert Eisenman）</a> <small>· 89 岁</small></span>
+    <span class="roll-meta">12.23讣告 · 美国 · The New York Times</span>
+  </div>
+  <div class="roll-desc">中东考古与历史学者，曾带头打破学界小圈子封锁，推动《死海古卷》未公开照片向全球研究者开放。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://www.theguardian.com/film/2026/dec/27/lance-henriksen-obituary" target="_blank" rel="noopener">兰斯·亨利克森（Lance Henriksen）</a> <small>· 86 岁</small></span>
+    <span class="roll-meta">12.27卫报讣告 · 美国 · The Guardian</span>
+  </div>
+  <div class="roll-desc">硬派性格演员，《异形2》中忠诚仿生人“主教”扮演者；童年颠沛辍学，直到30岁才靠自己看剧本学会识字。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://www.nytimes.com/2026/12/27/obituaries/norbert-putnam-dead.html" target="_blank" rel="noopener">诺伯特·普特南（Norbert Putnam）</a> <small>· 84 岁</small></span>
+    <span class="roll-meta">12.24 · 美国 · 纳什维尔 · The New York Times</span>
+  </div>
+  <div class="roll-desc">传奇录音室贝斯手与制作人，在猫王、多莉·帕顿与琼·贝兹上百首金曲背后弹奏低音。</div>
+</li><li class="roll-group-hdr">▍ 欧洲（西欧、北欧与东欧）</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://en.wikipedia.org/wiki/Gennady_Pishchayev" target="_blank" rel="noopener">根纳季·皮夏耶夫（Gennady Pishchayev）</a> <small>· 99 岁</small></span>
+    <span class="roll-meta">12.24 · 俄罗斯 · Wikipedia (EN)</span>
+  </div>
+  <div class="roll-desc">罕见的高音抒情男高音歌唱家，唱满大半个世纪，距百岁生日仅一步之遥。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://en.wikipedia.org/wiki/Kazimierz_Wi%C5%9Bniak" target="_blank" rel="noopener">卡齐米日·维希尼亚克（Kazimierz Wiśniak）</a> <small>· 95 岁</small></span>
+    <span class="roll-meta">12.25公布 · 波兰 · 克拉科夫 · Wikipedia (EN)</span>
+  </div>
+  <div class="roll-desc">舞台美术家与插画家，1956年共同创办波兰传奇文艺据点“公羊地窖”艺术酒馆。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://en.wikipedia.org/wiki/Mitch_Murray" target="_blank" rel="noopener">米奇·默里（Mitch Murray）</a> <small>· 86 岁</small></span>
+    <span class="roll-meta">12.26 · 英国 · Wikipedia (EN)</span>
+  </div>
+  <div class="roll-desc">英伦流行音乐词曲作者，曾写出1960年代多首排行榜冠军单曲。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://www.theguardian.com/education/2026/dec/27/clive-bush-obituary" target="_blank" rel="noopener">克莱夫·布什（Clive Bush）</a> <small>· 84 岁</small></span>
+    <span class="roll-meta">12.27讣告 · 英国 · 华威 · The Guardian · Other Lives</span>
+  </div>
+  <div class="roll-desc">华威大学文学教师，1960年代率先将美国现代文学与跨学科文化研究引入英国高校讲堂。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://en.wikipedia.org/wiki/Erik_Sol%C3%A9r" target="_blank" rel="noopener">埃里克·索莱尔（Erik Solér）</a> <small>· 66 岁</small></span>
+    <span class="roll-meta">12.24 · 挪威 · Wikipedia (EN)</span>
+  </div>
+  <div class="roll-desc">挪威国家队前足球中场，在与渐冻症（ALS）漫长抗争后平静谢幕。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://zh.wikipedia.org/wiki/%E7%B6%AD%E5%85%8B%E6%89%98%C2%B7%E7%B4%A2%E5%88%A9%E4%BA%9E%E8%AB%BE%E5%A4%AB" target="_blank" rel="noopener">维克托·索利亚诺夫（Viktor Solyanov）</a> <small>· 29 岁</small></span>
+    <span class="roll-meta">12.26 · 乌克兰 · 维基百科</span>
+  </div>
+  <div class="roll-desc">乌克兰青年跨栏运动员，在战火中阵亡，没能跨过30岁的门槛。</div>
+</li><li class="roll-group-hdr">▍ 东南亚（大马、菲律宾、印尼、泰国）</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://en.wikipedia.org/wiki/Hernando_Perez" target="_blank" rel="noopener">埃尔南多·佩雷斯（Hernando Perez）</a> <small>· 87 岁</small></span>
+    <span class="roll-meta">12.24 · 菲律宾 · Wikipedia (EN)</span>
+  </div>
+  <div class="roll-desc">菲律宾前司法部长，晚年长期主持八打雁大学教育事务。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://www.wikidata.org/wiki/Q16140178" target="_blank" rel="noopener">佩特·波塔兰（Phet Photharam）</a> <small>· 77 岁</small></span>
+    <span class="roll-meta">12.18 · 泰国 · 叻丕府 · Wikidata SEA</span>
+  </div>
+  <div class="roll-desc">泰国民间乡土歌谣（Luk Thung）老歌手，唱了一辈子稻田、渡口与平民悲欢。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://www.nst.com.my/news/regional/2026/12/1606400/ex-melaka-assemblyman-ghazale-muhamad-dies-aged-70" target="_blank" rel="noopener">加扎勒·穆罕默德（Ghazale Muhamad）</a> <small>· 70 岁</small></span>
+    <span class="roll-meta">12.26 · 马来西亚 · 马六甲 · New Straits Times</span>
+  </div>
+  <div class="roll-desc">马六甲州议会前副议长，深耕州属基层公共事务十余年。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://www.wikidata.org/wiki/Q12499326" target="_blank" rel="noopener">穆哈迪·塞蒂亚布迪（Muhadi Setiabudi）</a> <small>· 65 岁</small></span>
+    <span class="roll-meta">12.17 · 印度尼西亚 · 中爪哇 · Wikidata SEA</span>
+  </div>
+  <div class="roll-desc">从沙石卡车司机白手起家的印尼平民实业家，发达后在家乡小城办起大学与医院。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://en.wikipedia.org/wiki/Deaths_in_December_2026" target="_blank" rel="noopener">穆阿迈尔·塔基夫（Muammar Thaqif Mohd Zawawi）</a> <small>· 19 岁</small></span>
+    <span class="roll-meta">12.25 · 马来西亚 · 吉兰丹 · 马来西亚公开报道</span>
+  </div>
+  <div class="roll-desc">马来西亚陆军年轻列兵，在柔佛河域执勤时不幸落水殉职，年仅19岁便魂归故里。</div>
+</li><li class="roll-group-hdr">▍ 东亚（中国两岸与日本）</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://www.nytimes.com/2026/12/23/world/asia/kazuo-odachi-dead.html" target="_blank" rel="noopener">大馆一夫（Kazuo Odachi）</a> <small>· 99 岁</small></span>
+    <span class="roll-meta">12.23讣告 · 日本 · The New York Times</span>
+  </div>
+  <div class="roll-desc">二战末期曾七次被编入“神风特攻队”升空却幸存的少年飞行员，晚年写书警示战争狂热如何把年轻人推向毁灭。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://zh.wikipedia.org/wiki/2026%E5%B9%B412%E6%9C%88%E9%80%9D%E4%B8%96%E4%BA%BA%E7%89%A9%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">靳凯华</a> <small>· 90 岁</small></span>
+    <span class="roll-meta">12.22 · 中国 · 维基百科</span>
+  </div>
+  <div class="roll-desc">老一辈钢琴家与音乐教育工作者，琴键旁伴随几代学子成长。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://zh.wikipedia.org/wiki/2026%E5%B9%B412%E6%9C%88%E9%80%9D%E4%B8%96%E4%BA%BA%E7%89%A9%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">赖松村</a> <small>· 81 岁</small></span>
+    <span class="roll-meta">12.26 · 中国台湾 · 苗栗 · 维基百科</span>
+  </div>
+  <div class="roll-desc">苗栗县通霄镇五北里老里长，一辈子守在乡镇街巷操持邻里琐事。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://zh.wikipedia.org/wiki/2026%E5%B9%B412%E6%9C%88%E9%80%9D%E4%B8%96%E4%BA%BA%E7%89%A9%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">张华</a> <small>· 28 岁</small></span>
+    <span class="roll-meta">12.25 · 中国 · 维基百科</span>
+  </div>
+  <div class="roll-desc">青年舞者，在最轻盈舒展的年纪匆匆谢幕。</div>
+</li><li class="roll-group-hdr">▍ 南亚、中东与大洋洲</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://en.wikipedia.org/wiki/Shankar_Nath_Rimal" target="_blank" rel="noopener">尚卡尔·纳特·里马尔（Shankar Nath Rimal）</a> <small>· 91 岁</small></span>
+    <span class="roll-meta">12.26 · 尼泊尔 · 加德满都 · Wikipedia (EN)</span>
+  </div>
+  <div class="roll-desc">尼泊尔土木工程师与建筑师，1962年受托精确拟定了世界上唯一非矩形国旗——尼泊尔双三角国旗的几何作图标准。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://www.theguardian.com/media/2026/dec/27/ian-richardson-obituary" target="_blank" rel="noopener">伊恩·理查森（Ian Richardson）</a> <small>· 89 岁</small></span>
+    <span class="roll-meta">12.27讣告 · 澳大利亚 / 英国 · The Guardian · Other Lives</span>
+  </div>
+  <div class="roll-desc">生于澳洲维多利亚州煤矿小镇，在BBC世界广播服务部统筹驻外记者数十年，至死乡音未改。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://en.wikipedia.org/wiki/Iqbal_Bahar_Chowdhury" target="_blank" rel="noopener">伊克巴尔·巴哈尔·乔杜里（Iqbal Bahar Chowdhury）</a> <small>· 86 岁</small></span>
+    <span class="roll-meta">12.26 · 孟加拉国 · Wikipedia (EN)</span>
+  </div>
+  <div class="roll-desc">资深新闻播音员与诗歌朗诵家，几代孟加拉听众熟悉的声音。</div>
+</li><li class="roll-item">
+  <div class="roll-top">
+    <span class="roll-name"><a href="https://en.wikipedia.org/wiki/K._Jayakumar" target="_blank" rel="noopener">K·贾亚库马尔（K. Jayakumar）</a> <small>· 74 岁</small></span>
+    <span class="roll-meta">12.27 · 印度 · 喀拉拉邦 · Wikipedia (EN)</span>
+  </div>
+  <div class="roll-desc">马拉雅拉姆语诗人与词作家，公务之余写下上百首传唱南印度的抒情诗，今日因心脏骤停离世。</div>
+</li></ul>
+  </div>
+  <div class="unnamed-wall">
+    <h4>…… 以及今日另外约 182,170 位未留名者</h4>
+    <p>他们没有百科词条，也没有媒体讣闻，只作为某位父母、伴侣、挚友或孩子被铭记。在此一并记下一笔。</p>
+  </div>
+
+  <h2 class="sec">Ⅳ · 今日留白</h2>
+  <div class="mirror">
+    <p>你看今天这张名单：有人活到了 102 岁，有人停在 19 岁的军旅河滩和 29 岁的战壕；有 87 岁不在乎诺贝尔奖、把化学玩成积木游戏的哈佛教授，也有 36 岁在济南山村喂鸡、以为背痛只是受凉而没舍得去医院的普通年轻人。我们总以为“来日方长”是默认配置，其实它只是幸存者的错觉。如果某一天我们也会毫无预告地排进这十八万分之一，那么今天——身体不舒服就早点去查，想说的话别攒到明年，去过你自己真正觉得有意思的一天。</p>
+    <p class="closing">在今日 18.2 万次告别之后，你仍拥有完整的明天。</p>
+  </div>
+
+  <footer>SFU视野 · 人间退场志 ｜ 向死而生，珍惜此刻</footer>
+</div>
+<div id="wechat-payload"><section style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Songti SC',serif;font-size:15px;line-height:1.82;color:#292524;letter-spacing:0.35px;padding:4px 2px;background:#ffffff;">
+<section style="background:#1c1917;color:#f5f0e8;padding:22px 20px 20px 20px;border-radius:8px;margin-bottom:26px;border-top:3px solid #a67c52;"><p style="margin:0 0 6px 0;font-size:11.5px;color:#bba892;letter-spacing:2px;font-weight:600;">人间退场志 · 2026-12-27</p><p style="margin:0 0 4px 0;font-size:28px;font-weight:700;color:#fafaf9;letter-spacing:0.5px;line-height:1.3;">≈ 182,200 <span style="font-size:15px;font-weight:400;color:#d6d0c4;">人</span></p><p style="margin:0 0 14px 0;font-size:12.5px;color:#a8a29e;">过去 24 小时全球离世估算 · 平均每秒约 2.1 人谢幕</p><section style="border-top:1px solid #332e2a;padding-top:12px;"><p style="margin:0;font-size:13.8px;color:#dfd9ce;line-height:1.75;text-align:justify;">这相当于在一天之内，两千架满载的宽体客机先后降落后旅客悉数散入夜色，再无返程；平均每过一秒钟，地球上就有 2.1 盏生命的灯火轻轻熄灭。绝大多数人离开时没有头条、没有讣闻，只在某个家庭的餐桌旁留下了一副从此空出的碗筷。</p></section></section>
+<section style="margin-bottom:30px;"><p style="margin:0 0 4px 0;font-size:12px;color:#8c6b4f;letter-spacing:1.5px;font-weight:600;text-align:center;">— · Ⅰ · —</p><p style="margin:0 0 6px 0;font-size:17px;font-weight:700;color:#1c1917;text-align:center;">众生画像：沉默的大多数</p><p style="margin:0 0 16px 0;font-size:13.5px;color:#57534e;text-align:center;line-height:1.65;">他们中的 99.99% 未曾登上新闻，但每一次呼吸的停驻都有迹可循</p>
+<section style="background:#faf8f5;border:1px solid #e7e2d8;border-radius:7px;padding:15px 15px 10px 15px;margin-bottom:14px;"><p style="margin:0 0 10px 0;font-size:13.5px;font-weight:700;color:#44403c;">▍ 性别与生命刻度</p><section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed #e5dfd5;"><section style="display:flex;justify-content:space-between;font-size:12.5px;color:#44403c;margin-bottom:5px;"><span><strong>男性 53.4%</strong>（约 97,300 人）</span><span>（约 84,900 人）<strong>女性 46.6%</strong></span></section><section style="display:flex;height:8px;border-radius:4px;overflow:hidden;background:#e7e2d8;"><section style="width:53.4%;background:#57534e;height:8px;"></section><section style="width:46.6%;background:#b08968;height:8px;"></section></section></section><section style="margin-bottom:11px;"><section style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-size:13.5px;color:#292524;font-weight:500;">70 岁及以上</span><span style="font-size:12.5px;color:#57534e;">约 96,600 人 · <strong>53.0%</strong></span></section><section style="background:#e7e2d8;height:6px;border-radius:3px;overflow:hidden;"><section style="width:53.0%;background:#8c6b4f;height:6px;border-radius:3px;"></section></section><p style="margin:2px 0 0 0;font-size:11.5px;color:#8c857b;line-height:1.45;">走过古稀之年的自然谢幕</p></section><section style="margin-bottom:11px;"><section style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-size:13.5px;color:#292524;font-weight:500;">50 – 69 岁</span><span style="font-size:12.5px;color:#57534e;">约 44,600 人 · <strong>24.5%</strong></span></section><section style="background:#e7e2d8;height:6px;border-radius:3px;overflow:hidden;"><section style="width:24.5%;background:#8c6b4f;height:6px;border-radius:3px;"></section></section><p style="margin:2px 0 0 0;font-size:11.5px;color:#8c857b;line-height:1.45;">心脑血管与肿瘤等慢病高发段</p></section><section style="margin-bottom:11px;"><section style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-size:13.5px;color:#292524;font-weight:500;">15 – 49 岁</span><span style="font-size:12.5px;color:#57534e;">约 21,900 人 · <strong>12.0%</strong></span></section><section style="background:#e7e2d8;height:6px;border-radius:3px;overflow:hidden;"><section style="width:12.0%;background:#8c6b4f;height:6px;border-radius:3px;"></section></section><p style="margin:2px 0 0 0;font-size:11.5px;color:#8c857b;line-height:1.45;">意外伤害、突发疾病与局部冲突</p></section><section style="margin-bottom:11px;"><section style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-size:13.5px;color:#292524;font-weight:500;">5 – 14 岁</span><span style="font-size:12.5px;color:#57534e;">约 4,000 人 · <strong>2.2%</strong></span></section><section style="background:#e7e2d8;height:6px;border-radius:3px;overflow:hidden;"><section style="width:2.2%;background:#8c6b4f;height:6px;border-radius:3px;"></section></section><p style="margin:2px 0 0 0;font-size:11.5px;color:#8c857b;line-height:1.45;">人类全生命周期死亡率最低的少年阶段</p></section><section style="margin-bottom:11px;"><section style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-size:13.5px;color:#292524;font-weight:500;">0 – 4 岁</span><span style="font-size:12.5px;color:#57534e;">约 15,100 人 · <strong>8.3%</strong></span></section><section style="background:#e7e2d8;height:6px;border-radius:3px;overflow:hidden;"><section style="width:8.3%;background:#8c6b4f;height:6px;border-radius:3px;"></section></section><p style="margin:2px 0 0 0;font-size:11.5px;color:#8c857b;line-height:1.45;">新生儿期并发症与低收入地区感染</p></section></section>
+<section style="background:#faf8f5;border:1px solid #e7e2d8;border-radius:7px;padding:15px 15px 12px 15px;margin-bottom:10px;"><p style="margin:0 0 10px 0;font-size:13.5px;font-weight:700;color:#44403c;">▍ 告别缘由与地域分布</p><section style="margin-bottom:11px;"><section style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-size:13.5px;color:#292524;font-weight:500;">心血管疾病（冠心病、卒中等）</span><span style="font-size:12.5px;color:#57534e;">约 59,200 人 · <strong>32.5%</strong></span></section><section style="background:#e7e2d8;height:6px;border-radius:3px;overflow:hidden;"><section style="width:32.5%;background:#6b705c;height:6px;border-radius:3px;"></section></section></section><section style="margin-bottom:11px;"><section style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-size:13.5px;color:#292524;font-weight:500;">神经退行性、糖尿病等其他慢病</span><span style="font-size:12.5px;color:#57534e;">约 33,200 人 · <strong>18.2%</strong></span></section><section style="background:#e7e2d8;height:6px;border-radius:3px;overflow:hidden;"><section style="width:18.2%;background:#6b705c;height:6px;border-radius:3px;"></section></section></section><section style="margin-bottom:11px;"><section style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-size:13.5px;color:#292524;font-weight:500;">恶性肿瘤（各类癌症）</span><span style="font-size:12.5px;color:#57534e;">约 30,600 人 · <strong>16.8%</strong></span></section><section style="background:#e7e2d8;height:6px;border-radius:3px;overflow:hidden;"><section style="width:16.8%;background:#6b705c;height:6px;border-radius:3px;"></section></section></section><section style="margin-bottom:11px;"><section style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-size:13.5px;color:#292524;font-weight:500;">传染病、孕产与新生儿疾病</span><span style="font-size:12.5px;color:#57534e;">约 24,600 人 · <strong>13.5%</strong></span></section><section style="background:#e7e2d8;height:6px;border-radius:3px;overflow:hidden;"><section style="width:13.5%;background:#6b705c;height:6px;border-radius:3px;"></section></section></section><section style="margin-bottom:11px;"><section style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-size:13.5px;color:#292524;font-weight:500;">慢性呼吸疾病与下呼吸道感染</span><span style="font-size:12.5px;color:#57534e;">约 20,400 人 · <strong>11.2%</strong></span></section><section style="background:#e7e2d8;height:6px;border-radius:3px;overflow:hidden;"><section style="width:11.2%;background:#6b705c;height:6px;border-radius:3px;"></section></section></section><section style="margin-bottom:11px;"><section style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-size:13.5px;color:#292524;font-weight:500;">意外伤害与外部原因</span><span style="font-size:12.5px;color:#57534e;">约 14,200 人 · <strong>7.8%</strong></span></section><section style="background:#e7e2d8;height:6px;border-radius:3px;overflow:hidden;"><section style="width:7.8%;background:#6b705c;height:6px;border-radius:3px;"></section></section></section><section style="margin-top:12px;padding-top:10px;border-top:1px dashed #e5dfd5;"><p style="margin:0 0 4px 0;font-size:12.5px;font-weight:600;color:#44403c;">地域分布估算</p><p style="margin:0;font-size:12.5px;color:#57534e;line-height:1.7;">亚洲 54.5%（约9.9万） · 非洲 17.5%（约3.1万） · 欧洲 14.5%（约2.6万） · 美洲 12.7%（约2.3万） · 大洋洲 0.8%（约1,500）</p></section></section><p style="margin:0;font-size:11.5px;color:#8c857b;line-height:1.55;">* 注：基于联合国人口司《世界人口展望》(UN WPP) 年度死亡率模型（年均约6360万人、日均基线17.42万人）与世卫组织《全球卫生估计》(WHO GHE) 结构折算，并计入北半球冬季心脑血管与呼吸道季节波动系数（统计模型估算值，非实时户籍汇总）。</p></section>
+<section style="margin-bottom:30px;"><p style="margin:0 0 4px 0;font-size:12px;color:#8c6b4f;letter-spacing:1.5px;font-weight:600;text-align:center;">— · Ⅱ · —</p><p style="margin:0 0 6px 0;font-size:17px;font-weight:700;color:#1c1917;text-align:center;">被讲述的一生</p><p style="margin:0 0 16px 0;font-size:13.5px;color:#57534e;text-align:center;line-height:1.65;">有改写时代的拓荒者，也有在寒夜水塘边停步的普通人</p>
+<section style="margin-bottom:16px;padding:16px 16px 14px 16px;background:#faf8f5;border:1px solid #e7e2d8;border-left:3px solid #8c6b4f;border-radius:6px;"><section style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;"><section><span style="font-size:11.5px;background:#ede7dc;color:#6b4f35;padding:2px 8px;border-radius:3px;font-weight:600;">普通人微光</span><span style="font-size:11.5px;background:#e6dfd3;color:#57534e;padding:2px 7px;border-radius:3px;margin-left:5px;">欧洲 · 英国伦敦</span></section><span style="font-size:12px;color:#78716c;">1935 – 2026.12（12.27 讣告）· 91 岁</span></section><p style="margin:0 0 4px 0;font-size:16.5px;font-weight:700;color:#1c1917;line-height:1.45;">查米安·戈德温（Charmian &quot;Chum&quot; Goldwyn）</p><p style="margin:0 0 10px 0;font-size:13px;color:#8c6b4f;font-weight:600;line-height:1.5;">英国社区全科女医生 · 66岁退休后背起听诊器走进移民拘留中心义诊二十年</p><p style="margin:0 0 10px 0;font-size:14.2px;color:#292524;line-height:1.82;text-align:justify;">她在伦敦社区诊所做了35年普通全科医生（GP），直到2001年退休。按理说66岁正是含饴弄孙、侍弄花园的年纪，七十多岁的她却重新背起出诊包，义务走进英国各地的移民拘留中心，替那些被拒签、身无分文且语言不通的寻求庇护者查验陈旧伤情、撰写详尽的医学法律报告。孙女在今日刊出的追忆文章里写到，奶奶把人生最后的二十多年，全部留给了那些在异国他乡最无人倾听的陌生人。</p>
+<section style="background:#f2ede4;padding:8px 11px;border-radius:4px;margin-bottom:8px;"><p style="margin:0;font-size:13px;color:#44403c;line-height:1.65;"><strong style="color:#6b4f35;">留痕：</strong>退休不是生命的收尾——有人在70岁以后，才刚刚开启自己最温柔也最勇敢的第二段人生。</p></section>
+<p style="margin:0;font-size:11.5px;color:#8c857b;text-align:right;">—— 据 The Guardian · Other Lives（2026-12-27）</p></section>
+<section style="margin-bottom:16px;padding:16px 16px 14px 16px;background:#faf8f5;border:1px solid #e7e2d8;border-left:3px solid #8c6b4f;border-radius:6px;"><section style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;"><section><span style="font-size:11.5px;background:#ede7dc;color:#6b4f35;padding:2px 8px;border-radius:3px;font-weight:600;">科学顽童</span><span style="font-size:11.5px;background:#e6dfd3;color:#57534e;padding:2px 7px;border-radius:3px;margin-left:5px;">北美 · 美国哈佛</span></section><span style="font-size:12px;color:#78716c;">1939 – 2026.11.19（12.25 讣告）· 87 岁</span></section><p style="margin:0 0 4px 0;font-size:16.5px;font-weight:700;color:#1c1917;line-height:1.45;">乔治·怀特塞兹（George M. Whitesides）</p><p style="margin:0 0 10px 0;font-size:13px;color:#8c6b4f;font-weight:600;line-height:1.5;">哈佛大学化学大师 · 拿遍除诺奖外所有大奖，却笑着说“谁在乎呢”</p><p style="margin:0 0 10px 0;font-size:14.2px;color:#292524;line-height:1.82;text-align:justify;">名下拥有逾130项专利、H指数一度高居全球在世化学家榜首，开创了软光刻与微流控技术。他几乎拿遍了化学界所有重磅荣誉，唯独屡次与诺贝尔奖擦肩而过——同事与弟子们年年替他意难平，老头自己却两手一摊笑答：“谁在乎呢？（Who cares?）”他一辈子把高深莫测的分子实验当成孩童搭积木般的创造性游戏，晚年最引以为傲的作品，是用几美分一张的折叠滤纸为缺医少药的贫穷地区制作便携疾病试纸。</p>
+<section style="background:#f2ede4;padding:8px 11px;border-radius:4px;margin-bottom:8px;"><p style="margin:0;font-size:13px;color:#44403c;line-height:1.65;"><strong style="color:#6b4f35;">留痕：</strong>真正的大家从不被某一枚奖章定义；把好奇心玩到87岁，本身就是最高级的勋章。</p></section>
+<p style="margin:0;font-size:11.5px;color:#8c857b;text-align:right;">—— 据 The New York Times · Obituaries（2026-12-25）</p></section>
+<section style="margin-bottom:16px;padding:16px 16px 14px 16px;background:#faf8f5;border:1px solid #e7e2d8;border-left:3px solid #8c6b4f;border-radius:6px;"><section style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;"><section><span style="font-size:11.5px;background:#ede7dc;color:#6b4f35;padding:2px 8px;border-radius:3px;font-weight:600;">雨林守林人</span><span style="font-size:11.5px;background:#e6dfd3;color:#57534e;padding:2px 7px;border-radius:3px;margin-left:5px;">拉美 · 秘鲁亚马孙</span></section><span style="font-size:12px;color:#78716c;">1959 – 2026.12.26· 67 岁</span></section><p style="margin:0 0 4px 0;font-size:16.5px;font-weight:700;color:#1c1917;line-height:1.45;">沙皮奥姆·诺宁戈·塞森（Shapiom Noningo Sesén）</p><p style="margin:0 0 10px 0;font-size:13px;color:#8c6b4f;font-weight:600;line-height:1.5;">秘鲁万皮斯原住民领袖 · 替一百三十万公顷亚马孙雨林立下自治契约的人</p><p style="margin:0 0 10px 0;font-size:14.2px;color:#292524;line-height:1.82;text-align:justify;">生于秘鲁北部圣地亚哥河流域的热带雨林深处。面对非法采金汞污染、滥伐林木与输油管泄漏对祖辈水系的侵蚀，他用数十年时间划着独木舟串联起散落丛林的数十个村落，在2015年推动组建秘鲁首个原住民自治领地政府（万皮斯民族自治政府），将逾130万公顷原始森林与河流纳入族人共同守护之下。昨日他因病并发症离世，亚马孙流域的原住民社群纷纷发声致哀。</p>
+<section style="background:#f2ede4;padding:8px 11px;border-radius:4px;margin-bottom:8px;"><p style="margin:0;font-size:13px;color:#44403c;line-height:1.65;"><strong style="color:#6b4f35;">留痕：</strong>地球的肺叶之所以还在呼吸，是因为在遥远南美河谷里，真有人用一辈子替不会说话的森林站岗。</p></section>
+<p style="margin:0;font-size:11.5px;color:#8c857b;text-align:right;">—— 据 Servindi 拉美原住民通讯社 / Wikidata（2026-12-26）</p></section>
+<section style="margin-bottom:16px;padding:16px 16px 14px 16px;background:#faf8f5;border:1px solid #e7e2d8;border-left:3px solid #8c6b4f;border-radius:6px;"><section style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;"><section><span style="font-size:11.5px;background:#ede7dc;color:#6b4f35;padding:2px 8px;border-radius:3px;font-weight:600;">冰场造梦师</span><span style="font-size:11.5px;background:#e6dfd3;color:#57534e;padding:2px 7px;border-radius:3px;margin-left:5px;">欧洲 · 俄罗斯</span></section><span style="font-size:12px;color:#78716c;">1947 – 2026.12.27· 79 岁</span></section><p style="margin:0 0 4px 0;font-size:16.5px;font-weight:700;color:#1c1917;line-height:1.45;">塔季扬娜·塔拉索娃（Tatiana Tarasova）</p><p style="margin:0 0 10px 0;font-size:13px;color:#8c6b4f;font-weight:600;line-height:1.5;">花样滑冰名人堂传奇教母 · 19岁因伤告别赛场，在挡板外托起7枚冬奥金牌</p><p style="margin:0 0 10px 0;font-size:14.2px;color:#292524;line-height:1.82;text-align:justify;">19岁刚夺得世界大冬会双人滑冠军，便因严重肩伤被迫永远脱下比赛冰鞋。命运关上了她做明星选手的门，她却转身在冰冷的场边挡板外站了整整五十八年——她执教的弟子累计摘下7枚冬奥会金牌和41枚世锦赛、欧锦赛金牌，涵盖亚古丁、浅田真央等不同国籍的冰上名将，成为冬奥史上带出冠军最多的花滑教练。晚年坐上轮椅后，她仍裹着厚大衣守在冰场边盯着年轻人的每一次落冰，今日在莫斯科病逝。</p>
+<section style="background:#f2ede4;padding:8px 11px;border-radius:4px;margin-bottom:8px;"><p style="margin:0;font-size:13px;color:#44403c;line-height:1.65;"><strong style="color:#6b4f35;">留痕：</strong>自己折翼于19岁，却把后半生变成了一阵风，把一代又一代年轻人送上了最高领奖台。</p></section>
+<p style="margin:0;font-size:11.5px;color:#8c857b;text-align:right;">—— 据 CTV News / Wikipedia (EN)（2026-12-27）</p></section>
+<section style="margin-bottom:16px;padding:16px 16px 14px 16px;background:#faf8f5;border:1px solid #e7e2d8;border-left:3px solid #8c6b4f;border-radius:6px;"><section style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;"><section><span style="font-size:11.5px;background:#ede7dc;color:#6b4f35;padding:2px 8px;border-radius:3px;font-weight:600;">山村养鸡人</span><span style="font-size:11.5px;background:#e6dfd3;color:#57534e;padding:2px 7px;border-radius:3px;margin-left:5px;">东亚 · 中国山东</span></section><span style="font-size:12px;color:#78716c;">1990 – 2026.12.25（12.26 讣告）· 36 岁</span></section><p style="margin:0 0 4px 0;font-size:16.5px;font-weight:700;color:#1c1917;line-height:1.45;">李洪文（“小李教练回村养鸡”）</p><p style="margin:0 0 10px 0;font-size:13px;color:#8c6b4f;font-weight:600;line-height:1.5;">原济南驾校教练、返乡新农人 · 以为背痛只是山里受凉，倒在36岁冬日下午</p><p style="margin:0 0 10px 0;font-size:14.2px;color:#292524;line-height:1.82;text-align:justify;">他原本是山东济南一名普通的学车教练，前些年选择回到南部山区承包山林生态养鸡，每天拍下拌饲料、修鸡舍与山间晨雾的琐碎日常，凭着实在肯干攒下两百多万爱看他过日子的观众。家属透露，出事前几天他曾提过背部疼痛，但以为只是冬日山里干活受了凉，没舍得停下手里的活去医院检查；12月25日午后突发急性心肌梗死，匆匆离世，年仅36岁。</p>
+<section style="background:#f2ede4;padding:8px 11px;border-radius:4px;margin-bottom:8px;"><p style="margin:0;font-size:13px;color:#44403c;line-height:1.65;"><strong style="color:#6b4f35;">留痕：</strong>冬季是急性心梗最凶险的时节，不典型的背痛与胸闷往往是身体最后的报警。再忙着奔生活，也请替家人顾惜自己的身体。</p></section>
+<p style="margin:0;font-size:11.5px;color:#8c857b;text-align:right;">—— 据 澎湃新闻 / 家属公开讣告（2026-12-26）</p></section>
+</section>
+<section style="margin-bottom:30px;"><p style="margin:0 0 4px 0;font-size:12px;color:#8c6b4f;letter-spacing:1.5px;font-weight:600;text-align:center;">— · Ⅲ · —</p><p style="margin:0 0 6px 0;font-size:17px;font-weight:700;color:#1c1917;text-align:center;">五洲留名录</p><p style="margin:0 0 16px 0;font-size:13.5px;color:#57534e;text-align:center;line-height:1.65;">地球自转一圈，不同时区与语言的同行者在同一张名单上安静谢幕</p><section style="background:#faf8f5;border:1px solid #e7e2d8;border-radius:7px;padding:12px 15px 6px 15px;">
+<p style="margin:0 0 6px 0;margin-top:2px;font-size:12.5px;font-weight:700;color:#8c6b4f;letter-spacing:0.8px;">▍ 美洲（北美与拉丁美洲）</p>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">拉里·肯特拉（Larry Kentera）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 102 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.26 · 美国 · 亚利桑那</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">美国大学橄榄球老教练，走过整整一个世纪零两年的漫长赛场人生。</p></section>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">罗热里奥·马尔西科（Rogério Márcico）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 96 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.25 · 巴西</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">巴西资深戏剧与电视演员，曾出演经典温情剧集《我亲爱的甜橙树》。</p></section>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">罗素·塔格（Russell Targ）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 92 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.25讣告 · 美国 · 加州</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">激光物理学家，早年参与激光技术先驱研发，后因在斯坦福研究所主持超心理学“遥视”实验一生饱受热议。</p></section>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">罗伯特·艾森曼（Robert Eisenman）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 89 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.23讣告 · 美国</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">中东考古与历史学者，曾带头打破学界小圈子封锁，推动《死海古卷》未公开照片向全球研究者开放。</p></section>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">兰斯·亨利克森（Lance Henriksen）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 86 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.27卫报讣告 · 美国</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">硬派性格演员，《异形2》中忠诚仿生人“主教”扮演者；童年颠沛辍学，直到30岁才靠自己看剧本学会识字。</p></section>
+<section style="padding:8px 0 9px 0;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">诺伯特·普特南（Norbert Putnam）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 84 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.24 · 美国 · 纳什维尔</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">传奇录音室贝斯手与制作人，在猫王、多莉·帕顿与琼·贝兹上百首金曲背后弹奏低音。</p></section>
+<p style="margin:0 0 6px 0;margin-top:14px;padding-top:12px;border-top:1px dashed #dcd4c6;font-size:12.5px;font-weight:700;color:#8c6b4f;letter-spacing:0.8px;">▍ 欧洲（西欧、北欧与东欧）</p>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">根纳季·皮夏耶夫（Gennady Pishchayev）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 99 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.24 · 俄罗斯</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">罕见的高音抒情男高音歌唱家，唱满大半个世纪，距百岁生日仅一步之遥。</p></section>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">卡齐米日·维希尼亚克（Kazimierz Wiśniak）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 95 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.25公布 · 波兰 · 克拉科夫</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">舞台美术家与插画家，1956年共同创办波兰传奇文艺据点“公羊地窖”艺术酒馆。</p></section>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">米奇·默里（Mitch Murray）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 86 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.26 · 英国</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">英伦流行音乐词曲作者，曾写出1960年代多首排行榜冠军单曲。</p></section>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">克莱夫·布什（Clive Bush）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 84 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.27讣告 · 英国 · 华威</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">华威大学文学教师，1960年代率先将美国现代文学与跨学科文化研究引入英国高校讲堂。</p></section>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">埃里克·索莱尔（Erik Solér）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 66 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.24 · 挪威</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">挪威国家队前足球中场，在与渐冻症（ALS）漫长抗争后平静谢幕。</p></section>
+<section style="padding:8px 0 9px 0;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">维克托·索利亚诺夫（Viktor Solyanov）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 29 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.26 · 乌克兰</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">乌克兰青年跨栏运动员，在战火中阵亡，没能跨过30岁的门槛。</p></section>
+<p style="margin:0 0 6px 0;margin-top:14px;padding-top:12px;border-top:1px dashed #dcd4c6;font-size:12.5px;font-weight:700;color:#8c6b4f;letter-spacing:0.8px;">▍ 东南亚（大马、菲律宾、印尼、泰国）</p>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">埃尔南多·佩雷斯（Hernando Perez）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 87 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.24 · 菲律宾</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">菲律宾前司法部长，晚年长期主持八打雁大学教育事务。</p></section>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">佩特·波塔兰（Phet Photharam）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 77 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.18 · 泰国 · 叻丕府</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">泰国民间乡土歌谣（Luk Thung）老歌手，唱了一辈子稻田、渡口与平民悲欢。</p></section>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">加扎勒·穆罕默德（Ghazale Muhamad）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 70 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.26 · 马来西亚 · 马六甲</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">马六甲州议会前副议长，深耕州属基层公共事务十余年。</p></section>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">穆哈迪·塞蒂亚布迪（Muhadi Setiabudi）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 65 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.17 · 印度尼西亚 · 中爪哇</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">从沙石卡车司机白手起家的印尼平民实业家，发达后在家乡小城办起大学与医院。</p></section>
+<section style="padding:8px 0 9px 0;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">穆阿迈尔·塔基夫（Muammar Thaqif Mohd Zawawi）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 19 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.25 · 马来西亚 · 吉兰丹</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">马来西亚陆军年轻列兵，在柔佛河域执勤时不幸落水殉职，年仅19岁便魂归故里。</p></section>
+<p style="margin:0 0 6px 0;margin-top:14px;padding-top:12px;border-top:1px dashed #dcd4c6;font-size:12.5px;font-weight:700;color:#8c6b4f;letter-spacing:0.8px;">▍ 东亚（中国两岸与日本）</p>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">大馆一夫（Kazuo Odachi）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 99 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.23讣告 · 日本</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">二战末期曾七次被编入“神风特攻队”升空却幸存的少年飞行员，晚年写书警示战争狂热如何把年轻人推向毁灭。</p></section>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">靳凯华<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 90 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.22 · 中国</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">老一辈钢琴家与音乐教育工作者，琴键旁伴随几代学子成长。</p></section>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">赖松村<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 81 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.26 · 中国台湾 · 苗栗</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">苗栗县通霄镇五北里老里长，一辈子守在乡镇街巷操持邻里琐事。</p></section>
+<section style="padding:8px 0 9px 0;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">张华<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 28 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.25 · 中国</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">青年舞者，在最轻盈舒展的年纪匆匆谢幕。</p></section>
+<p style="margin:0 0 6px 0;margin-top:14px;padding-top:12px;border-top:1px dashed #dcd4c6;font-size:12.5px;font-weight:700;color:#8c6b4f;letter-spacing:0.8px;">▍ 南亚、中东与大洋洲</p>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">尚卡尔·纳特·里马尔（Shankar Nath Rimal）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 91 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.26 · 尼泊尔 · 加德满都</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">尼泊尔土木工程师与建筑师，1962年受托精确拟定了世界上唯一非矩形国旗——尼泊尔双三角国旗的几何作图标准。</p></section>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">伊恩·理查森（Ian Richardson）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 89 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.27讣告 · 澳大利亚 / 英国</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">生于澳洲维多利亚州煤矿小镇，在BBC世界广播服务部统筹驻外记者数十年，至死乡音未改。</p></section>
+<section style="padding:8px 0 9px 0;border-bottom:1px solid #ece7df;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">伊克巴尔·巴哈尔·乔杜里（Iqbal Bahar Chowdhury）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 86 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.26 · 孟加拉国</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">资深新闻播音员与诗歌朗诵家，几代孟加拉听众熟悉的声音。</p></section>
+<section style="padding:8px 0 9px 0;"><section style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><span style="font-size:14.5px;font-weight:700;color:#1c1917;">K·贾亚库马尔（K. Jayakumar）<span style="font-size:12.5px;font-weight:400;color:#78716c;margin-left:5px;">· 74 岁</span></span><span style="font-size:11.5px;color:#8c857b;">12.27 · 印度 · 喀拉拉邦</span></section><p style="margin:3px 0 0 0;font-size:13.2px;color:#44403c;line-height:1.65;">马拉雅拉姆语诗人与词作家，公务之余写下上百首传唱南印度的抒情诗，今日因心脏骤停离世。</p></section>
+</section>
+<section style="margin-top:14px;padding:15px 16px;background:#f4f0e8;border:1px dashed #c7bba8;border-radius:7px;text-align:center;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:700;color:#292524;">…… 以及今日另外约 182,170 位未留名者</p><p style="margin:0;font-size:13px;color:#57534e;line-height:1.72;">他们没有百科词条，也没有公开讣闻。有人在病房握着家人的手安睡，有人在异乡冬夜猝然停步，也有刚看了一眼世界便合上眼睛的婴儿。没有留下名字，不代表没有认真活过。</p></section></section>
+<section style="margin-bottom:22px;"><p style="margin:0 0 4px 0;font-size:12px;color:#8c6b4f;letter-spacing:1.5px;font-weight:600;text-align:center;">— · Ⅳ · —</p><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#1c1917;text-align:center;">今日留白</p><section style="background:#1c1917;color:#f5f0e8;padding:18px 18px 16px 18px;border-radius:8px;"><section style="margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #332e2a;font-size:12.5px;color:#bba892;">本期留名者年龄跨度：<strong>19 岁 — 102 岁</strong> ｜ 中位年龄：<strong>86 岁</strong></section><p style="margin:0 0 10px 0;font-size:14.2px;color:#e7e2d8;line-height:1.85;text-align:justify;">你看今天这张名单：有人活到了 102 岁，有人停在 19 岁的军旅河滩和 29 岁的战壕；有 87 岁不在乎诺贝尔奖、把化学玩成积木游戏的哈佛教授，也有 36 岁在济南山村喂鸡、以为背痛只是受凉而没舍得去医院的普通年轻人。我们总以为“来日方长”是默认配置，其实它只是幸存者的错觉。如果某一天我们也会毫无预告地排进这十八万分之一，那么今天——身体不舒服就早点去查，想说的话别攒到明年，去过你自己真正觉得有意思的一天。</p><p style="margin:0;font-size:13px;color:#bba892;text-align:right;font-style:italic;">在今日 18.2 万次告别之后，你仍拥有完整的明天。</p></section></section>
+<section style="margin-top:16px;padding:11px 14px;background:#faf8f5;border-radius:6px;border:1px solid #e7e2d8;font-size:12.5px;color:#57534e;line-height:1.6;">↙ 点击文末左下角 <strong style="color:#6b4f35;">「阅读原文」</strong>，可查阅本期每位人物的公开讣告出处与人口学模型说明。</section>
+</section></div>
+<script>
+if (location.protocol !== 'file:') {
+  const b = document.getElementById('copy-btn');
+  if (b) b.style.display = 'none';
+}
+async function copyWechat() {
+  const htmlContent = document.getElementById('wechat-payload').innerHTML;
+  const plainText = document.getElementById('wechat-payload').innerText;
+  if (navigator.clipboard && window.ClipboardItem) {
+    await navigator.clipboard.write([new ClipboardItem({
+      'text/html': new Blob([htmlContent], { type: 'text/html' }),
+      'text/plain': new Blob([plainText], { type: 'text/plain' })
+    })]);
+    alert('已复制《人间退场志》公众号排版');
+  }
+}
+</script>
+</body>
+</html>
