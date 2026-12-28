@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>谷歌锁密码、52亿算力直租与摩尔新卡｜12.28参考</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --body: #334155;
+    --muted: #64748b;
+    --accent: #1e40af;
+    --accent-soft: #eff6ff;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 18px 60px; }
+  header.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 18px;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .date-pill { font-size: 12.5px; color: #93c5fd; letter-spacing: 0.6px; font-weight: 600; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 0; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn-primary { background: #3b82f6; color: #fff; }
+  .btn-primary:hover { background: #2563eb; }
+  .btn-ghost { background: rgba(255,255,255,0.12); color: #e2e8f0; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+  header.hero h1 { margin: 12px 0 8px; font-size: 22px; line-height: 1.38; }
+  header.hero p.sub { margin: 0; color: #cbd5e1; font-size: 14px; }
+  .takeaways {
+    background: #ffffff; border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 18px;
+  }
+  .tk-title { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+  .takeaways ul { margin: 0; padding-left: 18px; color: var(--ink); font-size: 14px; }
+  .takeaways li { margin-bottom: 4px; }
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .pill {
+    background: var(--card); border: 1px solid var(--border); color: var(--body);
+    text-decoration: none; font-size: 12.5px; padding: 5px 11px; border-radius: 999px;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+  h2.sec-title {
+    font-size: 17.5px; margin: 26px 0 12px; padding-bottom: 7px;
+    border-bottom: 2px solid var(--accent); color: var(--ink);
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; margin-bottom: 14px;
+  }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .badge { background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .badge-muted { background: #f1f5f9; color: #475569; }
+  .src-tag { font-size: 12.5px; color: var(--muted); }
+  .deep-card h3, .radar-card h4 { margin: 0 0 8px; font-size: 16.5px; line-height: 1.45; }
+  .deep-card h3 a, .radar-card h4 a, .brief-title a { color: var(--ink); text-decoration: none; }
+  .deep-card h3 a:hover, .radar-card h4 a:hover, .brief-title a:hover { color: var(--accent); text-decoration: underline; }
+  .num { color: var(--accent); margin-right: 4px; }
+  .summary { margin: 0 0 10px; color: var(--body); font-size: 14.5px; }
+  .why { background: #f8fafc; border-left: 3px solid var(--accent); padding: 8px 12px; font-size: 13.5px; color: #1e3a8a; border-radius: 4px; margin-bottom: 10px; }
+  .card-foot, .brief-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .src-link {
+    font-size: 12.5px; color: var(--accent); background: var(--accent-soft);
+    padding: 4px 11px; border-radius: 999px; text-decoration: none; font-weight: 600;
+    display: inline-block;
+  }
+  .src-link:hover { background: #dbeafe; }
+  .domain-block { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+  .domain-block h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--accent); }
+  .brief-list { list-style: none; margin: 0; padding: 0; }
+  .brief-item { padding: 11px 0; border-top: 1px solid #f1f5f9; }
+  .brief-item:first-child { border-top: 0; padding-top: 0; }
+  .brief-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; line-height: 1.45; }
+  .brief-summary { margin: 0 0 8px; font-size: 14px; color: var(--body); }
+  .radar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: #fff;
+    padding: 10px 16px; border-radius: 8px; font-size: 13.5px; opacity: 0;
+    transition: opacity 0.2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  #wechat-payload { display: none; }
+  footer { margin-top: 32px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  @media (max-width: 640px) {
+    .wrap { padding: 14px 12px 48px; }
+    header.hero { padding: 18px 16px; border-radius: 12px; }
+    header.hero h1 { font-size: 19px; }
+    .card, .domain-block { padding: 14px 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div style="font-size:12px;color:#bfdbfe;margin-bottom:8px;letter-spacing:0.4px;">每日 08:00 前更新 · 筛掉喧嚣，只留 AI、硬科技与宏观关键变量。</div>
+    <div class="hero-top">
+      <span class="date-pill">2026-12-28 · 约 9 分钟阅读 · 共 27 条</span>
+      <div class="actions">
+        <button id="copy-wechat-btn" class="btn btn-primary" onclick="copyWechat()">📋 一键复制公众号排版</button>
+        <a class="btn btn-ghost" href="farewell.html">🕯️ 次条 · 人间退场志</a>
+        <a class="btn btn-ghost" href="../index.html">历史归档</a>
+      </div>
+    </div>
+    <h1>谷歌锁密码、52亿算力直租与摩尔新卡｜12.28参考</h1>
+    <p class="sub">Google DeepMind为Gemini数学与密码分析能力划下三条红线；Anthropic据报绕过算力中间商直签52亿美元十年数据中心租约；摩尔线程拟推四款MUSA架构GPU新品并接洽订单。</p>
+  </header>
+
+  <div class="takeaways"><div class="tk-title">30 秒速览 · 今日核心信号</div><ul><li>谷歌DeepMind宣布对Gemini数学与密码分析能力设下三条红线，继Anthropic与OpenAI之后三大实验室一个月内集体收紧底层数理安全边界</li><li>Anthropic据报绕过算力中间商Fluidstack，直接接手Cipher Digital得州数据中心52亿美元十年租约，头部模型厂正加速直采重资产算力基建</li><li>美国国防部将长鑫存储移出“中国军事企业”名单，同时摩尔线程拟发布MTT S6000等四款MUSA架构GPU新品并正与重点客户沟通订单需求</li></ul></div>
+
+  <nav class="nav-pills">
+    <a class="pill" href="#deep">今日重点提炼</a>
+    <a class="pill" href="#ai_frontier">AI 前沿、大模型与算力底座</a><a class="pill" href="#hard_tech">硬科技、半导体与先进制造</a><a class="pill" href="#digital_econ">数字经济、商业化与产业落地</a><a class="pill" href="#macro_finance">宏观经济、金融政策与资本市场</a><a class="pill" href="#science_strategy">国家科技战略与基础科学风向</a>
+    <a class="pill" href="#radar">报告与播客雷达</a>
+  </nav>
+
+  <section id="deep">
+    <h2 class="sec-title">一、今日重点深度提炼</h2>
+    <article class="card deep-card">
+  <div class="card-meta">
+    <span class="badge">AI 前沿</span>
+    <span class="src-tag">量子位（2026-12-28）</span>
+  </div>
+  <h3><span class="num">01</span> <a href="https://www.qbitai.com/2026/12/519945.html" target="_blank" rel="noopener">谷歌对Gemini数学与密码学能力设三条红线，头部模型集体收紧底层推演边界</a></h3>
+  <p class="summary">Google DeepMind 宣布对旗下 Gemini 4 Carbon 和 Neon 等最新模型的数学与密码分析（Cryptanalysis）能力实施强制安全限制，划定三条直接拒答红线：禁止协助破解广泛使用的密码方案、禁止削弱密码学所赖以成立的计算困难性假设（Hardness Assumption），以及禁止以影响密码学安全的方式缩窄计算复杂性类别之间的差距。在此之前，Anthropic 与 OpenAI 已在近一个月内先后在底层数理与密码研究能力上“踩刹车”，三大头部实验室密集同步收紧安全闸门，也引发学界关于防范系统性数字风险与误伤纯数学研究的讨论。</p>
+  <div class="why"><strong>观察要点：</strong>前沿模型在密码分析与计算复杂性理论上的推演力已逼近现实安全阈值，AI 安全治理正从表层内容合规深入到底层算法与互联网安全底座。</div>
+  <div class="card-foot"><a class="src-link" href="https://www.qbitai.com/2026/12/519945.html" target="_blank" rel="noopener">查看原文 ↗</a></div>
+</article><article class="card deep-card">
+  <div class="card-meta">
+    <span class="badge">AI 前沿 / 算力底座</span>
+    <span class="src-tag">华尔街见闻（2026-12-28）</span>
+  </div>
+  <h3><span class="num">02</span> <a href="https://wallstreetcn.com/articles/3789074" target="_blank" rel="noopener">Anthropic据报绕过算力中间商，直签52亿美元十年数据中心租约</a></h3>
+  <p class="summary">据媒体报道，Anthropic 将在算力云中间商 Fluidstack 现有十年租约到期后，直接接手 Cipher Digital 旗下的美国得克萨斯州数据中心，对应约 52 亿美元的十年期直签租约。该项目此前曾遭遇交付延期，额外建设成本接近 10 亿美元。随着 TeraWulf、Hut 8 等多家算力园区合作方在新项目中纷纷绕开中间商直接对接终端AI企业，曾协助谷歌推广自研 TPU 芯片的 Fluidstack 已被迫转向自建数据中心，以加强对基础设施建设进度与交付周期的直接掌控。</p>
+  <div class="why"><strong>观察要点：</strong>高密度电力与机房交付成为算力瓶颈后，头部大模型公司正跳过“二道云”中间商直接锁死十年级底层资产，算力供应链的价值重心继续向能源与机房实控方倾斜。</div>
+  <div class="card-foot"><a class="src-link" href="https://wallstreetcn.com/articles/3789074" target="_blank" rel="noopener">查看原文 ↗</a></div>
+</article><article class="card deep-card">
+  <div class="card-meta">
+    <span class="badge">硬科技 / 半导体</span>
+    <span class="src-tag">华尔街见闻（2026-12-28）</span>
+  </div>
+  <h3><span class="num">03</span> <a href="https://wallstreetcn.com/articles/3789072" target="_blank" rel="noopener">摩尔线程拟发布四款MUSA架构GPU新品，正与重点客户沟通订单需求</a></h3>
+  <p class="summary">国产全功能 GPU 企业摩尔线程近期披露将发布四款 GPU 新品，均基于公司自主研发的 MUSA 统一系统架构，并已开始与重点客户沟通订单需求。产品线覆盖云端大模型与专业图形多层次场景：其中 MTT S6000 作为接棒 MTT S5000 的新一代旗舰 GPU，面向云端大模型训练与推理；MTT T1000 定位数据中心级 AI 推理 GPU；MTT S180 与 MTT X500 则分别瞄准全功能显卡与高性能专业显卡市场，形成较完整的产品梯队。</p>
+  <div class="why"><strong>观察要点：</strong>国产 GPU 正在从单款芯片试水转向“云端训推+专业图形”的全矩阵商业化交付，重点客户的实际订单放量与软件栈适配进度将成为下一阶段关键验证指标。</div>
+  <div class="card-foot"><a class="src-link" href="https://wallstreetcn.com/articles/3789072" target="_blank" rel="noopener">查看原文 ↗</a></div>
+</article>
+  </section>
+
+  <section id="domains">
+    <h2 class="sec-title">二、五大领域快讯</h2>
+    <section class="domain-block" id="ai_frontier">
+  <h3>AI 前沿、大模型与算力底座</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/519877.html" target="_blank" rel="noopener">OpenAI连发8篇论文宣称完整证明BSD猜想，附带430万行Lean形式化代码</a>
+  </div>
+  <p class="brief-summary">距此前发布弱BSD猜想结果仅6天，OpenAI 在 GitHub 数学仓库一口气发布 8 篇论文（共2478页）及近430万行 Lean 形式化证明代码，宣称补齐首项系数公式并推广至更广泛数域上的阿贝尔簇，构建“综合算术上同调”新理论。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-28）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/519877.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/519897.html" target="_blank" rel="noopener">MiniMax公开AI管家Bunny事件驱动架构：单窗口统筹20项并行任务</a>
+  </div>
+  <p class="brief-summary">MiniMax 公开旗下 AI 工作管家 Bunny 底层架构，采用事件驱动机制，支持通过一条可持续数月的主对话窗口同时调度后台最多 20 项独立任务会话，将用户注意力与协调开销降低 20% 至 68%。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-28）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/519897.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/519915.html" target="_blank" rel="noopener">openJiuwen JiuwenRouter夺模型路由双榜第一，最高节省66.5%推理成本</a>
+  </div>
+  <p class="brief-summary">开源项目 openJiuwen 旗下 JiuwenRouter 在 LLMRouterBench 与 TwinRouterBench 双榜夺魁，通过按任务难度动态路由模型，在保持甚至超越最强单模型输出质量的同时，最高可节省 66.5% 推理成本。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-28）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/519915.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3789069" target="_blank" rel="noopener">Anthropic与OpenAI前研究员宣誓证词曝光：美国四州起诉寻求安全审查禁令</a>
+  </div>
+  <p class="brief-summary">美国多州总检察长向法院提交七名AI研究人员宣誓证词，指控 Anthropic 为抢发新模型降低安全标准、OpenAI 将安全质疑列入晋升负向因素（两家均否认）。罗得岛等四州正寻求禁令，要求先进模型发布前必须经过独立安全审查。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2026-12-28）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3789069" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="hard_tech">
+  <h3>硬科技、半导体与先进制造</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.caixin.com/2026-12-29/102519908.html" target="_blank" rel="noopener">美国国防部将长鑫存储移出“中国军事企业”名单</a>
+  </div>
+  <p class="brief-summary">财新网公开标题披露，美国国防部已将中国存储芯片龙头企业长鑫存储移出“中国军事企业”名单（付费墙全文未展开）。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财新网（2026-12-29） · 仅公开摘要</span>
+    <a class="src-link" href="https://www.caixin.com/2026-12-29/102519908.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/519851.html" target="_blank" rel="noopener">国产AI加速下沉科研一线：切入汽车电池电解液筛选与哈勃老照片增强</a>
+  </div>
+  <p class="brief-summary">量子位报道关注国内AI在科学计算与科研工程中的最新落地，涵盖新能源汽车动力电池电解液材料筛选及哈勃望远镜历史观测照片清晰度提升等方向。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-27）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/519851.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://digitalpower.huawei.com/cn/data-center-facility" target="_blank" rel="noopener">华为数字能源持续推进数据中心能源与关键供电基础设施升级</a>
+  </div>
+  <p class="brief-summary">面对高密智算中心能耗飙升挑战，华为数字能源重点展示新一代数据中心能源管理与高可靠关键供电架构，推动能源产业与算力基建协同演进。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华为 2012 实验室 / 诺亚方舟实验室（近期）</span>
+    <a class="src-link" href="https://digitalpower.huawei.com/cn/data-center-facility" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="digital_econ">
+  <h3>数字经济、商业化与产业落地</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/519889.html" target="_blank" rel="noopener">腾讯云《企业级Token治理实践指南》：20%任务吃掉80%Token预算</a>
+  </div>
+  <p class="brief-summary">针对企业部署大模型后普遍面临的Token用量暴涨却未必带来业务增长的痛点，腾讯云《企业级Token治理实践指南》系统拆解算力消耗结构，提出按业务任务精细算账以兼顾成本与效果。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-28）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/519889.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/519893.html" target="_blank" rel="noopener">360首次起底“打金”攻击链条，发布金融行业专项AI安全防护方案</a>
+  </div>
+  <p class="brief-summary">随着自动化攻击显著压缩企业发现异常、研判影响与应急处置的时间窗口，360首次系统拆解金融场景下的“打金”攻击手法，并推出金融行业专项 AI 安全防护方案。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-28）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/519893.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://tisi.org/33506/" target="_blank" rel="noopener">腾讯研究院对话flomo少楠：AI抹平个体执行成本后，组织协同成新考题</a>
+  </div>
+  <p class="brief-summary">腾讯研究院“AI跃迁者调研”第二期专访效率工具 flomo 联合创始人少楠，围绕“AI让生产效率不再是瓶颈之后，个人知识管理与产品构建向何处演化”展开一线复盘。</p>
+  <div class="brief-foot">
+    <span class="src-tag">腾讯研究院（近期）</span>
+    <a class="src-link" href="https://tisi.org/33506/" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.latepost.com/news/dj_detail?id=3366" target="_blank" rel="noopener">晚点专访与爱为舞CEO张怀亭：成熟创业者如何用两年半保持战略与团队稳定</a>
+  </div>
+  <p class="brief-summary">与爱为舞创始人兼 CEO 张怀亭对话晚点 LatePost，对比“老兵创业”与年轻天才创业在路径收敛上的差异，复盘公司成立两年半以来联创团队零散伙、主线方向不漂移的组织方法论。</p>
+  <div class="brief-foot">
+    <span class="src-tag">晚点 LatePost（近期）</span>
+    <a class="src-link" href="https://www.latepost.com/news/dj_detail?id=3366" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="macro_finance">
+  <h3>宏观经济、金融政策与资本市场</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3789038" target="_blank" rel="noopener">美袭古巴冲击“圣诞行情”：美股三大指数收跌，芯片股逆势走强</a>
+  </div>
+  <p class="brief-summary">地缘骤然升温拖累美股三大指数收跌，美元走强、邮轮与航空股承压，恐慌指数 VIX 收涨 4.39% 至 15.47；但费城半导体指数先跌后涨 0.84%，英伟达盘中跌超 2% 后顽强收平。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2026-12-28）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3789038" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3789067" target="_blank" rel="noopener">美国战略石油储备连续四周创历史新低，库存逼近法定限储门槛</a>
+  </div>
+  <p class="brief-summary">截至12月25日当周，美国战略石油储备再降370万桶至2.557亿桶，逼近2.524亿桶法定限权线；EIA预计明年上半年维持低位，随油企归还原油，下半年将回升至年底约3.45亿桶。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2026-12-28）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3789067" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3789066" target="_blank" rel="noopener">暖冬预期压垮气价：美国天然气期货暴跌约15%，创2月来最大单日跌幅</a>
+  </div>
+  <p class="brief-summary">气象预报显示未来数周气温显著高于往年，叠加产量回升将推高已比五年均值高出 6.6% 的库存，周一美国天然气期货盘中一度暴跌约 15%，冬季需求激增担忧基本消退。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2026-12-28）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3789066" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3789068" target="_blank" rel="noopener">比特币熊市达425天创史上最长纪录，市场围绕触底信号分歧加剧</a>
+  </div>
+  <p class="brief-summary">加密市场本轮熊市持续达425天。“木头姐”与赵长鹏分别从“已实现价格”和极度恐慌情绪提示见底信号，而 Peter Schiff 则警告若跌破 2022 年低点将打破周期规律，现货 ETF 流出仍构成压制。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2026-12-28）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3789068" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://finance.caijing.com.cn/20261228/5199405.shtml" target="_blank" rel="noopener">公募REITs试点五周年、海南自贸港琼港联动与理财多资产配置提速</a>
+  </div>
+  <p class="brief-summary">《财经》12月28日多篇产业与金融报道关注公募REITs试点五周年高质量发展、多家银行理财公司加码权益与多资产策略，以及海南自贸港如何深化琼港联动将“流量”转为经济“增量”。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财经杂志 / 财经十一人（2026-12-28）</span>
+    <a class="src-link" href="https://finance.caijing.com.cn/20261228/5199405.shtml" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="science_strategy">
+  <h3>国家科技战略与基础科学风向</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.cass.cn/index2019/newstop/202612/t20261228_6087309.shtml" target="_blank" rel="noopener">中国社会科学院聚焦民营经济健康发展与高质量发展专题动向</a>
+  </div>
+  <p class="brief-summary">中国社会科学院首页今日刊发专题，聚焦营造稳定制度预期、促进民营经济健康发展与高质量发展。</p>
+  <div class="brief-foot">
+    <span class="src-tag">中国社会科学院（社科院 / CASS）（2026-12-28）</span>
+    <a class="src-link" href="http://www.cass.cn/index2019/newstop/202612/t20261228_6087309.shtml" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.casisd.cn/ttxw1/zlyjytt/202612/t20261228_8331002.html" target="_blank" rel="noopener">中科院战略咨询院召开2026年度职工大会，总结科技智库预测与情报工作</a>
+  </div>
+  <p class="brief-summary">中国科学院科技战略咨询研究院召开2026年度职工大会，统筹年度科技战略情报数据平台建设、定量预测与预见分析等重点智库研究任务。</p>
+  <div class="brief-foot">
+    <span class="src-tag">中国科学院科技战略咨询研究院（CASISD）（2026-12-28）</span>
+    <a class="src-link" href="http://www.casisd.cn/ttxw1/zlyjytt/202612/t20261228_8331002.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.casted.org.cn/p91/ksqn/20261225/271155.html" target="_blank" rel="noopener">科技部战略院承办“2026国是论坛”并组织青年科研人员调研研习</a>
+  </div>
+  <p class="brief-summary">中国科学技术发展战略研究院继共同承办“2026国是论坛”后，近期组织开思青年理论学习小组围绕广东科技创新一线开展研习活动。</p>
+  <div class="brief-foot">
+    <span class="src-tag">中国科学技术发展战略研究院（CASTED）（2026-12-25）</span>
+    <a class="src-link" href="http://www.casted.org.cn/p91/ksqn/20261225/271155.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section>
+  </section>
+
+  <section id="radar">
+    <h2 class="sec-title">三、近期重磅报告与播客雷达</h2>
+    <div class="radar-grid">
+      <article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">智库</span>
+    <span class="src-tag">清华大学互联网产业研究院（近期）</span>
+  </div>
+  <h4><a href="https://www.iii.tsinghua.edu.cn/info/1242/5304.htm" target="_blank" rel="noopener">朱岩：我们正进入算气化时代——从DRP穿透式监管到ARP智能体资源规划</a></h4>
+  <p class="summary">清华大学互联网产业研究院院长朱岩提出“算气化时代”研判，系统阐释基于 DRP 的穿透式监管路径与“智能体资源规划（ARP）”如何重塑产业基础设施与组织形态。</p>
+  <div class="card-foot"><a class="src-link" href="https://www.iii.tsinghua.edu.cn/info/1242/5304.htm" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">学术</span>
+    <span class="src-tag">清华大学五道口金融学院（近期）</span>
+  </div>
+  <h4><a href="https://www.pbcsf.tsinghua.edu.cn/info/1154/10856.htm" target="_blank" rel="noopener">普林斯顿大学教授范剑青做客清华论坛第122讲暨清华五道口全球金融论坛</a></h4>
+  <p class="summary">著名统计学家、计量金融学者范剑青教授受邀在清华五道口发表学术讲座，探讨高维数据统计与现代金融前沿方法论。</p>
+  <div class="card-foot"><a class="src-link" href="https://www.pbcsf.tsinghua.edu.cn/info/1154/10856.htm" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">期刊</span>
+    <span class="src-tag">《管理世界》（近期） · 仅公开摘要</span>
+  </div>
+  <h4><a href="http://www.mwm.net.cn/web/xq?leafId=226&amp;docId=6335" target="_blank" rel="noopener">迈向零碳园区：开发区、产业链集聚与企业碳效率</a></h4>
+  <p class="summary">《管理世界》最新期论文实证分析开发区平台、产业链集聚效应对企业碳排放效率的影响机制（付费墙全文未展开）。</p>
+  <div class="card-foot"><a class="src-link" href="http://www.mwm.net.cn/web/xq?leafId=226&amp;docId=6335" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">期刊</span>
+    <span class="src-tag">《管理世界》（近期） · 仅公开摘要</span>
+  </div>
+  <h4><a href="http://www.mwm.net.cn/web/xq?leafId=226&amp;docId=6334" target="_blank" rel="noopener">行政组织规范与社会治理活力何以适配？——数智平台驱动民生治理生态模式重构</a></h4>
+  <p class="summary">《管理世界》最新期论文探讨数智平台如何在规范行政流程的同时激发基层社会治理活力（付费墙全文未展开）。</p>
+  <div class="card-foot"><a class="src-link" href="http://www.mwm.net.cn/web/xq?leafId=226&amp;docId=6334" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">VC观察</span>
+    <span class="src-tag">红杉汇（近期）</span>
+  </div>
+  <h4><a href="https://www.hongshan.com/article/%e6%99%ba%e5%8a%9b%e5%8f%b2%e4%b8%8a%e9%a6%96%e6%ac%a1%e8%84%b1%e7%a6%bb%e8%82%89%e8%ba%ab%ef%bc%9f%e6%8c%81%e7%bb%ad%e5%ad%a6%e4%b9%a0%e8%bf%98%e6%98%af%e7%89%88%e6%9c%ac%e7%ad%94%e6%a1%88%e5%90%97/" target="_blank" rel="noopener">智力史上首次脱离肉身？持续学习还是版本答案吗？</a></h4>
+  <p class="summary">红杉汇年终观察讨论人工智能时代“智力脱离肉身”后的个体能力演化路径，追问人类的持续学习究竟应如何重新锚定核心竞争力。</p>
+  <div class="card-foot"><a class="src-link" href="https://www.hongshan.com/article/%e6%99%ba%e5%8a%9b%e5%8f%b2%e4%b8%8a%e9%a6%96%e6%ac%a1%e8%84%b1%e7%a6%bb%e8%82%89%e8%ba%ab%ef%bc%9f%e6%8c%81%e7%bb%ad%e5%ad%a6%e4%b9%a0%e8%bf%98%e6%98%af%e7%89%88%e6%9c%ac%e7%ad%94%e6%a1%88%e5%90%97/" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article>
+    </div>
+  </section>
+
+  <footer>
+    SFU视野 · 点击任意条目标题或按钮即可前往源头阅读
+  </footer>
+</div>
+
+<div id="wechat-payload"><section style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',sans-serif;font-size:15px;line-height:1.75;color:#222222;letter-spacing:0.3px;padding:4px 2px;">
+<p style="margin:0 0 12px 0;padding:0 2px 8px 2px;border-bottom:1px solid #e2e8f0;font-size:12.5px;color:#64748b;line-height:1.55;letter-spacing:0.4px;"><strong style="color:#1e40af;">每日 08:00 前更新</strong> · 筛掉喧嚣，只留 AI、硬科技与宏观关键变量。</p>
+<section style="background:#f4f7fb;border-left:4px solid #1e40af;padding:14px 16px 12px 16px;border-radius:4px;margin-bottom:26px;"><p style="margin:0 0 8px 0;font-size:12px;color:#1e40af;font-weight:600;letter-spacing:0.6px;">2026-12-28 · 约 9 分钟阅读 · 共 27 条精选</p><p style="margin:0 0 10px 0;font-size:13.5px;color:#475569;line-height:1.65;">Google DeepMind为Gemini数学与密码分析能力划下三条红线；Anthropic据报绕过算力中间商直签52亿美元十年数据中心租约；摩尔线程拟推四款MUSA架构GPU新品并接洽订单。</p><section style="border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:4px;"><p style="margin:0 0 6px 0;font-size:12px;font-weight:700;color:#0f172a;">30 秒速览 · 今日核心信号</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>谷歌DeepMind宣布对Gemini数学与密码分析能力设下三条红线，继Anthropic与OpenAI之后三大实验室一个月内集体收紧底层数理安全边界</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>Anthropic据报绕过算力中间商Fluidstack，直接接手Cipher Digital得州数据中心52亿美元十年租约，头部模型厂正加速直采重资产算力基建</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>美国国防部将长鑫存储移出“中国军事企业”名单，同时摩尔线程拟发布MTT S6000等四款MUSA架构GPU新品并正与重点客户沟通订单需求</p></section></section>
+<section style="margin-bottom:28px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">一、今日重点深度提炼</p>
+<section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">01</span>谷歌对Gemini数学与密码学能力设三条红线，头部模型集体收紧底层推演边界</p>
+<p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">AI 前沿</span></p>
+<p style="margin:0 0 8px 0;font-size:14.5px;color:#334155;text-align:justify;">Google DeepMind 宣布对旗下 Gemini 4 Carbon 和 Neon 等最新模型的数学与密码分析（Cryptanalysis）能力实施强制安全限制，划定三条直接拒答红线：禁止协助破解广泛使用的密码方案、禁止削弱密码学所赖以成立的计算困难性假设（Hardness Assumption），以及禁止以影响密码学安全的方式缩窄计算复杂性类别之间的差距。在此之前，Anthropic 与 OpenAI 已在近一个月内先后在底层数理与密码研究能力上“踩刹车”，三大头部实验室密集同步收紧安全闸门，也引发学界关于防范系统性数字风险与误伤纯数学研究的讨论。</p>
+<p style="margin:0 0 8px 0;font-size:13.5px;color:#1e3a8a;background:#f8fafc;padding:8px 10px;border-radius:4px;"><strong>观察要点：</strong>前沿模型在密码分析与计算复杂性理论上的推演力已逼近现实安全阈值，AI 安全治理正从表层内容合规深入到底层算法与互联网安全底座。</p>
+<p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 量子位（2026-12-28）</p></section>
+<section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">02</span>Anthropic据报绕过算力中间商，直签52亿美元十年数据中心租约</p>
+<p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">AI 前沿 / 算力底座</span></p>
+<p style="margin:0 0 8px 0;font-size:14.5px;color:#334155;text-align:justify;">据媒体报道，Anthropic 将在算力云中间商 Fluidstack 现有十年租约到期后，直接接手 Cipher Digital 旗下的美国得克萨斯州数据中心，对应约 52 亿美元的十年期直签租约。该项目此前曾遭遇交付延期，额外建设成本接近 10 亿美元。随着 TeraWulf、Hut 8 等多家算力园区合作方在新项目中纷纷绕开中间商直接对接终端AI企业，曾协助谷歌推广自研 TPU 芯片的 Fluidstack 已被迫转向自建数据中心，以加强对基础设施建设进度与交付周期的直接掌控。</p>
+<p style="margin:0 0 8px 0;font-size:13.5px;color:#1e3a8a;background:#f8fafc;padding:8px 10px;border-radius:4px;"><strong>观察要点：</strong>高密度电力与机房交付成为算力瓶颈后，头部大模型公司正跳过“二道云”中间商直接锁死十年级底层资产，算力供应链的价值重心继续向能源与机房实控方倾斜。</p>
+<p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 华尔街见闻（2026-12-28）</p></section>
+<section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">03</span>摩尔线程拟发布四款MUSA架构GPU新品，正与重点客户沟通订单需求</p>
+<p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">硬科技 / 半导体</span></p>
+<p style="margin:0 0 8px 0;font-size:14.5px;color:#334155;text-align:justify;">国产全功能 GPU 企业摩尔线程近期披露将发布四款 GPU 新品，均基于公司自主研发的 MUSA 统一系统架构，并已开始与重点客户沟通订单需求。产品线覆盖云端大模型与专业图形多层次场景：其中 MTT S6000 作为接棒 MTT S5000 的新一代旗舰 GPU，面向云端大模型训练与推理；MTT T1000 定位数据中心级 AI 推理 GPU；MTT S180 与 MTT X500 则分别瞄准全功能显卡与高性能专业显卡市场，形成较完整的产品梯队。</p>
+<p style="margin:0 0 8px 0;font-size:13.5px;color:#1e3a8a;background:#f8fafc;padding:8px 10px;border-radius:4px;"><strong>观察要点：</strong>国产 GPU 正在从单款芯片试水转向“云端训推+专业图形”的全矩阵商业化交付，重点客户的实际订单放量与软件栈适配进度将成为下一阶段关键验证指标。</p>
+<p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 华尔街见闻（2026-12-28）</p></section>
+</section>
+<section style="margin-bottom:28px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">二、五大领域快讯</p>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ AI 前沿、大模型与算力底座</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• OpenAI连发8篇论文宣称完整证明BSD猜想，附带430万行Lean形式化代码</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">距此前发布弱BSD猜想结果仅6天，OpenAI 在 GitHub 数学仓库一口气发布 8 篇论文（共2478页）及近430万行 Lean 形式化证明代码，宣称补齐首项系数公式并推广至更广泛数域上的阿贝尔簇，构建“综合算术上同调”新理论。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-28）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• MiniMax公开AI管家Bunny事件驱动架构：单窗口统筹20项并行任务</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">MiniMax 公开旗下 AI 工作管家 Bunny 底层架构，采用事件驱动机制，支持通过一条可持续数月的主对话窗口同时调度后台最多 20 项独立任务会话，将用户注意力与协调开销降低 20% 至 68%。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-28）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• openJiuwen JiuwenRouter夺模型路由双榜第一，最高节省66.5%推理成本</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">开源项目 openJiuwen 旗下 JiuwenRouter 在 LLMRouterBench 与 TwinRouterBench 双榜夺魁，通过按任务难度动态路由模型，在保持甚至超越最强单模型输出质量的同时，最高可节省 66.5% 推理成本。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-28）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• Anthropic与OpenAI前研究员宣誓证词曝光：美国四州起诉寻求安全审查禁令</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">美国多州总检察长向法院提交七名AI研究人员宣誓证词，指控 Anthropic 为抢发新模型降低安全标准、OpenAI 将安全质疑列入晋升负向因素（两家均否认）。罗得岛等四州正寻求禁令，要求先进模型发布前必须经过独立安全审查。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-28）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 硬科技、半导体与先进制造</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 美国国防部将长鑫存储移出“中国军事企业”名单</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财新网公开标题披露，美国国防部已将中国存储芯片龙头企业长鑫存储移出“中国军事企业”名单（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财新网（2026-12-29） · 仅公开摘要</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 国产AI加速下沉科研一线：切入汽车电池电解液筛选与哈勃老照片增强</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">量子位报道关注国内AI在科学计算与科研工程中的最新落地，涵盖新能源汽车动力电池电解液材料筛选及哈勃望远镜历史观测照片清晰度提升等方向。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-27）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 华为数字能源持续推进数据中心能源与关键供电基础设施升级</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">面对高密智算中心能耗飙升挑战，华为数字能源重点展示新一代数据中心能源管理与高可靠关键供电架构，推动能源产业与算力基建协同演进。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华为 2012 实验室 / 诺亚方舟实验室（近期）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 数字经济、商业化与产业落地</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 腾讯云《企业级Token治理实践指南》：20%任务吃掉80%Token预算</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">针对企业部署大模型后普遍面临的Token用量暴涨却未必带来业务增长的痛点，腾讯云《企业级Token治理实践指南》系统拆解算力消耗结构，提出按业务任务精细算账以兼顾成本与效果。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-28）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 360首次起底“打金”攻击链条，发布金融行业专项AI安全防护方案</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">随着自动化攻击显著压缩企业发现异常、研判影响与应急处置的时间窗口，360首次系统拆解金融场景下的“打金”攻击手法，并推出金融行业专项 AI 安全防护方案。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-28）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 腾讯研究院对话flomo少楠：AI抹平个体执行成本后，组织协同成新考题</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">腾讯研究院“AI跃迁者调研”第二期专访效率工具 flomo 联合创始人少楠，围绕“AI让生产效率不再是瓶颈之后，个人知识管理与产品构建向何处演化”展开一线复盘。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">腾讯研究院（近期）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 晚点专访与爱为舞CEO张怀亭：成熟创业者如何用两年半保持战略与团队稳定</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">与爱为舞创始人兼 CEO 张怀亭对话晚点 LatePost，对比“老兵创业”与年轻天才创业在路径收敛上的差异，复盘公司成立两年半以来联创团队零散伙、主线方向不漂移的组织方法论。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">晚点 LatePost（近期）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 宏观经济、金融政策与资本市场</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 美袭古巴冲击“圣诞行情”：美股三大指数收跌，芯片股逆势走强</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">地缘骤然升温拖累美股三大指数收跌，美元走强、邮轮与航空股承压，恐慌指数 VIX 收涨 4.39% 至 15.47；但费城半导体指数先跌后涨 0.84%，英伟达盘中跌超 2% 后顽强收平。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-28）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 美国战略石油储备连续四周创历史新低，库存逼近法定限储门槛</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">截至12月25日当周，美国战略石油储备再降370万桶至2.557亿桶，逼近2.524亿桶法定限权线；EIA预计明年上半年维持低位，随油企归还原油，下半年将回升至年底约3.45亿桶。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-28）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 暖冬预期压垮气价：美国天然气期货暴跌约15%，创2月来最大单日跌幅</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">气象预报显示未来数周气温显著高于往年，叠加产量回升将推高已比五年均值高出 6.6% 的库存，周一美国天然气期货盘中一度暴跌约 15%，冬季需求激增担忧基本消退。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-28）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 比特币熊市达425天创史上最长纪录，市场围绕触底信号分歧加剧</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">加密市场本轮熊市持续达425天。“木头姐”与赵长鹏分别从“已实现价格”和极度恐慌情绪提示见底信号，而 Peter Schiff 则警告若跌破 2022 年低点将打破周期规律，现货 ETF 流出仍构成压制。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-28）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 公募REITs试点五周年、海南自贸港琼港联动与理财多资产配置提速</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">《财经》12月28日多篇产业与金融报道关注公募REITs试点五周年高质量发展、多家银行理财公司加码权益与多资产策略，以及海南自贸港如何深化琼港联动将“流量”转为经济“增量”。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财经杂志 / 财经十一人（2026-12-28）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 国家科技战略与基础科学风向</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 中国社会科学院聚焦民营经济健康发展与高质量发展专题动向</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">中国社会科学院首页今日刊发专题，聚焦营造稳定制度预期、促进民营经济健康发展与高质量发展。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">中国社会科学院（社科院 / CASS）（2026-12-28）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 中科院战略咨询院召开2026年度职工大会，总结科技智库预测与情报工作</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">中国科学院科技战略咨询研究院召开2026年度职工大会，统筹年度科技战略情报数据平台建设、定量预测与预见分析等重点智库研究任务。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">中国科学院科技战略咨询研究院（CASISD）（2026-12-28）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 科技部战略院承办“2026国是论坛”并组织青年科研人员调研研习</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">中国科学技术发展战略研究院继共同承办“2026国是论坛”后，近期组织开思青年理论学习小组围绕广东科技创新一线开展研习活动。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">中国科学技术发展战略研究院（CASTED）（2026-12-25）</p></section>
+</section>
+<section style="margin-bottom:24px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">三、近期重磅报告与播客雷达</p>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">智库</span>朱岩：我们正进入算气化时代——从DRP穿透式监管到ARP智能体资源规划</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">清华大学互联网产业研究院院长朱岩提出“算气化时代”研判，系统阐释基于 DRP 的穿透式监管路径与“智能体资源规划（ARP）”如何重塑产业基础设施与组织形态。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 清华大学互联网产业研究院（近期）</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">学术</span>普林斯顿大学教授范剑青做客清华论坛第122讲暨清华五道口全球金融论坛</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">著名统计学家、计量金融学者范剑青教授受邀在清华五道口发表学术讲座，探讨高维数据统计与现代金融前沿方法论。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 清华大学五道口金融学院（近期）</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">期刊</span>迈向零碳园区：开发区、产业链集聚与企业碳效率</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">《管理世界》最新期论文实证分析开发区平台、产业链集聚效应对企业碳排放效率的影响机制（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 《管理世界》（近期） · 仅公开摘要</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">期刊</span>行政组织规范与社会治理活力何以适配？——数智平台驱动民生治理生态模式重构</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">《管理世界》最新期论文探讨数智平台如何在规范行政流程的同时激发基层社会治理活力（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 《管理世界》（近期） · 仅公开摘要</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">VC观察</span>智力史上首次脱离肉身？持续学习还是版本答案吗？</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">红杉汇年终观察讨论人工智能时代“智力脱离肉身”后的个体能力演化路径，追问人类的持续学习究竟应如何重新锚定核心竞争力。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 红杉汇（近期）</p></section>
+</section>
+<section style="margin-top:20px;padding:12px 14px;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;font-size:13px;color:#475569;line-height:1.6;">↙ 点击文末左下角 <strong style="color:#1e40af;">「阅读原文」</strong>，进入今日网页版，所有条目均可一键直达源头阅读。</section>
+</section></div>
+<div id="toast" class="toast">已复制公众号排版，可直接到公众号后台粘贴（Cmd+V）</div>
+
+<script>
+if (location.protocol !== 'file:') {
+  const btn = document.getElementById('copy-wechat-btn');
+  if (btn) btn.style.display = 'none';
+}
+async function copyWechat() {
+  const htmlContent = document.getElementById('wechat-payload').innerHTML;
+  const plainText = document.getElementById('wechat-payload').innerText;
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      const item = new ClipboardItem({
+        'text/html': new Blob([htmlContent], { type: 'text/html' }),
+        'text/plain': new Blob([plainText], { type: 'text/plain' })
+      });
+      await navigator.clipboard.write([item]);
+    } else {
+      const el = document.getElementById('wechat-payload');
+      el.style.display = 'block';
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand('copy');
+      sel.removeAllRanges();
+      el.style.display = 'none';
+    }
+    showToast('已复制公众号排版，可直接到公众号后台粘贴（Cmd+V）');
+  } catch (err) {
+    showToast('复制失败，请打开 wechat.html 手动全选复制');
+  }
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+</script>
+</body>
+</html>
