@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纯国产晶圆、外卖十条与谷歌代码失窃｜12.30参考</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --body: #334155;
+    --muted: #64748b;
+    --accent: #1e40af;
+    --accent-soft: #eff6ff;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 18px 60px; }
+  header.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 18px;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .date-pill { font-size: 12.5px; color: #93c5fd; letter-spacing: 0.6px; font-weight: 600; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 0; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn-primary { background: #3b82f6; color: #fff; }
+  .btn-primary:hover { background: #2563eb; }
+  .btn-ghost { background: rgba(255,255,255,0.12); color: #e2e8f0; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+  header.hero h1 { margin: 12px 0 8px; font-size: 22px; line-height: 1.38; }
+  header.hero p.sub { margin: 0; color: #cbd5e1; font-size: 14px; }
+  .takeaways {
+    background: #ffffff; border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 18px;
+  }
+  .tk-title { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+  .takeaways ul { margin: 0; padding-left: 18px; color: var(--ink); font-size: 14px; }
+  .takeaways li { margin-bottom: 4px; }
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .pill {
+    background: var(--card); border: 1px solid var(--border); color: var(--body);
+    text-decoration: none; font-size: 12.5px; padding: 5px 11px; border-radius: 999px;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+  h2.sec-title {
+    font-size: 17.5px; margin: 26px 0 12px; padding-bottom: 7px;
+    border-bottom: 2px solid var(--accent); color: var(--ink);
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; margin-bottom: 14px;
+  }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .badge { background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .badge-muted { background: #f1f5f9; color: #475569; }
+  .src-tag { font-size: 12.5px; color: var(--muted); }
+  .deep-card h3, .radar-card h4 { margin: 0 0 8px; font-size: 16.5px; line-height: 1.45; }
+  .deep-card h3 a, .radar-card h4 a, .brief-title a { color: var(--ink); text-decoration: none; }
+  .deep-card h3 a:hover, .radar-card h4 a:hover, .brief-title a:hover { color: var(--accent); text-decoration: underline; }
+  .num { color: var(--accent); margin-right: 4px; }
+  .summary { margin: 0 0 10px; color: var(--body); font-size: 14.5px; }
+  .why { background: #f8fafc; border-left: 3px solid var(--accent); padding: 8px 12px; font-size: 13.5px; color: #1e3a8a; border-radius: 4px; margin-bottom: 10px; }
+  .card-foot, .brief-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .src-link {
+    font-size: 12.5px; color: var(--accent); background: var(--accent-soft);
+    padding: 4px 11px; border-radius: 999px; text-decoration: none; font-weight: 600;
+    display: inline-block;
+  }
+  .src-link:hover { background: #dbeafe; }
+  .domain-block { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+  .domain-block h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--accent); }
+  .brief-list { list-style: none; margin: 0; padding: 0; }
+  .brief-item { padding: 11px 0; border-top: 1px solid #f1f5f9; }
+  .brief-item:first-child { border-top: 0; padding-top: 0; }
+  .brief-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; line-height: 1.45; }
+  .brief-summary { margin: 0 0 8px; font-size: 14px; color: var(--body); }
+  .radar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: #fff;
+    padding: 10px 16px; border-radius: 8px; font-size: 13.5px; opacity: 0;
+    transition: opacity 0.2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  #wechat-payload { display: none; }
+  footer { margin-top: 32px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  @media (max-width: 640px) {
+    .wrap { padding: 14px 12px 48px; }
+    header.hero { padding: 18px 16px; border-radius: 12px; }
+    header.hero h1 { font-size: 19px; }
+    .card, .domain-block { padding: 14px 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div style="font-size:12px;color:#bfdbfe;margin-bottom:8px;letter-spacing:0.4px;">每日 08:00 前更新 · 筛掉喧嚣，只留 AI、硬科技与宏观关键变量。</div>
+    <div class="hero-top">
+      <span class="date-pill">2026-12-30 · 约 10 分钟阅读 · 共 27 条</span>
+      <div class="actions">
+        <button id="copy-wechat-btn" class="btn btn-primary" onclick="copyWechat()">📋 一键复制公众号排版</button>
+        <a class="btn btn-ghost" href="farewell.html">🕯️ 次条 · 人间退场志</a>
+        <a class="btn btn-ghost" href="../index.html">历史归档</a>
+      </div>
+    </div>
+    <h1>纯国产晶圆、外卖十条与谷歌代码失窃｜12.30参考</h1>
+    <p class="sub">摩尔线程亮出历时三年打造的首片纯国产晶圆“庐山”并连发十余款GPU新品；Google证实测试环境遭黑客入侵、Gemini 4 Hydrogen与Carbon代码副本被窃；市场监管总局发布“外卖补贴十条”，明令禁止强制商家和骑手分担补贴成本。</p>
+  </header>
+
+  <div class="takeaways"><div class="tk-title">30 秒速览 · 今日核心信号</div><ul><li>摩尔线程在2026 MUSA开发者大会上发布首片纯国产晶圆“庐山”及旗舰GPU MTT S6000，MUSA开发者生态规模突破100万</li><li>Google向SEC提交监管文件披露测试环境遭入侵，Gemini 4 Hydrogen与Gemini 4 Carbon两款顶级模型代码副本失窃</li><li>市场监管总局发布《外卖平台补贴行为规范十条》，严禁长期大额恶性补贴及转嫁补贴成本；美股三连跌、美光连跌八日</li></ul></div>
+
+  <nav class="nav-pills">
+    <a class="pill" href="#deep">今日重点提炼</a>
+    <a class="pill" href="#ai_frontier">AI 前沿、大模型与算力底座</a><a class="pill" href="#hard_tech">硬科技、半导体与先进制造</a><a class="pill" href="#digital_econ">数字经济、商业化与产业落地</a><a class="pill" href="#macro_finance">宏观经济、金融政策与资本市场</a><a class="pill" href="#science_strategy">国家科技战略与基础科学风向</a>
+    <a class="pill" href="#radar">报告与播客雷达</a>
+  </nav>
+
+  <section id="deep">
+    <h2 class="sec-title">一、今日重点深度提炼</h2>
+    <article class="card deep-card">
+  <div class="card-meta">
+    <span class="badge">硬科技 / 半导体</span>
+    <span class="src-tag">量子位（2026-12-30）</span>
+  </div>
+  <h3><span class="num">01</span> <a href="https://www.qbitai.com/2026/12/520127.html" target="_blank" rel="noopener">摩尔线程亮出首片纯国产晶圆“庐山”，十余款新品齐发、开发者破百万</a></h3>
+  <p class="summary">在2026 MUSA开发者大会（MDC 2026）上，摩尔线程创始人张建中正式展示历时三年、联合数百家上下游伙伴打造的首片纯国产晶圆“庐山”，标志着国内从芯片设计、晶圆制造、封装测试到加速卡与集群的先进算力全链条国产化打通。大会同步发布十余款新品与方案，包括AI算力达上代3倍且支持FP4至FP64全精度的旗舰GPU MTT S6000、支持扩展至十万卡级的“夸娥”智算集群及96GB显存桌面卡MTT S180等，MUSA开发者规模亦正式突破100万。</p>
+  <div class="why"><strong>观察要点：</strong>当算力竞争迈入“全链条自主可控+百万级开发者生态”双轮驱动阶段，国内GPU厂商的护城河正从单颗芯片参数转向制程协同与软件栈成熟度。</div>
+  <div class="card-foot"><a class="src-link" href="https://www.qbitai.com/2026/12/520127.html" target="_blank" rel="noopener">查看原文 ↗</a></div>
+</article><article class="card deep-card">
+  <div class="card-meta">
+    <span class="badge">AI 前沿 / 安全</span>
+    <span class="src-tag">极客公园（2026-12-30）</span>
+  </div>
+  <h3><span class="num">02</span> <a href="http://www.geekpark.net/news/376122" target="_blank" rel="noopener">Google测试环境遭黑客入侵，Gemini 4 Hydrogen与Carbon代码副本被窃</a></h3>
+  <p class="summary">Google确认其托管Gemini高级模型的某测试环境于12月24日至25日遭到网络入侵，攻击者窃取了Gemini 4 Hydrogen与Gemini 4 Carbon两款顶级模型的代码副本。Google表示目前暂无证据显示模型遭篡改、内部人员涉案或客户与训练数据被未授权访问，但尚未确认失窃内容是否包含模型权重。母公司Alphabet已向美国证券交易委员会（SEC）提交监管文件，将该起安全事件定性为重大事件并配合执法调查。</p>
+  <div class="why"><strong>观察要点：</strong>前沿大模型的代码与权重正成为国家级与高阶黑客组织觊觎的顶级知识产权资产，AI实验室的研发测试环境隔离与安全防线已升格为公司级合规焦点。</div>
+  <div class="card-foot"><a class="src-link" href="http://www.geekpark.net/news/376122" target="_blank" rel="noopener">查看原文 ↗</a></div>
+</article><article class="card deep-card">
+  <div class="card-meta">
+    <span class="badge">数字经济 / 监管</span>
+    <span class="src-tag">财经杂志 / 财经十一人（2026-12-30）</span>
+  </div>
+  <h3><span class="num">03</span> <a href="https://tech.caijing.com.cn/20261230/5199881.shtml" target="_blank" rel="noopener">市场监管总局落地“外卖补贴十条”：严禁强制商家骑手分担补贴成本</a></h3>
+  <p class="summary">国家市场监督管理总局今日正式发布《外卖平台补贴行为规范十条》，针对即时零售与外卖行业“拼补贴、拼价格、控流量”的内卷式竞争划出十道监管红线。新规明确平台仅可使用经营收入与自有资金开展补贴，不得通过规则、算法或流量惩罚强制或变相强制商家、骑手承担补贴成本，且须至少提前7日向社会公开补贴规则、金额构成及起止时间。文件发布后，美团、淘宝闪购、京东外卖等平台均表态响应自查落实。</p>
+  <div class="why"><strong>观察要点：</strong>“外卖十条”为平台经济补贴大战立下可量化的合规边界，将倒逼即时零售竞争从烧钱换规模与转嫁商户利润，回归履约效率与服务品质竞争。</div>
+  <div class="card-foot"><a class="src-link" href="https://tech.caijing.com.cn/20261230/5199881.shtml" target="_blank" rel="noopener">查看原文 ↗</a></div>
+</article>
+  </section>
+
+  <section id="domains">
+    <h2 class="sec-title">二、五大领域快讯</h2>
+    <section class="domain-block" id="ai_frontier">
+  <h3>AI 前沿、大模型与算力底座</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/520085.html" target="_blank" rel="noopener">阿里发布新一代语音模型Qwen-Audio-4，TTS合成登顶Artificial Analysis全球第一</a>
+  </div>
+  <p class="brief-summary">阿里巴巴发布Qwen-Audio-4系列，涵盖原生全双工实时交互模型Live、登顶Artificial Analysis语音榜首的TTS模型（支持138种语言与24种方言）以及支持153种语种分角色转写的ASR模型；部分后训练过程在阿里自研平头哥真武AI芯片上完成。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-30）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/520085.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.geekpark.net/news/376140" target="_blank" rel="noopener">月之暗面发布首款轻量化模型K3.2 Flash：100万上下文、定价全面对齐DeepSeek</a>
+  </div>
+  <p class="brief-summary">月之暗面推出K3.2 Flash，支持100万Token上下文及原生图片视频输入，国内API定价为每百万Token输入2元、输出8元、缓存命中0.04元；伴随OpenRouter近30天Token消耗榜前八占五款为Flash模型，轻量高频推理正成为头部厂商必争之地。</p>
+  <div class="brief-foot">
+    <span class="src-tag">极客公园（2026-12-30）</span>
+    <a class="src-link" href="http://www.geekpark.net/news/376140" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.geekpark.net/news/376141" target="_blank" rel="noopener">OpenAI推出企业合作计划Voyager与未公开模型GPT-Ada，可从零设计RISC-V芯片</a>
+  </div>
+  <p class="brief-summary">OpenAI面向企业与科研机构开启严格邀请制的OpenAI Voyager计划并发布定位高于GPT-6.3 Astra的GPT-Ada，首批合作伙伴包括AMD、Shopify等；实测中该模型从零写出了吞吐量达参考核心5倍的64位RISC-V处理器并成功启动Linux。</p>
+  <div class="brief-foot">
+    <span class="src-tag">极客公园（2026-12-30）</span>
+    <a class="src-link" href="http://www.geekpark.net/news/376141" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/520099.html" target="_blank" rel="noopener">小米发布通用机器人基座模型Xiaomi-Robotics-2，高德同步推出具身仿真平台ABot-Sim 0</a>
+  </div>
+  <p class="brief-summary">小米于12月30日推出国内首个面向真实场景的通用机器人基座模型Xiaomi-Robotics-2；同日阿里巴巴旗下高德发布具身仿真平台ABot-Sim 0，打通具身训练全链路，真机补拣货成功率超90%。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-30）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/520099.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="hard_tech">
+  <h3>硬科技、半导体与先进制造</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3789265" target="_blank" rel="noopener">OpenAI硬件副总裁称不排除自建晶圆厂，博通拟向甲骨文提供最高157亿美元芯片贷款</a>
+  </div>
+  <p class="brief-summary">面对极度紧缺的AI算力供给，OpenAI硬件副总裁表示公司不排除未来自建晶圆厂实现彻底垂直整合；另据报道博通将向甲骨文提供最高157亿美元贷款，用于采购其与OpenAI联合开发的Jalapeño芯片并回租给OpenAI，预计2028年放量。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2026-12-30）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3789265" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3789263" target="_blank" rel="noopener">马斯克称已投运超120万块英伟达Blackwell芯片，其中100万块为GB300</a>
+  </div>
+  <p class="brief-summary">Epoch AI报告将SpaceX旗下孟菲斯数据中心Colossus 2列为全球102座AI数据中心之首，算力较OpenAI Stargate高出近45%；马斯克回应称目前已投运逾120万块英伟达Blackwell芯片，其中包含100万块GB300。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2026-12-30）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3789263" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/520116.html" target="_blank" rel="noopener">元点机器人达成全球首个5000台消费级人形机器人量产交付，苏州量产工厂首度开放</a>
+  </div>
+  <p class="brief-summary">乐享科技旗下元点机器人在苏州举行M1人形机器人第5000台量产下线交付仪式并首度对外开放消费级人形机器人量产工厂，标志着人形机器人由实验室与小批量试产迈向规模化消费交付。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-30）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/520116.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/520243.html" target="_blank" rel="noopener">国产空间相机打入硅谷具身供应链：鸡蛋大小、5毫米精度且30米测距不衰减</a>
+  </div>
+  <p class="brief-summary">针对具身智能行业长期面临的真实三维空间数据短缺痛点，国产轻量化高精度空间相机率先进入硅谷机器人供应链，以鸡蛋体积实现5毫米级精度及30米无衰减测距。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-30）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/520243.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="digital_econ">
+  <h3>数字经济、商业化与产业落地</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.geekpark.net/news/376088" target="_blank" rel="noopener">Arrakis报告：企业生产环境中76%的AI Agent已连续60天未执行任何任务</a>
+  </div>
+  <p class="brief-summary">网络安全公司Arrakis Security追踪数千个企业生产环境Agent达12周后发现，76%的已启用Agent连续两个月处于闲置状态，44%已沉睡超180天；高昂推理成本与缺乏自进化能力成为企业级Agent上线即“早夭”的主因。</p>
+  <div class="brief-foot">
+    <span class="src-tag">极客公园（2026-12-29）</span>
+    <a class="src-link" href="http://www.geekpark.net/news/376088" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3789261" target="_blank" rel="noopener">意大利四季度网络攻击激增逾十倍，共享IT服务商遇袭波及约30家金融机构</a>
+  </div>
+  <p class="brief-summary">路透援引数据称，2026年四季度意大利网络攻击达1422起、激增逾十倍，共享IT服务商Xchanging Italy遭袭波及德意志银行、Eurizon等约30家金融机构，引发多国政府对金融基础设施外包节点单点脆弱性的高度警惕。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2026-12-30）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3789261" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://finance.caixin.com/2026-12-30/102520724.html" target="_blank" rel="noopener">银企直联成AI攻击新突破口，深圳金融局发文预警、360推全自动防御体系</a>
+  </div>
+  <p class="brief-summary">财新网公开标题披露，银企直联接口正成为AI自动化攻击的新突破口，深圳金融监管部门已发文警示风险；同日360集团亦就该事件召开说明会并推出AI全自动防御体系（付费墙全文未展开）。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财新网（2026-12-30） · 仅公开摘要</span>
+    <a class="src-link" href="https://finance.caixin.com/2026-12-30/102520724.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.caixin.com/2026-12-30/102520742.html" target="_blank" rel="noopener">理想汽车为CEO制定新股权激励计划，解锁条件由销量指标改为市值门槛</a>
+  </div>
+  <p class="brief-summary">财新网公开标题披露，理想汽车为CEO推出新一轮股权激励方案，核心解锁考核指标由过去的整车销量转向资本市场市值表现，折射新势力在竞争下半场对资本回报的重新锚定（付费墙全文未展开）。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财新网（2026-12-30） · 仅公开摘要</span>
+    <a class="src-link" href="https://www.caixin.com/2026-12-30/102520742.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="macro_finance">
+  <h3>宏观经济、金融政策与资本市场</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3789207" target="_blank" rel="noopener">AI交易担忧共振美联储鹰派纪要，美股三连跌、美光八连跌创2015年来最长纪录</a>
+  </div>
+  <p class="brief-summary">受AI投资回报疑虑与利率预期收紧拖累，美股连续三个交易日收跌，美元指数升破107关口，大宗商品普遍下挫；芯片股全线承压，英伟达跌2.53%、Arm跌2.44%，美光科技录得2015年11月以来首次八连跌。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2026-12-30）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3789207" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3789262" target="_blank" rel="noopener">美联储12月会议纪要曝光官员对美股回调容忍度：无人认为金融状况具限制性</a>
+  </div>
+  <p class="brief-summary">最新披露的美联储12月FOMC会议纪要显示，与会官员均未将当前金融状况视作具有限制性，印证政策层对股市温和回撤的容忍度上升，其核心关切仍在于财富效应减弱是否会实质拖累消费与增长。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2026-12-30）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3789262" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://finance.caixin.com/2026-12-30/102520720.html" target="_blank" rel="noopener">公募基金年底大洗牌：年内“翻倍基”归零、最高收益率为88.76%</a>
+  </div>
+  <p class="brief-summary">财新网公开标题披露，随着年末市场风格剧烈轮动与高位板块回调，年内公募基金“翻倍基”全数归零，截至年末业绩冠军最高收益率为88.76%（付费墙全文未展开）。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财新网（2026-12-30） · 仅公开摘要</span>
+    <a class="src-link" href="https://finance.caixin.com/2026-12-30/102520720.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://finance.caijing.com.cn/20261230/5199875.shtml" target="_blank" rel="noopener">平安人寿年内第五次举牌农业银行H股，持股比例正式升至25%</a>
+  </div>
+  <p class="brief-summary">平安人寿持续加码高股息红利资产配置，年内第五次举牌农业银行H股后持股比例达到25%，凸显长端险资在低利率周期下对国有大行稳定分红标的的战略性增配。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财经杂志 / 财经十一人（2026-12-30）</span>
+    <a class="src-link" href="https://finance.caijing.com.cn/20261230/5199875.shtml" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="science_strategy">
+  <h3>国家科技战略与基础科学风向</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.cass.cn/index2019/newstop/202612/t20261228_6087521.shtml" target="_blank" rel="noopener">中共中央办公厅印发《国家哲学社会科学发展“十五五”规划》</a>
+  </div>
+  <p class="brief-summary">中共中央办公厅正式印发《国家哲学社会科学发展“十五五”规划》，为中国社科院等国家级智库及高校社科体系未来五年的研究布局、学科建设与政策咨询明确顶层路线。</p>
+  <div class="brief-foot">
+    <span class="src-tag">中国社会科学院（社科院 / CASS）（2026-12-28）</span>
+    <a class="src-link" href="http://www.cass.cn/index2019/newstop/202612/t20261228_6087521.shtml" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.casted.org.cn/p91/zlyxw/20261207/271106.html" target="_blank" rel="noopener">中国科学技术发展战略研究院共同承办“2026国是论坛”在京举行</a>
+  </div>
+  <p class="brief-summary">科技部直属智库中国科学技术发展战略研究院联合主办“2026国是论坛”，围绕国家中长期科技创新战略、产业升级与前沿技术治理展开政策研讨。</p>
+  <div class="brief-foot">
+    <span class="src-tag">中国科学技术发展战略研究院（CASTED）（2026-12-07）</span>
+    <a class="src-link" href="http://www.casted.org.cn/p91/zlyxw/20261207/271106.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.iii.tsinghua.edu.cn/info/1101/5328.htm" target="_blank" rel="noopener">清华大学互联网产业研究院专文研判“算气化时代”的算力与能源耦合演进</a>
+  </div>
+  <p class="brief-summary">清华大学互联网产业研究院刊发署名文章《我们正进入算气化时代》，探讨算力基础设施像电力与燃气一样普惠化、网络化供给背后的产业组织与制度变革。</p>
+  <div class="brief-foot">
+    <span class="src-tag">清华大学互联网产业研究院（近期）</span>
+    <a class="src-link" href="https://www.iii.tsinghua.edu.cn/info/1101/5328.htm" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section>
+  </section>
+
+  <section id="radar">
+    <h2 class="sec-title">三、近期重磅报告与播客雷达</h2>
+    <div class="radar-grid">
+      <article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">播客</span>
+    <span class="src-tag">《张小珺 Jùn｜商业访谈录》（2026-12-21）</span>
+  </div>
+  <h4><a href="https://podcasts.apple.com/cn/podcast/161-%E5%AF%B9%E6%96%AF%E5%9D%A6%E7%A6%8F%E4%B8%9B%E4%B9%90%E7%9A%846%E5%B0%8F%E6%97%B6%E8%AE%BF%E8%B0%88-ai4s-%E7%A7%91%E5%AD%A6%E5%8F%B2-%E9%B1%BC%E7%AB%BF%E7%9A%84%E9%87%8D%E8%A6%81%E6%80%A7-%E5%AD%A4%E7%8B%AC%E4%B8%8E%E5%8F%8D%E7%9B%B4%E8%A7%89-%E5%9F%BA%E5%9B%A0%E7%9A%84%E7%A7%98%E5%AF%86%E5%92%8C%E4%BA%BA%E7%B1%BB%E6%95%99%E8%82%B2%E7%9A%84%E6%9C%AA%E6%9D%A5/id1634356920?i=1000808648094" target="_blank" rel="noopener">161. 对斯坦福丛乐的6小时访谈：AI4S、科学史、鱼竿的重要性与人类教育未来</a></h4>
+  <p class="summary">对话斯坦福大学医学院教授、Acelegen创始人丛乐，系统拆解AI4S在生物制药与材料科学中的产业图谱、OpenAI与Anthropic的技术分化，以及科学史上产生“全人类增量”的共同驱动力。</p>
+  <div class="card-foot"><a class="src-link" href="https://podcasts.apple.com/cn/podcast/161-%E5%AF%B9%E6%96%AF%E5%9D%A6%E7%A6%8F%E4%B8%9B%E4%B9%90%E7%9A%846%E5%B0%8F%E6%97%B6%E8%AE%BF%E8%B0%88-ai4s-%E7%A7%91%E5%AD%A6%E5%8F%B2-%E9%B1%BC%E7%AB%BF%E7%9A%84%E9%87%8D%E8%A6%81%E6%80%A7-%E5%AD%A4%E7%8B%AC%E4%B8%8E%E5%8F%8D%E7%9B%B4%E8%A7%89-%E5%9F%BA%E5%9B%A0%E7%9A%84%E7%A7%98%E5%AF%86%E5%92%8C%E4%BA%BA%E7%B1%BB%E6%95%99%E8%82%B2%E7%9A%84%E6%9C%AA%E6%9D%A5/id1634356920?i=1000808648094" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">播客</span>
+    <span class="src-tag">《十字路口 Crossing》（2026-12-23）</span>
+  </div>
+  <h4><a href="https://podcasts.apple.com/cn/podcast/%E5%B7%A8%E5%A4%B4%E7%8E%AF%E4%BC%BA%E4%B9%8B%E4%B8%8B-%E5%A6%82%E4%BD%95%E5%81%9A%E5%87%BA%E4%B8%96%E7%95%8C%E7%AC%AC%E4%B8%80%E7%9A%84%E8%A7%86%E9%A2%91%E6%A8%A1%E5%9E%8B-%E5%AF%B9%E8%B0%88-sand-ai-%E5%A4%8D%E7%9B%98-magi-2-%E7%9A%84%E5%87%A0%E4%B8%AA%E5%85%B3%E9%94%AE%E5%86%B3%E7%AD%96/id1729552193?i=1000809101477" target="_blank" rel="noopener">对谈 Sand AI：巨头环伺之下，如何做出世界第一的视频模型 MAGI-2？</a></h4>
+  <p class="summary">邀请Sand AI研发负责人李凌志与王佳复盘百人团队如何跑通480B MoE原生音视频同构架构，把推理成本打到对手十分之一并在Artificial Analysis榜单登顶。</p>
+  <div class="card-foot"><a class="src-link" href="https://podcasts.apple.com/cn/podcast/%E5%B7%A8%E5%A4%B4%E7%8E%AF%E4%BC%BA%E4%B9%8B%E4%B8%8B-%E5%A6%82%E4%BD%95%E5%81%9A%E5%87%BA%E4%B8%96%E7%95%8C%E7%AC%AC%E4%B8%80%E7%9A%84%E8%A7%86%E9%A2%91%E6%A8%A1%E5%9E%8B-%E5%AF%B9%E8%B0%88-sand-ai-%E5%A4%8D%E7%9B%98-magi-2-%E7%9A%84%E5%87%A0%E4%B8%AA%E5%85%B3%E9%94%AE%E5%86%B3%E7%AD%96/id1729552193?i=1000809101477" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">播客</span>
+    <span class="src-tag">《面基》（2026-12-21）</span>
+  </div>
+  <h4><a href="https://podcasts.apple.com/cn/podcast/%E4%B8%80%E5%88%87%E7%9A%84%E7%AD%94%E6%A1%88%E5%9C%A8%E4%BA%8E-%E4%BA%BA%E6%98%AF%E7%94%9F%E5%91%BD-%E4%B8%8D%E6%98%AF%E6%99%BA%E8%83%BD/id1686741064?i=1000808650083" target="_blank" rel="noopener">一切的答案在于：人是生命！不是智能（对谈人大哲学院王小伟教授）</a></h4>
+  <p class="summary">面对AI时代普遍蔓延的“追赶焦虑”与“无用感”，从日常哲学出发重申人的不可替代性在于具身的生命体验，而非与机器比拼信息处理速度。</p>
+  <div class="card-foot"><a class="src-link" href="https://podcasts.apple.com/cn/podcast/%E4%B8%80%E5%88%87%E7%9A%84%E7%AD%94%E6%A1%88%E5%9C%A8%E4%BA%8E-%E4%BA%BA%E6%98%AF%E7%94%9F%E5%91%BD-%E4%B8%8D%E6%98%AF%E6%99%BA%E8%83%BD/id1686741064?i=1000808650083" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">期刊</span>
+    <span class="src-tag">《管理世界》（近期） · 仅公开摘要</span>
+  </div>
+  <h4><a href="http://www.mwm.net.cn/web/xq?leafId=227&amp;docId=3945" target="_blank" rel="noopener">中间产品国际贸易内涵能源的核算与国际比较</a></h4>
+  <p class="summary">《管理世界》公开标题聚焦全球供应链中间品贸易中的隐含能源流向与碳核算比较，为碳边境调节及绿色产业链重构提供量化测度视角（付费墙全文未展开）。</p>
+  <div class="card-foot"><a class="src-link" href="http://www.mwm.net.cn/web/xq?leafId=227&amp;docId=3945" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">播客</span>
+    <span class="src-tag">《知行小酒馆》（2026-12-25）</span>
+  </div>
+  <h4><a href="https://podcasts.apple.com/cn/podcast/e264-%E5%B9%B4%E7%BB%88%E5%A4%A7%E7%9B%98%E7%82%B9-%E5%90%AC%E7%9D%80%E8%BF%99%E6%9C%9F%E8%8A%82%E7%9B%AE-%E7%BB%99%E4%BD%A0%E7%9A%84%E8%B4%A2%E5%8A%A1%E5%92%8C%E7%94%9F%E6%B4%BB%E5%81%9A%E4%B8%80%E6%AC%A1%E5%A4%A7%E6%89%AB%E9%99%A4%E5%90%A7/id1559695855?i=1000809383870" target="_blank" rel="noopener">E264 年终大盘点：听着这期节目，给你的财务和生活做一次大扫除吧！</a></h4>
+  <p class="summary">梳理年末前值得完成的关键家庭财务检查清单，涵盖个税专项附加扣除核对、年度收支复盘与资产再平衡。</p>
+  <div class="card-foot"><a class="src-link" href="https://podcasts.apple.com/cn/podcast/e264-%E5%B9%B4%E7%BB%88%E5%A4%A7%E7%9B%98%E7%82%B9-%E5%90%AC%E7%9D%80%E8%BF%99%E6%9C%9F%E8%8A%82%E7%9B%AE-%E7%BB%99%E4%BD%A0%E7%9A%84%E8%B4%A2%E5%8A%A1%E5%92%8C%E7%94%9F%E6%B4%BB%E5%81%9A%E4%B8%80%E6%AC%A1%E5%A4%A7%E6%89%AB%E9%99%A4%E5%90%A7/id1559695855?i=1000809383870" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article>
+    </div>
+  </section>
+
+  <footer>
+    SFU视野 · 点击任意条目标题或按钮即可前往源头阅读
+  </footer>
+</div>
+
+<div id="wechat-payload"><section style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',sans-serif;font-size:15px;line-height:1.75;color:#222222;letter-spacing:0.3px;padding:4px 2px;">
+<p style="margin:0 0 12px 0;padding:0 2px 8px 2px;border-bottom:1px solid #e2e8f0;font-size:12.5px;color:#64748b;line-height:1.55;letter-spacing:0.4px;"><strong style="color:#1e40af;">每日 08:00 前更新</strong> · 筛掉喧嚣，只留 AI、硬科技与宏观关键变量。</p>
+<section style="background:#f4f7fb;border-left:4px solid #1e40af;padding:14px 16px 12px 16px;border-radius:4px;margin-bottom:26px;"><p style="margin:0 0 8px 0;font-size:12px;color:#1e40af;font-weight:600;letter-spacing:0.6px;">2026-12-30 · 约 10 分钟阅读 · 共 27 条精选</p><p style="margin:0 0 10px 0;font-size:13.5px;color:#475569;line-height:1.65;">摩尔线程亮出历时三年打造的首片纯国产晶圆“庐山”并连发十余款GPU新品；Google证实测试环境遭黑客入侵、Gemini 4 Hydrogen与Carbon代码副本被窃；市场监管总局发布“外卖补贴十条”，明令禁止强制商家和骑手分担补贴成本。</p><section style="border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:4px;"><p style="margin:0 0 6px 0;font-size:12px;font-weight:700;color:#0f172a;">30 秒速览 · 今日核心信号</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>摩尔线程在2026 MUSA开发者大会上发布首片纯国产晶圆“庐山”及旗舰GPU MTT S6000，MUSA开发者生态规模突破100万</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>Google向SEC提交监管文件披露测试环境遭入侵，Gemini 4 Hydrogen与Gemini 4 Carbon两款顶级模型代码副本失窃</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>市场监管总局发布《外卖平台补贴行为规范十条》，严禁长期大额恶性补贴及转嫁补贴成本；美股三连跌、美光连跌八日</p></section></section>
+<section style="margin-bottom:28px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">一、今日重点深度提炼</p>
+<section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">01</span>摩尔线程亮出首片纯国产晶圆“庐山”，十余款新品齐发、开发者破百万</p>
+<p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">硬科技 / 半导体</span></p>
+<p style="margin:0 0 8px 0;font-size:14.5px;color:#334155;text-align:justify;">在2026 MUSA开发者大会（MDC 2026）上，摩尔线程创始人张建中正式展示历时三年、联合数百家上下游伙伴打造的首片纯国产晶圆“庐山”，标志着国内从芯片设计、晶圆制造、封装测试到加速卡与集群的先进算力全链条国产化打通。大会同步发布十余款新品与方案，包括AI算力达上代3倍且支持FP4至FP64全精度的旗舰GPU MTT S6000、支持扩展至十万卡级的“夸娥”智算集群及96GB显存桌面卡MTT S180等，MUSA开发者规模亦正式突破100万。</p>
+<p style="margin:0 0 8px 0;font-size:13.5px;color:#1e3a8a;background:#f8fafc;padding:8px 10px;border-radius:4px;"><strong>观察要点：</strong>当算力竞争迈入“全链条自主可控+百万级开发者生态”双轮驱动阶段，国内GPU厂商的护城河正从单颗芯片参数转向制程协同与软件栈成熟度。</p>
+<p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 量子位（2026-12-30）</p></section>
+<section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">02</span>Google测试环境遭黑客入侵，Gemini 4 Hydrogen与Carbon代码副本被窃</p>
+<p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">AI 前沿 / 安全</span></p>
+<p style="margin:0 0 8px 0;font-size:14.5px;color:#334155;text-align:justify;">Google确认其托管Gemini高级模型的某测试环境于12月24日至25日遭到网络入侵，攻击者窃取了Gemini 4 Hydrogen与Gemini 4 Carbon两款顶级模型的代码副本。Google表示目前暂无证据显示模型遭篡改、内部人员涉案或客户与训练数据被未授权访问，但尚未确认失窃内容是否包含模型权重。母公司Alphabet已向美国证券交易委员会（SEC）提交监管文件，将该起安全事件定性为重大事件并配合执法调查。</p>
+<p style="margin:0 0 8px 0;font-size:13.5px;color:#1e3a8a;background:#f8fafc;padding:8px 10px;border-radius:4px;"><strong>观察要点：</strong>前沿大模型的代码与权重正成为国家级与高阶黑客组织觊觎的顶级知识产权资产，AI实验室的研发测试环境隔离与安全防线已升格为公司级合规焦点。</p>
+<p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 极客公园（2026-12-30）</p></section>
+<section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">03</span>市场监管总局落地“外卖补贴十条”：严禁强制商家骑手分担补贴成本</p>
+<p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">数字经济 / 监管</span></p>
+<p style="margin:0 0 8px 0;font-size:14.5px;color:#334155;text-align:justify;">国家市场监督管理总局今日正式发布《外卖平台补贴行为规范十条》，针对即时零售与外卖行业“拼补贴、拼价格、控流量”的内卷式竞争划出十道监管红线。新规明确平台仅可使用经营收入与自有资金开展补贴，不得通过规则、算法或流量惩罚强制或变相强制商家、骑手承担补贴成本，且须至少提前7日向社会公开补贴规则、金额构成及起止时间。文件发布后，美团、淘宝闪购、京东外卖等平台均表态响应自查落实。</p>
+<p style="margin:0 0 8px 0;font-size:13.5px;color:#1e3a8a;background:#f8fafc;padding:8px 10px;border-radius:4px;"><strong>观察要点：</strong>“外卖十条”为平台经济补贴大战立下可量化的合规边界，将倒逼即时零售竞争从烧钱换规模与转嫁商户利润，回归履约效率与服务品质竞争。</p>
+<p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 财经杂志 / 财经十一人（2026-12-30）</p></section>
+</section>
+<section style="margin-bottom:28px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">二、五大领域快讯</p>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ AI 前沿、大模型与算力底座</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 阿里发布新一代语音模型Qwen-Audio-4，TTS合成登顶Artificial Analysis全球第一</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">阿里巴巴发布Qwen-Audio-4系列，涵盖原生全双工实时交互模型Live、登顶Artificial Analysis语音榜首的TTS模型（支持138种语言与24种方言）以及支持153种语种分角色转写的ASR模型；部分后训练过程在阿里自研平头哥真武AI芯片上完成。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-30）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 月之暗面发布首款轻量化模型K3.2 Flash：100万上下文、定价全面对齐DeepSeek</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">月之暗面推出K3.2 Flash，支持100万Token上下文及原生图片视频输入，国内API定价为每百万Token输入2元、输出8元、缓存命中0.04元；伴随OpenRouter近30天Token消耗榜前八占五款为Flash模型，轻量高频推理正成为头部厂商必争之地。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">极客公园（2026-12-30）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• OpenAI推出企业合作计划Voyager与未公开模型GPT-Ada，可从零设计RISC-V芯片</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">OpenAI面向企业与科研机构开启严格邀请制的OpenAI Voyager计划并发布定位高于GPT-6.3 Astra的GPT-Ada，首批合作伙伴包括AMD、Shopify等；实测中该模型从零写出了吞吐量达参考核心5倍的64位RISC-V处理器并成功启动Linux。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">极客公园（2026-12-30）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 小米发布通用机器人基座模型Xiaomi-Robotics-2，高德同步推出具身仿真平台ABot-Sim 0</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">小米于12月30日推出国内首个面向真实场景的通用机器人基座模型Xiaomi-Robotics-2；同日阿里巴巴旗下高德发布具身仿真平台ABot-Sim 0，打通具身训练全链路，真机补拣货成功率超90%。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-30）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 硬科技、半导体与先进制造</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• OpenAI硬件副总裁称不排除自建晶圆厂，博通拟向甲骨文提供最高157亿美元芯片贷款</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">面对极度紧缺的AI算力供给，OpenAI硬件副总裁表示公司不排除未来自建晶圆厂实现彻底垂直整合；另据报道博通将向甲骨文提供最高157亿美元贷款，用于采购其与OpenAI联合开发的Jalapeño芯片并回租给OpenAI，预计2028年放量。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-30）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 马斯克称已投运超120万块英伟达Blackwell芯片，其中100万块为GB300</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">Epoch AI报告将SpaceX旗下孟菲斯数据中心Colossus 2列为全球102座AI数据中心之首，算力较OpenAI Stargate高出近45%；马斯克回应称目前已投运逾120万块英伟达Blackwell芯片，其中包含100万块GB300。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-30）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 元点机器人达成全球首个5000台消费级人形机器人量产交付，苏州量产工厂首度开放</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">乐享科技旗下元点机器人在苏州举行M1人形机器人第5000台量产下线交付仪式并首度对外开放消费级人形机器人量产工厂，标志着人形机器人由实验室与小批量试产迈向规模化消费交付。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-30）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 国产空间相机打入硅谷具身供应链：鸡蛋大小、5毫米精度且30米测距不衰减</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">针对具身智能行业长期面临的真实三维空间数据短缺痛点，国产轻量化高精度空间相机率先进入硅谷机器人供应链，以鸡蛋体积实现5毫米级精度及30米无衰减测距。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-30）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 数字经济、商业化与产业落地</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• Arrakis报告：企业生产环境中76%的AI Agent已连续60天未执行任何任务</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">网络安全公司Arrakis Security追踪数千个企业生产环境Agent达12周后发现，76%的已启用Agent连续两个月处于闲置状态，44%已沉睡超180天；高昂推理成本与缺乏自进化能力成为企业级Agent上线即“早夭”的主因。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">极客公园（2026-12-29）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 意大利四季度网络攻击激增逾十倍，共享IT服务商遇袭波及约30家金融机构</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">路透援引数据称，2026年四季度意大利网络攻击达1422起、激增逾十倍，共享IT服务商Xchanging Italy遭袭波及德意志银行、Eurizon等约30家金融机构，引发多国政府对金融基础设施外包节点单点脆弱性的高度警惕。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-30）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 银企直联成AI攻击新突破口，深圳金融局发文预警、360推全自动防御体系</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财新网公开标题披露，银企直联接口正成为AI自动化攻击的新突破口，深圳金融监管部门已发文警示风险；同日360集团亦就该事件召开说明会并推出AI全自动防御体系（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财新网（2026-12-30） · 仅公开摘要</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 理想汽车为CEO制定新股权激励计划，解锁条件由销量指标改为市值门槛</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财新网公开标题披露，理想汽车为CEO推出新一轮股权激励方案，核心解锁考核指标由过去的整车销量转向资本市场市值表现，折射新势力在竞争下半场对资本回报的重新锚定（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财新网（2026-12-30） · 仅公开摘要</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 宏观经济、金融政策与资本市场</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• AI交易担忧共振美联储鹰派纪要，美股三连跌、美光八连跌创2015年来最长纪录</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">受AI投资回报疑虑与利率预期收紧拖累，美股连续三个交易日收跌，美元指数升破107关口，大宗商品普遍下挫；芯片股全线承压，英伟达跌2.53%、Arm跌2.44%，美光科技录得2015年11月以来首次八连跌。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-30）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 美联储12月会议纪要曝光官员对美股回调容忍度：无人认为金融状况具限制性</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">最新披露的美联储12月FOMC会议纪要显示，与会官员均未将当前金融状况视作具有限制性，印证政策层对股市温和回撤的容忍度上升，其核心关切仍在于财富效应减弱是否会实质拖累消费与增长。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-30）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 公募基金年底大洗牌：年内“翻倍基”归零、最高收益率为88.76%</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财新网公开标题披露，随着年末市场风格剧烈轮动与高位板块回调，年内公募基金“翻倍基”全数归零，截至年末业绩冠军最高收益率为88.76%（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财新网（2026-12-30） · 仅公开摘要</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 平安人寿年内第五次举牌农业银行H股，持股比例正式升至25%</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">平安人寿持续加码高股息红利资产配置，年内第五次举牌农业银行H股后持股比例达到25%，凸显长端险资在低利率周期下对国有大行稳定分红标的的战略性增配。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财经杂志 / 财经十一人（2026-12-30）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 国家科技战略与基础科学风向</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 中共中央办公厅印发《国家哲学社会科学发展“十五五”规划》</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">中共中央办公厅正式印发《国家哲学社会科学发展“十五五”规划》，为中国社科院等国家级智库及高校社科体系未来五年的研究布局、学科建设与政策咨询明确顶层路线。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">中国社会科学院（社科院 / CASS）（2026-12-28）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 中国科学技术发展战略研究院共同承办“2026国是论坛”在京举行</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">科技部直属智库中国科学技术发展战略研究院联合主办“2026国是论坛”，围绕国家中长期科技创新战略、产业升级与前沿技术治理展开政策研讨。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">中国科学技术发展战略研究院（CASTED）（2026-12-07）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 清华大学互联网产业研究院专文研判“算气化时代”的算力与能源耦合演进</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">清华大学互联网产业研究院刊发署名文章《我们正进入算气化时代》，探讨算力基础设施像电力与燃气一样普惠化、网络化供给背后的产业组织与制度变革。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">清华大学互联网产业研究院（近期）</p></section>
+</section>
+<section style="margin-bottom:24px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">三、近期重磅报告与播客雷达</p>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">播客</span>161. 对斯坦福丛乐的6小时访谈：AI4S、科学史、鱼竿的重要性与人类教育未来</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">对话斯坦福大学医学院教授、Acelegen创始人丛乐，系统拆解AI4S在生物制药与材料科学中的产业图谱、OpenAI与Anthropic的技术分化，以及科学史上产生“全人类增量”的共同驱动力。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 《张小珺 Jùn｜商业访谈录》（2026-12-21）</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">播客</span>对谈 Sand AI：巨头环伺之下，如何做出世界第一的视频模型 MAGI-2？</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">邀请Sand AI研发负责人李凌志与王佳复盘百人团队如何跑通480B MoE原生音视频同构架构，把推理成本打到对手十分之一并在Artificial Analysis榜单登顶。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 《十字路口 Crossing》（2026-12-23）</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">播客</span>一切的答案在于：人是生命！不是智能（对谈人大哲学院王小伟教授）</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">面对AI时代普遍蔓延的“追赶焦虑”与“无用感”，从日常哲学出发重申人的不可替代性在于具身的生命体验，而非与机器比拼信息处理速度。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 《面基》（2026-12-21）</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">期刊</span>中间产品国际贸易内涵能源的核算与国际比较</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">《管理世界》公开标题聚焦全球供应链中间品贸易中的隐含能源流向与碳核算比较，为碳边境调节及绿色产业链重构提供量化测度视角（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 《管理世界》（近期） · 仅公开摘要</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">播客</span>E264 年终大盘点：听着这期节目，给你的财务和生活做一次大扫除吧！</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">梳理年末前值得完成的关键家庭财务检查清单，涵盖个税专项附加扣除核对、年度收支复盘与资产再平衡。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 《知行小酒馆》（2026-12-25）</p></section>
+</section>
+<section style="margin-top:20px;padding:12px 14px;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;font-size:13px;color:#475569;line-height:1.6;">↙ 点击文末左下角 <strong style="color:#1e40af;">「阅读原文」</strong>，进入今日网页版，所有条目均可一键直达源头阅读。</section>
+</section></div>
+<div id="toast" class="toast">已复制公众号排版，可直接到公众号后台粘贴（Cmd+V）</div>
+
+<script>
+if (location.protocol !== 'file:') {
+  const btn = document.getElementById('copy-wechat-btn');
+  if (btn) btn.style.display = 'none';
+}
+async function copyWechat() {
+  const htmlContent = document.getElementById('wechat-payload').innerHTML;
+  const plainText = document.getElementById('wechat-payload').innerText;
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      const item = new ClipboardItem({
+        'text/html': new Blob([htmlContent], { type: 'text/html' }),
+        'text/plain': new Blob([plainText], { type: 'text/plain' })
+      });
+      await navigator.clipboard.write([item]);
+    } else {
+      const el = document.getElementById('wechat-payload');
+      el.style.display = 'block';
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand('copy');
+      sel.removeAllRanges();
+      el.style.display = 'none';
+    }
+    showToast('已复制公众号排版，可直接到公众号后台粘贴（Cmd+V）');
+  } catch (err) {
+    showToast('复制失败，请打开 wechat.html 手动全选复制');
+  }
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+</script>
+</body>
+</html>
