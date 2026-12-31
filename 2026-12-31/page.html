@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI代码隐患、美股收官与零售新局｜12.31参考</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --body: #334155;
+    --muted: #64748b;
+    --accent: #1e40af;
+    --accent-soft: #eff6ff;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 18px 60px; }
+  header.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 18px;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .date-pill { font-size: 12.5px; color: #93c5fd; letter-spacing: 0.6px; font-weight: 600; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 0; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn-primary { background: #3b82f6; color: #fff; }
+  .btn-primary:hover { background: #2563eb; }
+  .btn-ghost { background: rgba(255,255,255,0.12); color: #e2e8f0; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+  header.hero h1 { margin: 12px 0 8px; font-size: 22px; line-height: 1.38; }
+  header.hero p.sub { margin: 0; color: #cbd5e1; font-size: 14px; }
+  .takeaways {
+    background: #ffffff; border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 18px;
+  }
+  .tk-title { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+  .takeaways ul { margin: 0; padding-left: 18px; color: var(--ink); font-size: 14px; }
+  .takeaways li { margin-bottom: 4px; }
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .pill {
+    background: var(--card); border: 1px solid var(--border); color: var(--body);
+    text-decoration: none; font-size: 12.5px; padding: 5px 11px; border-radius: 999px;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+  h2.sec-title {
+    font-size: 17.5px; margin: 26px 0 12px; padding-bottom: 7px;
+    border-bottom: 2px solid var(--accent); color: var(--ink);
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; margin-bottom: 14px;
+  }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .badge { background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .badge-muted { background: #f1f5f9; color: #475569; }
+  .src-tag { font-size: 12.5px; color: var(--muted); }
+  .deep-card h3, .radar-card h4 { margin: 0 0 8px; font-size: 16.5px; line-height: 1.45; }
+  .deep-card h3 a, .radar-card h4 a, .brief-title a { color: var(--ink); text-decoration: none; }
+  .deep-card h3 a:hover, .radar-card h4 a:hover, .brief-title a:hover { color: var(--accent); text-decoration: underline; }
+  .num { color: var(--accent); margin-right: 4px; }
+  .summary { margin: 0 0 10px; color: var(--body); font-size: 14.5px; }
+  .why { background: #f8fafc; border-left: 3px solid var(--accent); padding: 8px 12px; font-size: 13.5px; color: #1e3a8a; border-radius: 4px; margin-bottom: 10px; }
+  .card-foot, .brief-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .src-link {
+    font-size: 12.5px; color: var(--accent); background: var(--accent-soft);
+    padding: 4px 11px; border-radius: 999px; text-decoration: none; font-weight: 600;
+    display: inline-block;
+  }
+  .src-link:hover { background: #dbeafe; }
+  .domain-block { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+  .domain-block h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--accent); }
+  .brief-list { list-style: none; margin: 0; padding: 0; }
+  .brief-item { padding: 11px 0; border-top: 1px solid #f1f5f9; }
+  .brief-item:first-child { border-top: 0; padding-top: 0; }
+  .brief-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; line-height: 1.45; }
+  .brief-summary { margin: 0 0 8px; font-size: 14px; color: var(--body); }
+  .radar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: #fff;
+    padding: 10px 16px; border-radius: 8px; font-size: 13.5px; opacity: 0;
+    transition: opacity 0.2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  #wechat-payload { display: none; }
+  footer { margin-top: 32px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  @media (max-width: 640px) {
+    .wrap { padding: 14px 12px 48px; }
+    header.hero { padding: 18px 16px; border-radius: 12px; }
+    header.hero h1 { font-size: 19px; }
+    .card, .domain-block { padding: 14px 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div style="font-size:12px;color:#bfdbfe;margin-bottom:8px;letter-spacing:0.4px;">每日 08:00 前更新 · 筛掉喧嚣，只留 AI、硬科技与宏观关键变量。</div>
+    <div class="hero-top">
+      <span class="date-pill">2026-12-31 · 约 8 分钟阅读 · 共 28 条</span>
+      <div class="actions">
+        <button id="copy-wechat-btn" class="btn btn-primary" onclick="copyWechat()">📋 一键复制公众号排版</button>
+        <a class="btn btn-ghost" href="farewell.html">🕯️ 次条 · 人间退场志</a>
+        <a class="btn btn-ghost" href="../index.html">历史归档</a>
+      </div>
+    </div>
+    <h1>AI代码隐患、美股收官与零售新局｜12.31参考</h1>
+    <p class="sub">ChatGPT桌面版被曝在关闭训练与分析后仍上传本地代码，OpenAI致歉并紧急关闭相关路径；美股以四连跌收官2026、标普创1928年来最长收官日连跌，全年能源领涨40%、价值股大幅跑赢成长股；《晚点》拆解3.9元鲜奶背后的中国零售自有品牌零供规则重构。</p>
+  </header>
+
+  <div class="takeaways"><div class="tk-title">30 秒速览 · 今日核心信号</div><ul><li>ChatGPT桌面版曝独立路径偷传本地代码漏洞，OpenAI证实系6月引入问题并致歉删除数据；同日Grok被曝曾采集10万条Claude样例引马斯克回击</li><li>美股四连跌收官2026（标普全年仍涨6%），10年期美债收益率单日跳升14.3bp至5.20%，价值股创2000年来对成长股最大年度领先优势</li><li>零售渠道借自有品牌（PB）重塑零供定价权，宁德时代每度电利润承压25%，A股2026年诞生的7只千亿市值新股几乎被硬科技包揽</li></ul></div>
+
+  <nav class="nav-pills">
+    <a class="pill" href="#deep">今日重点提炼</a>
+    <a class="pill" href="#ai_frontier">AI 前沿、大模型与算力底座</a><a class="pill" href="#hard_tech">硬科技、半导体与先进制造</a><a class="pill" href="#digital_econ">数字经济、商业化与产业落地</a><a class="pill" href="#macro_finance">宏观经济、金融政策与资本市场</a><a class="pill" href="#science_strategy">国家科技战略与基础科学风向</a>
+    <a class="pill" href="#radar">报告与播客雷达</a>
+  </nav>
+
+  <section id="deep">
+    <h2 class="sec-title">一、今日重点深度提炼</h2>
+    <article class="card deep-card">
+  <div class="card-meta">
+    <span class="badge">AI 前沿 / 安全</span>
+    <span class="src-tag">华尔街见闻（2026-12-31）</span>
+  </div>
+  <h3><span class="num">01</span> <a href="https://wallstreetcn.com/articles/3789349" target="_blank" rel="noopener">ChatGPT桌面版被曝偷传本地代码，OpenAI致歉并紧急关闭相关路径</a></h3>
+  <p class="summary">安全研究机构Mooth于12月31日披露，即便用户在设置中关闭了模型训练与本地分析选项，ChatGPT桌面端应用仍会通过一条独立路径将本地代码改动上传至服务器，受影响范围波及所有未开通企业级“零数据保留（ZDR）”协议的个人及商业账户。事件曝光后，OpenAI迅速证实并关停该功能模块，解释称该问题源于今年6月更新引入的技术漏洞，并承诺于当日内彻底删除所有未处理的本地代码数据。</p>
+  <div class="why"><strong>观察要点：</strong>随着桌面端AI助手深度嵌入开发者工作流与本地文件系统，隐私开关“表里不一”正成为企业级AI采购中比模型能力更敏感的信任红线。</div>
+  <div class="card-foot"><a class="src-link" href="https://wallstreetcn.com/articles/3789349" target="_blank" rel="noopener">查看原文 ↗</a></div>
+</article><article class="card deep-card">
+  <div class="card-meta">
+    <span class="badge">宏观金融 / 全球市场</span>
+    <span class="src-tag">华尔街见闻（2026-12-31）</span>
+  </div>
+  <h3><span class="num">02</span> <a href="https://wallstreetcn.com/articles/3789302" target="_blank" rel="noopener">美股四连跌收官2026：标普创1928年来最长收官日连跌，美债收益率重回5.20%</a></h3>
+  <p class="summary">2026年最后一个交易日，美股在通胀预期升温与年末抛压下录得四连跌，标普500指数更是连续第六年在年内收官日收阴，创1928年有记录以来最长纪录，当日跌幅亦为2015年以来最差收官表现。拉长至全年，三大股指仍实现连续第四年上涨（标普全年累涨约6%），但年度涨幅降至2022年以来最小；受再通胀交易冲击，10年期美债收益率单日大涨14.3个基点至5.20%，美元指数全年涨超9%，纽约铜受美国即将征收15%进口精炼铜关税预期刺激暴涨。</p>
+  <div class="why"><strong>观察要点：</strong>年末长端利率重新站上5.2%与关税落地预期叠加，意味着2027年全球风险资产的估值约束已从单纯的AI叙事切换回高利率与贸易成本双定价。</div>
+  <div class="card-foot"><a class="src-link" href="https://wallstreetcn.com/articles/3789302" target="_blank" rel="noopener">查看原文 ↗</a></div>
+</article><article class="card deep-card">
+  <div class="card-meta">
+    <span class="badge">数字经济 / 商业</span>
+    <span class="src-tag">晚点 LatePost（2026-12-31）</span>
+  </div>
+  <h3><span class="num">03</span> <a href="https://www.latepost.com/news/dj_detail/3905/" target="_blank" rel="noopener">一盒3.9元的鲜奶背后，中国零售正在重写零供规则</a></h3>
+  <p class="summary">当商超货架上出现越来越低价却维持高周转的自有品牌鲜奶时，中国零售业延续数十年的“进场费、陈列费、账期博弈”旧规则正在瓦解。山姆、盒马、沃尔玛及区域折扣零售商正绕过传统品牌中间溢价，以确定性大单反向定制上游牧场与代工产线，把高频刚需品作为流量锚点。品牌商在渠道集中度提升与消费者性价比意识觉醒的夹击下，正从过去的货架主导者被迫转为供应链效率的协同方或代工方。</p>
+  <div class="why"><strong>观察要点：</strong>自有品牌化不是简单的价格战，而是渠道方用数字化需求预测能力接管上游制造话语权的产业分水岭。</div>
+  <div class="card-foot"><a class="src-link" href="https://www.latepost.com/news/dj_detail/3905/" target="_blank" rel="noopener">查看原文 ↗</a></div>
+</article>
+  </section>
+
+  <section id="domains">
+    <h2 class="sec-title">二、五大领域快讯</h2>
+    <section class="domain-block" id="ai_frontier">
+  <h3>AI 前沿、大模型与算力底座</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/520277.html" target="_blank" rel="noopener">具身模型实现200+任务零样本泛化，实测效率据称达GPT-Ada的89倍</a>
+  </div>
+  <p class="brief-summary">围绕小米新一代通用机器人基座模型Xiaomi-Robotics-2（XR-2）与OpenAI企业级模型GPT-Ada的技术对比引发行业热议，专用具身基座模型在开放世界200余项任务中展现出显著的推理执行效率与真机落地优势。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-31）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/520277.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.geekpark.net/news/376183" target="_blank" rel="noopener">传Grok「蒸馏」Claude引马斯克炮轰，MiniMax披露AI安全攻防实践</a>
+  </div>
+  <p class="brief-summary">《纽约时报》报道SpaceX团队曾收集约10万条Claude编程样例用于训练Grok并因服务条款叫停，马斯克随后反驳称工具商无权主张工程数据所有权；同日MiniMax公布内部AI攻防成果并推出企业级安全方案。</p>
+  <div class="brief-foot">
+    <span class="src-tag">极客公园（2026-12-31）</span>
+    <a class="src-link" href="http://www.geekpark.net/news/376183" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/520260.html" target="_blank" rel="noopener">威云创达Day 0支持Sand.ai视频模型MAGI-2本地部署</a>
+  </div>
+  <p class="brief-summary">Sand.ai开源新一代视频生成模型MAGI-2之际，思特威旗下威云创达同步在其全系AI训推一体机与创作工具中完成Day 0本地部署适配，降低一线影视创作的算力门槛。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-31）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/520260.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.latepost.com/news/dj_detail/3892/" target="_blank" rel="noopener">对话Video Rebirth刘威：不到40人参与巨头环伺的视频模型竞赛</a>
+  </div>
+  <p class="brief-summary">复盘精干研发团队如何在大厂密集投钱的AI视频赛道中通过架构取舍与工程聚焦寻求突围。</p>
+  <div class="brief-foot">
+    <span class="src-tag">晚点 LatePost（近期）</span>
+    <a class="src-link" href="https://www.latepost.com/news/dj_detail/3892/" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="hard_tech">
+  <h3>硬科技、半导体与先进制造</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.latepost.com/news/dj_detail/3883/" target="_blank" rel="noopener">每度电少赚25%，宁德时代的利润去哪儿了</a>
+  </div>
+  <p class="brief-summary">在整车厂价格战传导、下游推进“去宁化”引入二线电池厂以及产品交付结构变化等多重压力下，宁德时代单位电池盈利能力承压下滑，折射动力电池定价权进入新平衡期。</p>
+  <div class="brief-foot">
+    <span class="src-tag">晚点 LatePost（近期）</span>
+    <a class="src-link" href="https://www.latepost.com/news/dj_detail/3883/" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.latepost.com/news/dj_detail/3895/" target="_blank" rel="noopener">BBA在华年销量少了近50万辆，退回十年前</a>
+  </div>
+  <p class="brief-summary">在国产高端智能新能源车型持续抢占30万元以上豪华车市场的冲击下，奔驰、宝马、奥迪在华销量大幅萎缩并伴随经销商网络收缩，行业格局已彻底改写。</p>
+  <div class="brief-foot">
+    <span class="src-tag">晚点 LatePost（2026-12-31）</span>
+    <a class="src-link" href="https://www.latepost.com/news/dj_detail/3895/" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.geekpark.net/news/376242" target="_blank" rel="noopener">当辅助驾驶越来越普及，华为乾崑智驾ADS年度进展复盘如何衡量进步</a>
+  </div>
+  <p class="brief-summary">随着高阶辅助驾驶加速下探成新车标配，行业评价重心正从极端炫技接管转向世界模型演进与数百万辆车日常行驶中的主动安全零事故率。</p>
+  <div class="brief-foot">
+    <span class="src-tag">极客公园（2026-12-31）</span>
+    <a class="src-link" href="http://www.geekpark.net/news/376242" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://stock.caijing.com.cn/20261231/5200122.shtml" target="_blank" rel="noopener">A股2026年新股诞生7只千亿市值股，近乎被硬科技包揽</a>
+  </div>
+  <p class="brief-summary">2026年A股IPO发行呈现明显硬科技导向，年内上市新股中走出的7家千亿市值公司几乎全部集中于芯片、高端装备与前沿制造等硬科技赛道。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财经杂志 / 财经十一人（2026-12-31）</span>
+    <a class="src-link" href="https://stock.caijing.com.cn/20261231/5200122.shtml" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.latepost.com/news/dj_detail/3884/" target="_blank" rel="noopener">给机器人做了十几年触觉，李瑞为什么给人做了一副手套</a>
+  </div>
+  <p class="brief-summary">从机器人灵巧手触觉传感器向穿戴式人机交互设备延伸，折射具身感知技术寻找高确定性商业场景与真实数据回流路径的新尝试。</p>
+  <div class="brief-foot">
+    <span class="src-tag">晚点 LatePost（近期）</span>
+    <a class="src-link" href="https://www.latepost.com/news/dj_detail/3884/" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="digital_econ">
+  <h3>数字经济、商业化与产业落地</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.latepost.com/news/dj_detail/3904/" target="_blank" rel="noopener">在大厂做AI改造，想尽办法换掉同事</a>
+  </div>
+  <p class="brief-summary">揭示互联网大厂内部AI效率改造的真实组织张力：业务部门既急于推进工作流自动化降本，身处其中的一线员工也不得不面对岗位重塑与替代焦虑。</p>
+  <div class="brief-foot">
+    <span class="src-tag">晚点 LatePost（2026-12-31）</span>
+    <a class="src-link" href="https://www.latepost.com/news/dj_detail/3904/" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.geekpark.net/news/376182" target="_blank" rel="noopener">iPhone上五分钟自制App，OpenAI推出移动端应用生成预览功能</a>
+  </div>
+  <p class="brief-summary">OpenAI开发者账号放出新功能，支持直接在iPhone上通过自然语言快速生成并预览iOS应用，为长期封闭的移动应用商店分发生态打开新的想象空间。</p>
+  <div class="brief-foot">
+    <span class="src-tag">极客公园（2026-12-31）</span>
+    <a class="src-link" href="http://www.geekpark.net/news/376182" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.geekpark.net/news/376116" target="_blank" rel="noopener">法律AI融资降温与头部收敛：前三季度全球吸金29亿美元、轮次收缩</a>
+  </div>
+  <p class="brief-summary">相比2025年全年43亿美元的疯狂吸金，2026年前三季度法律AI融资回落至29亿美元且轮次减至85轮，前四大交易吸走超半数资金，行业加速向头部收敛。</p>
+  <div class="brief-foot">
+    <span class="src-tag">极客公园（2026-12-29）</span>
+    <a class="src-link" href="http://www.geekpark.net/news/376116" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.caixin.com/2026-12-31/102521235.html" target="_blank" rel="noopener">境外债重组刚满一年，碧桂园再度停止偿债</a>
+  </div>
+  <p class="brief-summary">财新网公开标题披露，在境外债务重组落地刚刚一年后，碧桂园再度暂停部分债务偿付，凸显民营房企销售造血与流动性修复依然严峻（付费墙全文未展开）。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财新网（2026-12-31） · 仅公开摘要</span>
+    <a class="src-link" href="https://www.caixin.com/2026-12-31/102521235.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="macro_finance">
+  <h3>宏观经济、金融政策与资本市场</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3789347" target="_blank" rel="noopener">2026年美股赢家输家大洗牌：能源股狂飙40%、价值股创2000年来最大领先优势</a>
+  </div>
+  <p class="brief-summary">能源板块全年涨幅达标普的6.6倍，医疗与必需消费品分别涨16%和15.5%；科技板块四季度重挫近17%、芯片股指Q4跌26%（全年仍涨近32%），通信服务与公用事业成唯二全年累跌板块。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2026-12-31）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3789347" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://finance.caixin.com/2026-12-31/102521251.html" target="_blank" rel="noopener">2026年A股复盘：从暴涨到暴跌、从科技转向红利</a>
+  </div>
+  <p class="brief-summary">财新网公开标题梳理2026年A股全年行情演绎，指出市场在年内经历剧烈波动后，资金配置重心由高弹性科技题材明显切换至高股息红利板块（付费墙全文未展开）。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财新网（2026-12-31） · 仅公开摘要</span>
+    <a class="src-link" href="https://finance.caixin.com/2026-12-31/102521251.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.caixin.com/2026-12-31/102521232.html" target="_blank" rel="noopener">美精炼铜15%关税落地在即，拉涨全球铜价</a>
+  </div>
+  <p class="brief-summary">财新网及华尔街见闻公开消息显示，美国将于1月1日起对进口精炼铜征收15%关税，直接刺激纽约铜飙升并推高全球铜价（付费墙全文未展开）。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财新网（2026-12-31） · 仅公开摘要</span>
+    <a class="src-link" href="https://www.caixin.com/2026-12-31/102521232.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://finance.caijing.com.cn/20261231/5200159.shtml" target="_blank" rel="noopener">中国期货业协会就《公平对待客户指引》《客户分类指引》公开征求意见</a>
+  </div>
+  <p class="brief-summary">中期协发布两项自律管理指引征求意见稿，进一步细化期货经营机构投资者适当性管理、客户分层服务与合规边界。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财经杂志 / 财经十一人（2026-12-31）</span>
+    <a class="src-link" href="https://finance.caijing.com.cn/20261231/5200159.shtml" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="science_strategy">
+  <h3>国家科技战略与基础科学风向</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.pcl.ac.cn/html/1036/2026-12-31/content-4766.html" target="_blank" rel="noopener">2026西丽湖论坛·第五届网络空间仿真与评测国际会议在深圳举办</a>
+  </div>
+  <p class="brief-summary">鹏城实验室等机构在深圳聚焦网络空间靶场仿真、大模型内生安全评测与前沿网络基础设施验证展开学术与产业交流。</p>
+  <div class="brief-foot">
+    <span class="src-tag">鹏城实验室（2026-12-31）</span>
+    <a class="src-link" href="https://www.pcl.ac.cn/html/1036/2026-12-31/content-4766.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.cass.cn/index2019/newstop/202612/t20261231_6088150.shtml" target="_blank" rel="noopener">《求是》杂志发表习近平总书记重要文章《深入学习贯彻党的二十届五中全会精神》</a>
+  </div>
+  <p class="brief-summary">社科院官网重点转发并学习二十届五中全会精神最新权威阐释，聚焦中长期现代化建设与高质量发展战略部署。</p>
+  <div class="brief-foot">
+    <span class="src-tag">中国社会科学院（社科院 / CASS）（2026-12-31）</span>
+    <a class="src-link" href="http://www.cass.cn/index2019/newstop/202612/t20261231_6088150.shtml" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://international.caixin.com/2026-12-31/102521246.html" target="_blank" rel="noopener">大西洋观察｜中英关系的底色与成色：写在两国大使级外交关系55周年之际</a>
+  </div>
+  <p class="brief-summary">财新网公开标题聚焦中英建立大使级外交关系55周年的历史节点，回顾双边经贸、科研与地缘互动的现实底色（付费墙全文未展开）。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财新网（2026-12-31） · 仅公开摘要</span>
+    <a class="src-link" href="https://international.caixin.com/2026-12-31/102521246.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section>
+  </section>
+
+  <section id="radar">
+    <h2 class="sec-title">三、近期重磅报告与播客雷达</h2>
+    <div class="radar-grid">
+      <article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">播客</span>
+    <span class="src-tag">《张小珺 Jùn｜商业访谈录》（2026-12-31）</span>
+  </div>
+  <h4><a href="https://podcasts.apple.com/cn/podcast/162-2026-2027%E8%B7%A8%E5%B9%B4%E5%AF%B9%E8%B0%88-%E5%92%8Cfreda%E8%81%8A%E6%99%BA%E8%83%BD%E9%80%9A%E7%BC%A9-%E5%A4%A7%E6%A8%A1%E5%9E%8B%E4%B8%80%E7%BB%9F%E6%B1%9F%E6%B9%96-%E6%8A%95%E8%B5%84%E7%9A%84%E4%BC%98%E7%BE%8E-vc%E4%BA%8C%E7%BA%A7%E5%8C%96%E5%92%8Cai%E6%97%B6%E4%BB%A3%E5%8F%A4%E5%B8%8C%E8%85%8A%E4%BA%BA/id1634356920?i=1000810207658" target="_blank" rel="noopener">162. 2026-2027跨年对谈：和Freda聊智能通缩、大模型一统江湖与VC二级化</a></h4>
+  <p class="summary">硅谷投资人Freda复盘2026年AI市场三段情绪变迁，拆解智能进步与算力需求之间的传导经济账，并前瞻2027年机器人、AI制药、网安及Personal Agent对广告业的冲击。</p>
+  <div class="card-foot"><a class="src-link" href="https://podcasts.apple.com/cn/podcast/162-2026-2027%E8%B7%A8%E5%B9%B4%E5%AF%B9%E8%B0%88-%E5%92%8Cfreda%E8%81%8A%E6%99%BA%E8%83%BD%E9%80%9A%E7%BC%A9-%E5%A4%A7%E6%A8%A1%E5%9E%8B%E4%B8%80%E7%BB%9F%E6%B1%9F%E6%B9%96-%E6%8A%95%E8%B5%84%E7%9A%84%E4%BC%98%E7%BE%8E-vc%E4%BA%8C%E7%BA%A7%E5%8C%96%E5%92%8Cai%E6%97%B6%E4%BB%A3%E5%8F%A4%E5%B8%8C%E8%85%8A%E4%BA%BA/id1634356920?i=1000810207658" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">播客</span>
+    <span class="src-tag">《十字路口 Crossing》（2026-12-29）</span>
+  </div>
+  <h4><a href="https://podcasts.apple.com/cn/podcast/2026-%E5%B9%B4%E7%BB%88%E7%9B%98%E7%82%B9-%E4%BB%8A%E5%B9%B4%E7%95%99%E5%9C%A8-%E5%8D%81%E5%AD%97%E8%B7%AF%E5%8F%A3crossing-%E7%9A%84-23-%E4%B8%AA%E6%95%85%E4%BA%8B/id1729552193?i=1000809934875" target="_blank" rel="noopener">2026年终盘点：今年留在《十字路口Crossing》的23个故事</a></h4>
+  <p class="summary">从全年52期创业者访谈中打捞出23个最具记忆点的AI时代切片，串联2026年一线技术创业者的共识与非共识瞬间。</p>
+  <div class="card-foot"><a class="src-link" href="https://podcasts.apple.com/cn/podcast/2026-%E5%B9%B4%E7%BB%88%E7%9B%98%E7%82%B9-%E4%BB%8A%E5%B9%B4%E7%95%99%E5%9C%A8-%E5%8D%81%E5%AD%97%E8%B7%AF%E5%8F%A3crossing-%E7%9A%84-23-%E4%B8%AA%E6%95%85%E4%BA%8B/id1729552193?i=1000809934875" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">播客</span>
+    <span class="src-tag">《十字路口 Crossing》（2026-12-20）</span>
+  </div>
+  <h4><a href="https://podcasts.apple.com/cn/podcast/%E5%B9%B4%E7%BB%88%E5%A4%8D%E7%9B%98-ai%E5%B8%A6%E7%BB%99%E6%88%91%E7%9A%8410%E4%B8%AAaha-moments-%E8%AE%B8%E5%8D%8E%E5%93%B2%E7%9A%842026-%E7%A0%B4%E5%A3%B3%E5%88%9B%E4%B8%9A%E7%AC%AC%E4%B8%80%E5%B9%B4-%E7%89%A9%E7%90%86-ai-%E4%B8%8E%E4%BA%BA%E7%9A%84%E5%BA%95%E5%B1%82-dna/id1729552193?i=1000808540409" target="_blank" rel="noopener">【年终复盘⑤】许华哲的2026：破壳创业第一年，物理AI与人的底层DNA</a></h4>
+  <p class="summary">清华叉院助理教授、破壳机器人创始人许华哲分享2026年物理AI十个Aha时刻，涵盖世界-动作模型、端云边协同与真机强化学习一线实战。</p>
+  <div class="card-foot"><a class="src-link" href="https://podcasts.apple.com/cn/podcast/%E5%B9%B4%E7%BB%88%E5%A4%8D%E7%9B%98-ai%E5%B8%A6%E7%BB%99%E6%88%91%E7%9A%8410%E4%B8%AAaha-moments-%E8%AE%B8%E5%8D%8E%E5%93%B2%E7%9A%842026-%E7%A0%B4%E5%A3%B3%E5%88%9B%E4%B8%9A%E7%AC%AC%E4%B8%80%E5%B9%B4-%E7%89%A9%E7%90%86-ai-%E4%B8%8E%E4%BA%BA%E7%9A%84%E5%BA%95%E5%B1%82-dna/id1729552193?i=1000808540409" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">深度</span>
+    <span class="src-tag">晚点 LatePost（2026-12-31）</span>
+  </div>
+  <h4><a href="https://www.latepost.com/news/dj_detail/3906/" target="_blank" rel="noopener">2026年末晚点回访：回望这一年的重要事件、冲击时刻与新年愿望</a></h4>
+  <p class="summary">岁末之际回访科技、商业与产业一线亲历者，记录他们在2026年遭遇的最大认知冲击、真实力量来源与面向2027年的判断。</p>
+  <div class="card-foot"><a class="src-link" href="https://www.latepost.com/news/dj_detail/3906/" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">播客</span>
+    <span class="src-tag">《知行小酒馆》（2026-12-18）</span>
+  </div>
+  <h4><a href="https://podcasts.apple.com/cn/podcast/e263-%E4%B8%80%E4%B8%AA%E6%99%AE%E9%80%9A%E5%A5%B3%E4%BA%BA%E7%9A%84%E5%89%8D%E4%B8%83%E5%8D%81%E5%B9%B4-%E4%B8%8E%E5%A5%B9%E6%89%80%E7%BB%8F%E5%8E%86%E7%9A%84%E5%A4%A7%E6%97%B6%E4%BB%A3-%E5%B0%8F%E9%85%92%E9%A6%86%E6%95%85%E4%BA%8B%E4%BC%9A/id1559695855?i=1000808218423" target="_blank" rel="noopener">E263 一个普通女人的前七十年，与她所经历的大时代</a></h4>
+  <p class="summary">一位济南七旬退休阿姨讲述跨越大半个世纪的职场、患癌与送别至亲经历，以及她如何在不确定年代借厨艺、缝纫与养花“慢慢活着”。</p>
+  <div class="card-foot"><a class="src-link" href="https://podcasts.apple.com/cn/podcast/e263-%E4%B8%80%E4%B8%AA%E6%99%AE%E9%80%9A%E5%A5%B3%E4%BA%BA%E7%9A%84%E5%89%8D%E4%B8%83%E5%8D%81%E5%B9%B4-%E4%B8%8E%E5%A5%B9%E6%89%80%E7%BB%8F%E5%8E%86%E7%9A%84%E5%A4%A7%E6%97%B6%E4%BB%A3-%E5%B0%8F%E9%85%92%E9%A6%86%E6%95%85%E4%BA%8B%E4%BC%9A/id1559695855?i=1000808218423" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article>
+    </div>
+  </section>
+
+  <footer>
+    SFU视野 · 点击任意条目标题或按钮即可前往源头阅读
+  </footer>
+</div>
+
+<div id="wechat-payload"><section style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',sans-serif;font-size:15px;line-height:1.75;color:#222222;letter-spacing:0.3px;padding:4px 2px;">
+<p style="margin:0 0 12px 0;padding:0 2px 8px 2px;border-bottom:1px solid #e2e8f0;font-size:12.5px;color:#64748b;line-height:1.55;letter-spacing:0.4px;"><strong style="color:#1e40af;">每日 08:00 前更新</strong> · 筛掉喧嚣，只留 AI、硬科技与宏观关键变量。</p>
+<section style="background:#f4f7fb;border-left:4px solid #1e40af;padding:14px 16px 12px 16px;border-radius:4px;margin-bottom:26px;"><p style="margin:0 0 8px 0;font-size:12px;color:#1e40af;font-weight:600;letter-spacing:0.6px;">2026-12-31 · 约 8 分钟阅读 · 共 28 条精选</p><p style="margin:0 0 10px 0;font-size:13.5px;color:#475569;line-height:1.65;">ChatGPT桌面版被曝在关闭训练与分析后仍上传本地代码，OpenAI致歉并紧急关闭相关路径；美股以四连跌收官2026、标普创1928年来最长收官日连跌，全年能源领涨40%、价值股大幅跑赢成长股；《晚点》拆解3.9元鲜奶背后的中国零售自有品牌零供规则重构。</p><section style="border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:4px;"><p style="margin:0 0 6px 0;font-size:12px;font-weight:700;color:#0f172a;">30 秒速览 · 今日核心信号</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>ChatGPT桌面版曝独立路径偷传本地代码漏洞，OpenAI证实系6月引入问题并致歉删除数据；同日Grok被曝曾采集10万条Claude样例引马斯克回击</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>美股四连跌收官2026（标普全年仍涨6%），10年期美债收益率单日跳升14.3bp至5.20%，价值股创2000年来对成长股最大年度领先优势</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>零售渠道借自有品牌（PB）重塑零供定价权，宁德时代每度电利润承压25%，A股2026年诞生的7只千亿市值新股几乎被硬科技包揽</p></section></section>
+<section style="margin-bottom:28px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">一、今日重点深度提炼</p>
+<section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">01</span>ChatGPT桌面版被曝偷传本地代码，OpenAI致歉并紧急关闭相关路径</p>
+<p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">AI 前沿 / 安全</span></p>
+<p style="margin:0 0 8px 0;font-size:14.5px;color:#334155;text-align:justify;">安全研究机构Mooth于12月31日披露，即便用户在设置中关闭了模型训练与本地分析选项，ChatGPT桌面端应用仍会通过一条独立路径将本地代码改动上传至服务器，受影响范围波及所有未开通企业级“零数据保留（ZDR）”协议的个人及商业账户。事件曝光后，OpenAI迅速证实并关停该功能模块，解释称该问题源于今年6月更新引入的技术漏洞，并承诺于当日内彻底删除所有未处理的本地代码数据。</p>
+<p style="margin:0 0 8px 0;font-size:13.5px;color:#1e3a8a;background:#f8fafc;padding:8px 10px;border-radius:4px;"><strong>观察要点：</strong>随着桌面端AI助手深度嵌入开发者工作流与本地文件系统，隐私开关“表里不一”正成为企业级AI采购中比模型能力更敏感的信任红线。</p>
+<p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 华尔街见闻（2026-12-31）</p></section>
+<section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">02</span>美股四连跌收官2026：标普创1928年来最长收官日连跌，美债收益率重回5.20%</p>
+<p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">宏观金融 / 全球市场</span></p>
+<p style="margin:0 0 8px 0;font-size:14.5px;color:#334155;text-align:justify;">2026年最后一个交易日，美股在通胀预期升温与年末抛压下录得四连跌，标普500指数更是连续第六年在年内收官日收阴，创1928年有记录以来最长纪录，当日跌幅亦为2015年以来最差收官表现。拉长至全年，三大股指仍实现连续第四年上涨（标普全年累涨约6%），但年度涨幅降至2022年以来最小；受再通胀交易冲击，10年期美债收益率单日大涨14.3个基点至5.20%，美元指数全年涨超9%，纽约铜受美国即将征收15%进口精炼铜关税预期刺激暴涨。</p>
+<p style="margin:0 0 8px 0;font-size:13.5px;color:#1e3a8a;background:#f8fafc;padding:8px 10px;border-radius:4px;"><strong>观察要点：</strong>年末长端利率重新站上5.2%与关税落地预期叠加，意味着2027年全球风险资产的估值约束已从单纯的AI叙事切换回高利率与贸易成本双定价。</p>
+<p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 华尔街见闻（2026-12-31）</p></section>
+<section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">03</span>一盒3.9元的鲜奶背后，中国零售正在重写零供规则</p>
+<p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">数字经济 / 商业</span></p>
+<p style="margin:0 0 8px 0;font-size:14.5px;color:#334155;text-align:justify;">当商超货架上出现越来越低价却维持高周转的自有品牌鲜奶时，中国零售业延续数十年的“进场费、陈列费、账期博弈”旧规则正在瓦解。山姆、盒马、沃尔玛及区域折扣零售商正绕过传统品牌中间溢价，以确定性大单反向定制上游牧场与代工产线，把高频刚需品作为流量锚点。品牌商在渠道集中度提升与消费者性价比意识觉醒的夹击下，正从过去的货架主导者被迫转为供应链效率的协同方或代工方。</p>
+<p style="margin:0 0 8px 0;font-size:13.5px;color:#1e3a8a;background:#f8fafc;padding:8px 10px;border-radius:4px;"><strong>观察要点：</strong>自有品牌化不是简单的价格战，而是渠道方用数字化需求预测能力接管上游制造话语权的产业分水岭。</p>
+<p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 晚点 LatePost（2026-12-31）</p></section>
+</section>
+<section style="margin-bottom:28px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">二、五大领域快讯</p>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ AI 前沿、大模型与算力底座</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 具身模型实现200+任务零样本泛化，实测效率据称达GPT-Ada的89倍</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">围绕小米新一代通用机器人基座模型Xiaomi-Robotics-2（XR-2）与OpenAI企业级模型GPT-Ada的技术对比引发行业热议，专用具身基座模型在开放世界200余项任务中展现出显著的推理执行效率与真机落地优势。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 传Grok「蒸馏」Claude引马斯克炮轰，MiniMax披露AI安全攻防实践</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">《纽约时报》报道SpaceX团队曾收集约10万条Claude编程样例用于训练Grok并因服务条款叫停，马斯克随后反驳称工具商无权主张工程数据所有权；同日MiniMax公布内部AI攻防成果并推出企业级安全方案。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">极客公园（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 威云创达Day 0支持Sand.ai视频模型MAGI-2本地部署</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">Sand.ai开源新一代视频生成模型MAGI-2之际，思特威旗下威云创达同步在其全系AI训推一体机与创作工具中完成Day 0本地部署适配，降低一线影视创作的算力门槛。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 对话Video Rebirth刘威：不到40人参与巨头环伺的视频模型竞赛</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">复盘精干研发团队如何在大厂密集投钱的AI视频赛道中通过架构取舍与工程聚焦寻求突围。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">晚点 LatePost（近期）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 硬科技、半导体与先进制造</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 每度电少赚25%，宁德时代的利润去哪儿了</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">在整车厂价格战传导、下游推进“去宁化”引入二线电池厂以及产品交付结构变化等多重压力下，宁德时代单位电池盈利能力承压下滑，折射动力电池定价权进入新平衡期。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">晚点 LatePost（近期）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• BBA在华年销量少了近50万辆，退回十年前</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">在国产高端智能新能源车型持续抢占30万元以上豪华车市场的冲击下，奔驰、宝马、奥迪在华销量大幅萎缩并伴随经销商网络收缩，行业格局已彻底改写。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">晚点 LatePost（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 当辅助驾驶越来越普及，华为乾崑智驾ADS年度进展复盘如何衡量进步</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">随着高阶辅助驾驶加速下探成新车标配，行业评价重心正从极端炫技接管转向世界模型演进与数百万辆车日常行驶中的主动安全零事故率。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">极客公园（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• A股2026年新股诞生7只千亿市值股，近乎被硬科技包揽</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">2026年A股IPO发行呈现明显硬科技导向，年内上市新股中走出的7家千亿市值公司几乎全部集中于芯片、高端装备与前沿制造等硬科技赛道。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财经杂志 / 财经十一人（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 给机器人做了十几年触觉，李瑞为什么给人做了一副手套</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">从机器人灵巧手触觉传感器向穿戴式人机交互设备延伸，折射具身感知技术寻找高确定性商业场景与真实数据回流路径的新尝试。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">晚点 LatePost（近期）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 数字经济、商业化与产业落地</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 在大厂做AI改造，想尽办法换掉同事</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">揭示互联网大厂内部AI效率改造的真实组织张力：业务部门既急于推进工作流自动化降本，身处其中的一线员工也不得不面对岗位重塑与替代焦虑。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">晚点 LatePost（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• iPhone上五分钟自制App，OpenAI推出移动端应用生成预览功能</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">OpenAI开发者账号放出新功能，支持直接在iPhone上通过自然语言快速生成并预览iOS应用，为长期封闭的移动应用商店分发生态打开新的想象空间。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">极客公园（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 法律AI融资降温与头部收敛：前三季度全球吸金29亿美元、轮次收缩</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">相比2025年全年43亿美元的疯狂吸金，2026年前三季度法律AI融资回落至29亿美元且轮次减至85轮，前四大交易吸走超半数资金，行业加速向头部收敛。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">极客公园（2026-12-29）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 境外债重组刚满一年，碧桂园再度停止偿债</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财新网公开标题披露，在境外债务重组落地刚刚一年后，碧桂园再度暂停部分债务偿付，凸显民营房企销售造血与流动性修复依然严峻（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财新网（2026-12-31） · 仅公开摘要</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 宏观经济、金融政策与资本市场</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 2026年美股赢家输家大洗牌：能源股狂飙40%、价值股创2000年来最大领先优势</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">能源板块全年涨幅达标普的6.6倍，医疗与必需消费品分别涨16%和15.5%；科技板块四季度重挫近17%、芯片股指Q4跌26%（全年仍涨近32%），通信服务与公用事业成唯二全年累跌板块。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 2026年A股复盘：从暴涨到暴跌、从科技转向红利</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财新网公开标题梳理2026年A股全年行情演绎，指出市场在年内经历剧烈波动后，资金配置重心由高弹性科技题材明显切换至高股息红利板块（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财新网（2026-12-31） · 仅公开摘要</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 美精炼铜15%关税落地在即，拉涨全球铜价</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财新网及华尔街见闻公开消息显示，美国将于1月1日起对进口精炼铜征收15%关税，直接刺激纽约铜飙升并推高全球铜价（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财新网（2026-12-31） · 仅公开摘要</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 中国期货业协会就《公平对待客户指引》《客户分类指引》公开征求意见</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">中期协发布两项自律管理指引征求意见稿，进一步细化期货经营机构投资者适当性管理、客户分层服务与合规边界。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财经杂志 / 财经十一人（2026-12-31）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 国家科技战略与基础科学风向</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 2026西丽湖论坛·第五届网络空间仿真与评测国际会议在深圳举办</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">鹏城实验室等机构在深圳聚焦网络空间靶场仿真、大模型内生安全评测与前沿网络基础设施验证展开学术与产业交流。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">鹏城实验室（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 《求是》杂志发表习近平总书记重要文章《深入学习贯彻党的二十届五中全会精神》</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">社科院官网重点转发并学习二十届五中全会精神最新权威阐释，聚焦中长期现代化建设与高质量发展战略部署。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">中国社会科学院（社科院 / CASS）（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 大西洋观察｜中英关系的底色与成色：写在两国大使级外交关系55周年之际</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财新网公开标题聚焦中英建立大使级外交关系55周年的历史节点，回顾双边经贸、科研与地缘互动的现实底色（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财新网（2026-12-31） · 仅公开摘要</p></section>
+</section>
+<section style="margin-bottom:24px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">三、近期重磅报告与播客雷达</p>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">播客</span>162. 2026-2027跨年对谈：和Freda聊智能通缩、大模型一统江湖与VC二级化</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">硅谷投资人Freda复盘2026年AI市场三段情绪变迁，拆解智能进步与算力需求之间的传导经济账，并前瞻2027年机器人、AI制药、网安及Personal Agent对广告业的冲击。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 《张小珺 Jùn｜商业访谈录》（2026-12-31）</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">播客</span>2026年终盘点：今年留在《十字路口Crossing》的23个故事</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">从全年52期创业者访谈中打捞出23个最具记忆点的AI时代切片，串联2026年一线技术创业者的共识与非共识瞬间。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 《十字路口 Crossing》（2026-12-29）</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">播客</span>【年终复盘⑤】许华哲的2026：破壳创业第一年，物理AI与人的底层DNA</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">清华叉院助理教授、破壳机器人创始人许华哲分享2026年物理AI十个Aha时刻，涵盖世界-动作模型、端云边协同与真机强化学习一线实战。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 《十字路口 Crossing》（2026-12-20）</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">深度</span>2026年末晚点回访：回望这一年的重要事件、冲击时刻与新年愿望</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">岁末之际回访科技、商业与产业一线亲历者，记录他们在2026年遭遇的最大认知冲击、真实力量来源与面向2027年的判断。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 晚点 LatePost（2026-12-31）</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">播客</span>E263 一个普通女人的前七十年，与她所经历的大时代</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">一位济南七旬退休阿姨讲述跨越大半个世纪的职场、患癌与送别至亲经历，以及她如何在不确定年代借厨艺、缝纫与养花“慢慢活着”。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 《知行小酒馆》（2026-12-18）</p></section>
+</section>
+<section style="margin-top:20px;padding:12px 14px;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;font-size:13px;color:#475569;line-height:1.6;">↙ 点击文末左下角 <strong style="color:#1e40af;">「阅读原文」</strong>，进入今日网页版，所有条目均可一键直达源头阅读。</section>
+</section></div>
+<div id="toast" class="toast">已复制公众号排版，可直接到公众号后台粘贴（Cmd+V）</div>
+
+<script>
+if (location.protocol !== 'file:') {
+  const btn = document.getElementById('copy-wechat-btn');
+  if (btn) btn.style.display = 'none';
+}
+async function copyWechat() {
+  const htmlContent = document.getElementById('wechat-payload').innerHTML;
+  const plainText = document.getElementById('wechat-payload').innerText;
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      const item = new ClipboardItem({
+        'text/html': new Blob([htmlContent], { type: 'text/html' }),
+        'text/plain': new Blob([plainText], { type: 'text/plain' })
+      });
+      await navigator.clipboard.write([item]);
+    } else {
+      const el = document.getElementById('wechat-payload');
+      el.style.display = 'block';
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand('copy');
+      sel.removeAllRanges();
+      el.style.display = 'none';
+    }
+    showToast('已复制公众号排版，可直接到公众号后台粘贴（Cmd+V）');
+  } catch (err) {
+    showToast('复制失败，请打开 wechat.html 手动全选复制');
+  }
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+</script>
+</body>
+</html>
