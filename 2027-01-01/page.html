@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grok 5登场、第三代擎天柱与韩国芯片狂飙｜01.01参考</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --body: #334155;
+    --muted: #64748b;
+    --accent: #1e40af;
+    --accent-soft: #eff6ff;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 18px 60px; }
+  header.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 18px;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .date-pill { font-size: 12.5px; color: #93c5fd; letter-spacing: 0.6px; font-weight: 600; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 0; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn-primary { background: #3b82f6; color: #fff; }
+  .btn-primary:hover { background: #2563eb; }
+  .btn-ghost { background: rgba(255,255,255,0.12); color: #e2e8f0; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+  header.hero h1 { margin: 12px 0 8px; font-size: 22px; line-height: 1.38; }
+  header.hero p.sub { margin: 0; color: #cbd5e1; font-size: 14px; }
+  .takeaways {
+    background: #ffffff; border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 18px;
+  }
+  .tk-title { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+  .takeaways ul { margin: 0; padding-left: 18px; color: var(--ink); font-size: 14px; }
+  .takeaways li { margin-bottom: 4px; }
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .pill {
+    background: var(--card); border: 1px solid var(--border); color: var(--body);
+    text-decoration: none; font-size: 12.5px; padding: 5px 11px; border-radius: 999px;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+  h2.sec-title {
+    font-size: 17.5px; margin: 26px 0 12px; padding-bottom: 7px;
+    border-bottom: 2px solid var(--accent); color: var(--ink);
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; margin-bottom: 14px;
+  }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .badge { background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .badge-muted { background: #f1f5f9; color: #475569; }
+  .src-tag { font-size: 12.5px; color: var(--muted); }
+  .deep-card h3, .radar-card h4 { margin: 0 0 8px; font-size: 16.5px; line-height: 1.45; }
+  .deep-card h3 a, .radar-card h4 a, .brief-title a { color: var(--ink); text-decoration: none; }
+  .deep-card h3 a:hover, .radar-card h4 a:hover, .brief-title a:hover { color: var(--accent); text-decoration: underline; }
+  .num { color: var(--accent); margin-right: 4px; }
+  .summary { margin: 0 0 10px; color: var(--body); font-size: 14.5px; }
+  .why { background: #f8fafc; border-left: 3px solid var(--accent); padding: 8px 12px; font-size: 13.5px; color: #1e3a8a; border-radius: 4px; margin-bottom: 10px; }
+  .card-foot, .brief-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .src-link {
+    font-size: 12.5px; color: var(--accent); background: var(--accent-soft);
+    padding: 4px 11px; border-radius: 999px; text-decoration: none; font-weight: 600;
+    display: inline-block;
+  }
+  .src-link:hover { background: #dbeafe; }
+  .domain-block { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+  .domain-block h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--accent); }
+  .brief-list { list-style: none; margin: 0; padding: 0; }
+  .brief-item { padding: 11px 0; border-top: 1px solid #f1f5f9; }
+  .brief-item:first-child { border-top: 0; padding-top: 0; }
+  .brief-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; line-height: 1.45; }
+  .brief-summary { margin: 0 0 8px; font-size: 14px; color: var(--body); }
+  .radar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: #fff;
+    padding: 10px 16px; border-radius: 8px; font-size: 13.5px; opacity: 0;
+    transition: opacity 0.2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  #wechat-payload { display: none; }
+  footer { margin-top: 32px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  @media (max-width: 640px) {
+    .wrap { padding: 14px 12px 48px; }
+    header.hero { padding: 18px 16px; border-radius: 12px; }
+    header.hero h1 { font-size: 19px; }
+    .card, .domain-block { padding: 14px 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div style="font-size:12px;color:#bfdbfe;margin-bottom:8px;letter-spacing:0.4px;">每日 08:00 前更新 · 筛掉喧嚣，只留 AI、硬科技与宏观关键变量。</div>
+    <div class="hero-top">
+      <span class="date-pill">2027-01-01 · 约 7 分钟阅读 · 共 25 条</span>
+      <div class="actions">
+        <button id="copy-wechat-btn" class="btn btn-primary" onclick="copyWechat()">📋 一键复制公众号排版</button>
+        <a class="btn btn-ghost" href="farewell.html">🕯️ 次条 · 人间退场志</a>
+        <a class="btn btn-ghost" href="../index.html">历史归档</a>
+      </div>
+    </div>
+    <h1>Grok 5登场、第三代擎天柱与韩国芯片狂飙｜01.01参考</h1>
+    <p class="sub">SpaceX发布22万张GPU训练而成的Grok 5 Beta并大幅压低推理成本；特斯拉跨年夜亮出纯视觉自主运行的第三代“擎天柱”人形机器人；韩国12月芯片出口暴涨258.5%至744.5亿美元，中国《金融法》与修订版《中国人民银行法》同日亮相。</p>
+  </header>
+
+  <div class="takeaways"><div class="tk-title">30 秒速览 · 今日核心信号</div><ul><li>SpaceX发布Grok 5 Beta（22万张英伟达GPU耗时11天训练、成本最低仅竞品三成），腾讯新年全员信要求所有核心业务站上AI最前线</li><li>特斯拉跨年夜实机演示纯视觉无遥控第三代“擎天柱”（Optimus Gen 3）；韩国12月半导体出口暴涨258.5%至744.5亿美元，创单一品类历史新高</li><li>《金融法》亮相、历时六年《中国人民银行法》完成修订；CAR-T“抗癌针”瑞基奥仑赛医保支付新标准落地（28.86万元，较上市初期降超七成）</li></ul></div>
+
+  <nav class="nav-pills">
+    <a class="pill" href="#deep">今日重点提炼</a>
+    <a class="pill" href="#ai_frontier">AI 前沿、大模型与算力底座</a><a class="pill" href="#hard_tech">硬科技、半导体与先进制造</a><a class="pill" href="#digital_econ">数字经济、商业化与产业落地</a><a class="pill" href="#macro_finance">宏观经济、金融政策与资本市场</a><a class="pill" href="#science_strategy">国家科技战略与基础科学风向</a>
+    <a class="pill" href="#radar">报告与播客雷达</a>
+  </nav>
+
+  <section id="deep">
+    <h2 class="sec-title">一、今日重点深度提炼</h2>
+    <article class="card deep-card">
+  <div class="card-meta">
+    <span class="badge">AI 前沿 / 大模型</span>
+    <span class="src-tag">华尔街见闻（2026-12-31）</span>
+  </div>
+  <h3><span class="num">01</span> <a href="https://wallstreetcn.com/articles/3789368" target="_blank" rel="noopener">SpaceX发布Grok 5 Beta：22万张GPU训练11天，任务成本最低仅竞品三成</a></h3>
+  <p class="summary">SpaceX正式向Ultra订阅用户及受邀测试者开放全新旗舰模型Grok 5 Beta，首次回复速度提升约60%。该模型动用22万张英伟达GPU耗时11天训练完成，主打复杂编码、工程、数学与科学推理，在可重复使用火箭制导控制、特斯拉固件测试及2.9万个智能体重建曼哈顿等硬核任务中刷新纪录，同时其任务执行成本最低仅为竞品的三成。科技投资人Gavin Baker评价，Grok 5的入局标志着2027年全球AI前沿正式迈入“四强争霸”格局。</p>
+  <div class="why"><strong>观察要点：</strong>当算力集群效率与工程化场景数据开始形成飞轮，头部大模型的决胜点正从通用闲聊转向高门槛工业仿真与极致的单位推理成本。</div>
+  <div class="card-foot"><a class="src-link" href="https://wallstreetcn.com/articles/3789368" target="_blank" rel="noopener">查看原文 ↗</a></div>
+</article><article class="card deep-card">
+  <div class="card-meta">
+    <span class="badge">硬科技 / 半导体</span>
+    <span class="src-tag">华尔街见闻（2026-12-31）</span>
+  </div>
+  <h3><span class="num">02</span> <a href="https://wallstreetcn.com/articles/3789369" target="_blank" rel="noopener">韩国12月出口翻倍、芯片飙升258.5%至744.5亿美元，央行上调2027增速至4.1%</a></h3>
+  <p class="summary">作为全球科技供应链“金丝雀”，韩国12月出口同比翻倍，其中半导体出口暴涨258.5%至744.5亿美元，首次以单一商品品类突破700亿美元大关，独占当月全部出口增量的近四分之三。拉长至2026全年，韩国总出口额达1.19万亿美元，芯片占比高达约45%。受益于AI算力与高带宽存储（HBM）超级周期带动，韩国央行已将2027年本国经济增长预期由2.9%大幅上调至4.1%。</p>
+  <div class="why"><strong>观察要点：</strong>即便二级市场AI科技股在四季度经历剧烈回调，实体供应链端的存储与先进芯片出货数据依然强劲，凸显资本预期与真实算力资本开支之间的短期错位。</div>
+  <div class="card-foot"><a class="src-link" href="https://wallstreetcn.com/articles/3789369" target="_blank" rel="noopener">查看原文 ↗</a></div>
+</article><article class="card deep-card">
+  <div class="card-meta">
+    <span class="badge">数字经济 / 生物医药</span>
+    <span class="src-tag">华尔街见闻（2026-12-31）</span>
+  </div>
+  <h3><span class="num">03</span> <a href="https://wallstreetcn.com/articles/3789371" target="_blank" rel="noopener">一针降价百万！CAR-T“抗癌针”瑞基奥仑赛医保支付新标准落地实施</a></h3>
+  <p class="summary">曾经动辄逾百万元一针的CAR-T细胞治疗药物正式跨过普惠门槛。纳入医保支付新标准的瑞基奥仑赛注射液确定医保支付标准为28.86万元，相较其上市初期129万元一针的定价降幅超过七成，并随新年节点落地实施。这一突破打破了高值基因与细胞疗法长期依赖商保与自费的商业化困局，为国内创新药企探索“以价换量+多元支付”树立了标杆样本。</p>
+  <div class="why"><strong>观察要点：</strong>高值前沿疗法进入医保支付体系，不仅大幅减轻重症家庭负担，更将倒逼细胞治疗行业在生产工艺自动化与制备降本上加速成熟。</div>
+  <div class="card-foot"><a class="src-link" href="https://wallstreetcn.com/articles/3789371" target="_blank" rel="noopener">查看原文 ↗</a></div>
+</article>
+  </section>
+
+  <section id="domains">
+    <h2 class="sec-title">二、五大领域快讯</h2>
+    <section class="domain-block" id="ai_frontier">
+  <h3>AI 前沿、大模型与算力底座</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.geekpark.net/news/376244" target="_blank" rel="noopener">腾讯新年全员信定调2027：所有核心业务站上AI最前线、开启新一轮创业</a>
+  </div>
+  <p class="brief-summary">马化腾、刘炽平及腾讯总办发布跨年全员信，强调不搞孤立的AI子公司，而是推动所有核心业务全面站在AI革命最前线，凝聚联合作战优势重启创业。</p>
+  <div class="brief-foot">
+    <span class="src-tag">极客公园（2027-01-01）</span>
+    <a class="src-link" href="http://www.geekpark.net/news/376244" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3789367" target="_blank" rel="noopener">Anthropic工程主管道歉：承认聊天与项目标题意外发送给反欺诈商Sift</a>
+  </div>
+  <p class="brief-summary">Claude官网披露部分用户聊天、项目与Artifact标题及少数移动端位置信息曾被误发至反欺诈服务商Sift，受影响时段最早可追溯至2024年6月，目前正修复并协同删除数据。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2026-12-31）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3789367" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/520348.html" target="_blank" rel="noopener">清华Nature封面团队推出时空稀疏视觉大模型XeeAGI，按需分配实时视觉算力</a>
+  </div>
+  <p class="brief-summary">针对实时视觉AI与具身智能Token消耗巨大的痛点，XeeAGI通过时间与空间差分机制打破均匀网格编码惯例，大幅压降实时视觉理解算力成本。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-31）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/520348.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/520306.html" target="_blank" rel="noopener">国际双榜SOTA：百曜科技发布RSI生命科学研发智能体Halo</a>
+  </div>
+  <p class="brief-summary">百曜科技面向生命科学研究机构及生物医药研发团队发布智能体Halo及内测特别版CellAura，在两项国际基准测试中刷新纪录。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-31）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/520306.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="hard_tech">
+  <h3>硬科技、半导体与先进制造</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3789360" target="_blank" rel="noopener">特斯拉跨年夜亮出第三代“擎天柱”（Optimus Gen 3），纯视觉自主踢球抬沙发</a>
+  </div>
+  <p class="brief-summary">特斯拉发布第三代擎天柱实机视频，演示无远程操控下踢足球、抬沙发与分拣杂货，肌腱式灵巧手设计引发行业热议，亦因动作过于流畅引发关于自主程度的讨论。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2026-12-31）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3789360" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/livenews/3224588" target="_blank" rel="noopener">商务部回应美《2026年网联汽车安全法案》成法：坚决反对并将适时公布反制措施</a>
+  </div>
+  <p class="brief-summary">针对特朗普签署《2026年网联汽车安全法案》对中国智能网联汽车供应链设限，中国商务部回应称其系典型单边保护主义，将坚决维护中国企业正当权益并适时反制。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2026-12-31）</span>
+    <a class="src-link" href="https://wallstreetcn.com/livenews/3224588" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/520317.html" target="_blank" rel="noopener">Manifold AI流形空间获超3亿元A1轮融资，构建国产“具身Astra”</a>
+  </div>
+  <p class="brief-summary">国产具身智能初创公司Manifold AI流形空间完成超3亿元A1轮融资，加速推进面向物理世界的通用具身基座模型研发。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-31）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/520317.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.geekpark.net/news/376172" target="_blank" rel="noopener">投降还是重生？2027年具身智能行业必须回答的7个问题</a>
+  </div>
+  <p class="brief-summary">复盘2026年四季度具身智能赛道的演示喧嚣与真实焦虑，拆解数据范式、本体成本与商业闭环等决定2027年行业生死的七大核心拷问。</p>
+  <div class="brief-foot">
+    <span class="src-tag">极客公园（2026-12-30）</span>
+    <a class="src-link" href="http://www.geekpark.net/news/376172" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="digital_econ">
+  <h3>数字经济、商业化与产业落地</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/520409.html" target="_blank" rel="noopener">亚历山大·王言论引热议：直指AI应用创业面临巨头全面挤压</a>
+  </div>
+  <p class="brief-summary">Scale AI创始人亚历山大·王有关基础模型巨头吞噬AI创业空间的尖锐表态登上热搜，再次激起业界关于独立AI应用护城河何在的激烈争论。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-31）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/520409.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/520322.html" target="_blank" rel="noopener">全球AI最野考场藏在B站：10后进入命题组、炸出顶尖模型厂商</a>
+  </div>
+  <p class="brief-summary">年轻创作者主导的非标准、生活化“野考场”测评正成为检验大模型真实体验的新标尺，倒逼头部厂商在传统刷榜之外直面大众盲测。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-31）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/520322.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/520392.html" target="_blank" rel="noopener">马未都谈AI短剧：中国大众审美三千年一直在由雅到俗</a>
+  </div>
+  <p class="brief-summary">从唐诗宋词、明清小说到当下爆发的AI短剧，探讨新技术如何持续降低内容生产门槛并重塑大众文娱消费形态。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-31）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/520392.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.latepost.com/news/dj_detail/3908/" target="_blank" rel="noopener">什么都不做就赢过大多数人</a>
+  </div>
+  <p class="brief-summary">聚焦技术浪潮中的决策反直觉：人们往往低估技术改造现实世界之难，同时低估其重构数字世界之快。</p>
+  <div class="brief-foot">
+    <span class="src-tag">晚点 LatePost（近期）</span>
+    <a class="src-link" href="https://www.latepost.com/news/dj_detail/3908/" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="macro_finance">
+  <h3>宏观经济、金融政策与资本市场</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://finance.caixin.com/2027-01-01/102521328.html" target="_blank" rel="noopener">强监管全覆盖、强化消费者保护：《金融法》正式亮相</a>
+  </div>
+  <p class="brief-summary">财新网公开标题披露，着眼于金融强监管全覆盖与金融消费者权益保护的《金融法》正式亮相，补齐顶层金融法治基础框架（付费墙全文未展开）。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财新网（2027-01-01） · 仅公开摘要</span>
+    <a class="src-link" href="https://finance.caixin.com/2027-01-01/102521328.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://finance.caixin.com/2027-01-01/102521323.html" target="_blank" rel="noopener">历时六年，《中国人民银行法》完成修订</a>
+  </div>
+  <p class="brief-summary">财新网公开标题披露，历经六年打磨，《中国人民银行法》正式完成修订，进一步明晰央行宏观审慎管理与现代货币政策框架职责（付费墙全文未展开）。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财新网（2027-01-01） · 仅公开摘要</span>
+    <a class="src-link" href="https://finance.caixin.com/2027-01-01/102521323.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3789365" target="_blank" rel="noopener">跌宕起伏的2026海外市场复盘：美元涨9%，黄金跌17%、白银跌39%、比特币跌44%</a>
+  </div>
+  <p class="brief-summary">伊朗战事引爆油价冲击、美联储重启加息与AI万亿融资账单主导2026年全球大类资产定价，标普全年涨6%但八个月收跌，SpaceX与Anthropic则刷新IPO纪录。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2026-12-31）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3789365" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://china.caixin.com/2027-01-01/102521287.html" target="_blank" rel="noopener">2026“伏虎”69人创新高，中交集团原董事长与原总经理同日被“双开”</a>
+  </div>
+  <p class="brief-summary">财新网公开标题统计显示，2026年全年查处中管干部69人创历史新高，58人领刑涉贿超82亿元；同日通报中交集团原董事长王彤宙、原总经理王海怀被“双开”（付费墙全文未展开）。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财新网（2027-01-01） · 仅公开摘要</span>
+    <a class="src-link" href="https://china.caixin.com/2027-01-01/102521287.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="science_strategy">
+  <h3>国家科技战略与基础科学风向</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://politics.caijing.com.cn/20270101/5200162.shtml" target="_blank" rel="noopener">国家主席习近平发表二〇二七年新年贺词</a>
+  </div>
+  <p class="brief-summary">在2027年新年伊始发表新年贺词，回顾2026年经济社会与科技创新重要进展，展望新一年高质量发展与民生愿景。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财经杂志 / 财经十一人（2027-01-01）</span>
+    <a class="src-link" href="https://politics.caijing.com.cn/20270101/5200162.shtml" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.cass.cn/index2019/newstop/202612/t20261231_6088232.shtml" target="_blank" rel="noopener">全国政协举行新年茶话会，凝聚中长期高质量发展共识</a>
+  </div>
+  <p class="brief-summary">全国政协在京举行新年茶话会，回顾全年经济社会与改革成绩，部署2027年科技自立自强与现代化建设重点方向。</p>
+  <div class="brief-foot">
+    <span class="src-tag">中国社会科学院（社科院 / CASS）（2026-12-31）</span>
+    <a class="src-link" href="http://www.cass.cn/index2019/newstop/202612/t20261231_6088232.shtml" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.casisd.cn/gzdt/202612/t20261203_8319631.html" target="_blank" rel="noopener">打造高水平智库学术期刊，服务国家科技战略决策</a>
+  </div>
+  <p class="brief-summary">中科院科技战略咨询研究院聚焦国家高端科技智库期刊建设与决策支撑机制升级展开专题研讨。</p>
+  <div class="brief-foot">
+    <span class="src-tag">中国科学院科技战略咨询研究院（CASISD）（2026-12-03）</span>
+    <a class="src-link" href="http://www.casisd.cn/gzdt/202612/t20261203_8319631.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section>
+  </section>
+
+  <section id="radar">
+    <h2 class="sec-title">三、近期重磅报告与播客雷达</h2>
+    <div class="radar-grid">
+      <article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">播客</span>
+    <span class="src-tag">《面基》（2026-12-28）</span>
+  </div>
+  <h4><a href="https://podcasts.apple.com/cn/podcast/%E7%A1%AE%E8%AE%A4%E6%84%9F%E4%B8%8E%E7%81%B5%E5%85%89%E4%B8%80%E9%97%AA/id1686741064?i=1000809774675" target="_blank" rel="noopener">确认感与灵光一闪（对谈《不在场》主播重轻）</a></h4>
+  <p class="summary">两位高口碑中文播客创作者坦诚对谈内容创作的“确认感”、表达洁癖、文本打磨方法论以及寻找灵光瞬间的长期积累。</p>
+  <div class="card-foot"><a class="src-link" href="https://podcasts.apple.com/cn/podcast/%E7%A1%AE%E8%AE%A4%E6%84%9F%E4%B8%8E%E7%81%B5%E5%85%89%E4%B8%80%E9%97%AA/id1686741064?i=1000809774675" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">投资观察</span>
+    <span class="src-tag">红杉汇（近期）</span>
+  </div>
+  <h4><a href="https://www.hongshan.com/article/%e5%9b%9e%e6%9c%9b%e5%b7%b4%e8%8f%b2%e7%89%b9%ef%bc%9a%e9%82%a3%e4%ba%9b%e7%a9%bf%e8%b6%8a%e5%91%a8%e6%9c%9f%e7%9a%84%e6%8a%95%e8%b5%84%e4%b8%8e%e4%ba%ba%e7%94%9f%e6%99%ba%e6%85%a7/" target="_blank" rel="noopener">回望巴菲特：那些穿越周期的投资与人生智慧</a></h4>
+  <p class="summary">在市场风格剧烈切换的新年节点，重温价值投资大师关于能力圈、安全边际与长期复利的底层常识。</p>
+  <div class="card-foot"><a class="src-link" href="https://www.hongshan.com/article/%e5%9b%9e%e6%9c%9b%e5%b7%b4%e8%8f%b2%e7%89%b9%ef%bc%9a%e9%82%a3%e4%ba%9b%e7%a9%bf%e8%b6%8a%e5%91%a8%e6%9c%9f%e7%9a%84%e6%8a%95%e8%b5%84%e4%b8%8e%e4%ba%ba%e7%94%9f%e6%99%ba%e6%85%a7/" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">行业观察</span>
+    <span class="src-tag">红杉汇（近期）</span>
+  </div>
+  <h4><a href="https://www.hongshan.com/article/%e4%b8%8d%e5%8f%aa%e4%b8%ba%e8%be%be%e4%ba%ba%e8%ae%be%e8%ae%a1%ef%bc%9a%e5%81%a5%e5%ba%b7%e6%b6%88%e8%b4%b9%e4%b8%8b%e4%b8%80%e6%ad%a5%ef%bc%8c%e5%a6%82%e4%bd%95%e8%b5%b0%e8%bf%9b%e7%9c%9f%e5%ae%9e/" target="_blank" rel="noopener">不只为达人设计：健康消费下一步，如何走进真实生活？</a></h4>
+  <p class="summary">剖析大健康与运动消费如何跳出核心发烧友圈层，向更广泛的日常刚需与家庭场景渗透。</p>
+  <div class="card-foot"><a class="src-link" href="https://www.hongshan.com/article/%e4%b8%8d%e5%8f%aa%e4%b8%ba%e8%be%be%e4%ba%ba%e8%ae%be%e8%ae%a1%ef%bc%9a%e5%81%a5%e5%ba%b7%e6%b6%88%e8%b4%b9%e4%b8%8b%e4%b8%80%e6%ad%a5%ef%bc%8c%e5%a6%82%e4%bd%95%e8%b5%b0%e8%bf%9b%e7%9c%9f%e5%ae%9e/" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article>
+    </div>
+  </section>
+
+  <footer>
+    SFU视野 · 点击任意条目标题或按钮即可前往源头阅读
+  </footer>
+</div>
+
+<div id="wechat-payload"><section style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',sans-serif;font-size:15px;line-height:1.75;color:#222222;letter-spacing:0.3px;padding:4px 2px;">
+<p style="margin:0 0 12px 0;padding:0 2px 8px 2px;border-bottom:1px solid #e2e8f0;font-size:12.5px;color:#64748b;line-height:1.55;letter-spacing:0.4px;"><strong style="color:#1e40af;">每日 08:00 前更新</strong> · 筛掉喧嚣，只留 AI、硬科技与宏观关键变量。</p>
+<section style="background:#f4f7fb;border-left:4px solid #1e40af;padding:14px 16px 12px 16px;border-radius:4px;margin-bottom:26px;"><p style="margin:0 0 8px 0;font-size:12px;color:#1e40af;font-weight:600;letter-spacing:0.6px;">2027-01-01 · 约 7 分钟阅读 · 共 25 条精选</p><p style="margin:0 0 10px 0;font-size:13.5px;color:#475569;line-height:1.65;">SpaceX发布22万张GPU训练而成的Grok 5 Beta并大幅压低推理成本；特斯拉跨年夜亮出纯视觉自主运行的第三代“擎天柱”人形机器人；韩国12月芯片出口暴涨258.5%至744.5亿美元，中国《金融法》与修订版《中国人民银行法》同日亮相。</p><section style="border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:4px;"><p style="margin:0 0 6px 0;font-size:12px;font-weight:700;color:#0f172a;">30 秒速览 · 今日核心信号</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>SpaceX发布Grok 5 Beta（22万张英伟达GPU耗时11天训练、成本最低仅竞品三成），腾讯新年全员信要求所有核心业务站上AI最前线</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>特斯拉跨年夜实机演示纯视觉无遥控第三代“擎天柱”（Optimus Gen 3）；韩国12月半导体出口暴涨258.5%至744.5亿美元，创单一品类历史新高</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>《金融法》亮相、历时六年《中国人民银行法》完成修订；CAR-T“抗癌针”瑞基奥仑赛医保支付新标准落地（28.86万元，较上市初期降超七成）</p></section></section>
+<section style="margin-bottom:28px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">一、今日重点深度提炼</p>
+<section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">01</span>SpaceX发布Grok 5 Beta：22万张GPU训练11天，任务成本最低仅竞品三成</p>
+<p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">AI 前沿 / 大模型</span></p>
+<p style="margin:0 0 8px 0;font-size:14.5px;color:#334155;text-align:justify;">SpaceX正式向Ultra订阅用户及受邀测试者开放全新旗舰模型Grok 5 Beta，首次回复速度提升约60%。该模型动用22万张英伟达GPU耗时11天训练完成，主打复杂编码、工程、数学与科学推理，在可重复使用火箭制导控制、特斯拉固件测试及2.9万个智能体重建曼哈顿等硬核任务中刷新纪录，同时其任务执行成本最低仅为竞品的三成。科技投资人Gavin Baker评价，Grok 5的入局标志着2027年全球AI前沿正式迈入“四强争霸”格局。</p>
+<p style="margin:0 0 8px 0;font-size:13.5px;color:#1e3a8a;background:#f8fafc;padding:8px 10px;border-radius:4px;"><strong>观察要点：</strong>当算力集群效率与工程化场景数据开始形成飞轮，头部大模型的决胜点正从通用闲聊转向高门槛工业仿真与极致的单位推理成本。</p>
+<p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 华尔街见闻（2026-12-31）</p></section>
+<section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">02</span>韩国12月出口翻倍、芯片飙升258.5%至744.5亿美元，央行上调2027增速至4.1%</p>
+<p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">硬科技 / 半导体</span></p>
+<p style="margin:0 0 8px 0;font-size:14.5px;color:#334155;text-align:justify;">作为全球科技供应链“金丝雀”，韩国12月出口同比翻倍，其中半导体出口暴涨258.5%至744.5亿美元，首次以单一商品品类突破700亿美元大关，独占当月全部出口增量的近四分之三。拉长至2026全年，韩国总出口额达1.19万亿美元，芯片占比高达约45%。受益于AI算力与高带宽存储（HBM）超级周期带动，韩国央行已将2027年本国经济增长预期由2.9%大幅上调至4.1%。</p>
+<p style="margin:0 0 8px 0;font-size:13.5px;color:#1e3a8a;background:#f8fafc;padding:8px 10px;border-radius:4px;"><strong>观察要点：</strong>即便二级市场AI科技股在四季度经历剧烈回调，实体供应链端的存储与先进芯片出货数据依然强劲，凸显资本预期与真实算力资本开支之间的短期错位。</p>
+<p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 华尔街见闻（2026-12-31）</p></section>
+<section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">03</span>一针降价百万！CAR-T“抗癌针”瑞基奥仑赛医保支付新标准落地实施</p>
+<p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">数字经济 / 生物医药</span></p>
+<p style="margin:0 0 8px 0;font-size:14.5px;color:#334155;text-align:justify;">曾经动辄逾百万元一针的CAR-T细胞治疗药物正式跨过普惠门槛。纳入医保支付新标准的瑞基奥仑赛注射液确定医保支付标准为28.86万元，相较其上市初期129万元一针的定价降幅超过七成，并随新年节点落地实施。这一突破打破了高值基因与细胞疗法长期依赖商保与自费的商业化困局，为国内创新药企探索“以价换量+多元支付”树立了标杆样本。</p>
+<p style="margin:0 0 8px 0;font-size:13.5px;color:#1e3a8a;background:#f8fafc;padding:8px 10px;border-radius:4px;"><strong>观察要点：</strong>高值前沿疗法进入医保支付体系，不仅大幅减轻重症家庭负担，更将倒逼细胞治疗行业在生产工艺自动化与制备降本上加速成熟。</p>
+<p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 华尔街见闻（2026-12-31）</p></section>
+</section>
+<section style="margin-bottom:28px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">二、五大领域快讯</p>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ AI 前沿、大模型与算力底座</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 腾讯新年全员信定调2027：所有核心业务站上AI最前线、开启新一轮创业</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">马化腾、刘炽平及腾讯总办发布跨年全员信，强调不搞孤立的AI子公司，而是推动所有核心业务全面站在AI革命最前线，凝聚联合作战优势重启创业。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">极客公园（2027-01-01）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• Anthropic工程主管道歉：承认聊天与项目标题意外发送给反欺诈商Sift</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">Claude官网披露部分用户聊天、项目与Artifact标题及少数移动端位置信息曾被误发至反欺诈服务商Sift，受影响时段最早可追溯至2024年6月，目前正修复并协同删除数据。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 清华Nature封面团队推出时空稀疏视觉大模型XeeAGI，按需分配实时视觉算力</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">针对实时视觉AI与具身智能Token消耗巨大的痛点，XeeAGI通过时间与空间差分机制打破均匀网格编码惯例，大幅压降实时视觉理解算力成本。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 国际双榜SOTA：百曜科技发布RSI生命科学研发智能体Halo</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">百曜科技面向生命科学研究机构及生物医药研发团队发布智能体Halo及内测特别版CellAura，在两项国际基准测试中刷新纪录。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-31）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 硬科技、半导体与先进制造</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 特斯拉跨年夜亮出第三代“擎天柱”（Optimus Gen 3），纯视觉自主踢球抬沙发</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">特斯拉发布第三代擎天柱实机视频，演示无远程操控下踢足球、抬沙发与分拣杂货，肌腱式灵巧手设计引发行业热议，亦因动作过于流畅引发关于自主程度的讨论。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 商务部回应美《2026年网联汽车安全法案》成法：坚决反对并将适时公布反制措施</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">针对特朗普签署《2026年网联汽车安全法案》对中国智能网联汽车供应链设限，中国商务部回应称其系典型单边保护主义，将坚决维护中国企业正当权益并适时反制。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• Manifold AI流形空间获超3亿元A1轮融资，构建国产“具身Astra”</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">国产具身智能初创公司Manifold AI流形空间完成超3亿元A1轮融资，加速推进面向物理世界的通用具身基座模型研发。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 投降还是重生？2027年具身智能行业必须回答的7个问题</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">复盘2026年四季度具身智能赛道的演示喧嚣与真实焦虑，拆解数据范式、本体成本与商业闭环等决定2027年行业生死的七大核心拷问。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">极客公园（2026-12-30）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 数字经济、商业化与产业落地</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 亚历山大·王言论引热议：直指AI应用创业面临巨头全面挤压</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">Scale AI创始人亚历山大·王有关基础模型巨头吞噬AI创业空间的尖锐表态登上热搜，再次激起业界关于独立AI应用护城河何在的激烈争论。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 全球AI最野考场藏在B站：10后进入命题组、炸出顶尖模型厂商</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">年轻创作者主导的非标准、生活化“野考场”测评正成为检验大模型真实体验的新标尺，倒逼头部厂商在传统刷榜之外直面大众盲测。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 马未都谈AI短剧：中国大众审美三千年一直在由雅到俗</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">从唐诗宋词、明清小说到当下爆发的AI短剧，探讨新技术如何持续降低内容生产门槛并重塑大众文娱消费形态。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 什么都不做就赢过大多数人</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">聚焦技术浪潮中的决策反直觉：人们往往低估技术改造现实世界之难，同时低估其重构数字世界之快。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">晚点 LatePost（近期）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 宏观经济、金融政策与资本市场</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 强监管全覆盖、强化消费者保护：《金融法》正式亮相</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财新网公开标题披露，着眼于金融强监管全覆盖与金融消费者权益保护的《金融法》正式亮相，补齐顶层金融法治基础框架（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财新网（2027-01-01） · 仅公开摘要</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 历时六年，《中国人民银行法》完成修订</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财新网公开标题披露，历经六年打磨，《中国人民银行法》正式完成修订，进一步明晰央行宏观审慎管理与现代货币政策框架职责（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财新网（2027-01-01） · 仅公开摘要</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 跌宕起伏的2026海外市场复盘：美元涨9%，黄金跌17%、白银跌39%、比特币跌44%</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">伊朗战事引爆油价冲击、美联储重启加息与AI万亿融资账单主导2026年全球大类资产定价，标普全年涨6%但八个月收跌，SpaceX与Anthropic则刷新IPO纪录。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 2026“伏虎”69人创新高，中交集团原董事长与原总经理同日被“双开”</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财新网公开标题统计显示，2026年全年查处中管干部69人创历史新高，58人领刑涉贿超82亿元；同日通报中交集团原董事长王彤宙、原总经理王海怀被“双开”（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财新网（2027-01-01） · 仅公开摘要</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 国家科技战略与基础科学风向</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 国家主席习近平发表二〇二七年新年贺词</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">在2027年新年伊始发表新年贺词，回顾2026年经济社会与科技创新重要进展，展望新一年高质量发展与民生愿景。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财经杂志 / 财经十一人（2027-01-01）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 全国政协举行新年茶话会，凝聚中长期高质量发展共识</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">全国政协在京举行新年茶话会，回顾全年经济社会与改革成绩，部署2027年科技自立自强与现代化建设重点方向。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">中国社会科学院（社科院 / CASS）（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 打造高水平智库学术期刊，服务国家科技战略决策</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">中科院科技战略咨询研究院聚焦国家高端科技智库期刊建设与决策支撑机制升级展开专题研讨。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">中国科学院科技战略咨询研究院（CASISD）（2026-12-03）</p></section>
+</section>
+<section style="margin-bottom:24px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">三、近期重磅报告与播客雷达</p>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">播客</span>确认感与灵光一闪（对谈《不在场》主播重轻）</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">两位高口碑中文播客创作者坦诚对谈内容创作的“确认感”、表达洁癖、文本打磨方法论以及寻找灵光瞬间的长期积累。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 《面基》（2026-12-28）</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">投资观察</span>回望巴菲特：那些穿越周期的投资与人生智慧</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">在市场风格剧烈切换的新年节点，重温价值投资大师关于能力圈、安全边际与长期复利的底层常识。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 红杉汇（近期）</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">行业观察</span>不只为达人设计：健康消费下一步，如何走进真实生活？</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">剖析大健康与运动消费如何跳出核心发烧友圈层，向更广泛的日常刚需与家庭场景渗透。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 红杉汇（近期）</p></section>
+</section>
+<section style="margin-top:20px;padding:12px 14px;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;font-size:13px;color:#475569;line-height:1.6;">↙ 点击文末左下角 <strong style="color:#1e40af;">「阅读原文」</strong>，进入今日网页版，所有条目均可一键直达源头阅读。</section>
+</section></div>
+<div id="toast" class="toast">已复制公众号排版，可直接到公众号后台粘贴（Cmd+V）</div>
+
+<script>
+if (location.protocol !== 'file:') {
+  const btn = document.getElementById('copy-wechat-btn');
+  if (btn) btn.style.display = 'none';
+}
+async function copyWechat() {
+  const htmlContent = document.getElementById('wechat-payload').innerHTML;
+  const plainText = document.getElementById('wechat-payload').innerText;
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      const item = new ClipboardItem({
+        'text/html': new Blob([htmlContent], { type: 'text/html' }),
+        'text/plain': new Blob([plainText], { type: 'text/plain' })
+      });
+      await navigator.clipboard.write([item]);
+    } else {
+      const el = document.getElementById('wechat-payload');
+      el.style.display = 'block';
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand('copy');
+      sel.removeAllRanges();
+      el.style.display = 'none';
+    }
+    showToast('已复制公众号排版，可直接到公众号后台粘贴（Cmd+V）');
+  } catch (err) {
+    showToast('复制失败，请打开 wechat.html 手动全选复制');
+  }
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+</script>
+</body>
+</html>
