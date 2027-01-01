@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>平头哥万卡集采、TPU分流与伊以互袭｜01.02参考</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --body: #334155;
+    --muted: #64748b;
+    --accent: #1e40af;
+    --accent-soft: #eff6ff;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 18px 60px; }
+  header.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 18px;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .date-pill { font-size: 12.5px; color: #93c5fd; letter-spacing: 0.6px; font-weight: 600; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 0; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn-primary { background: #3b82f6; color: #fff; }
+  .btn-primary:hover { background: #2563eb; }
+  .btn-ghost { background: rgba(255,255,255,0.12); color: #e2e8f0; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+  header.hero h1 { margin: 12px 0 8px; font-size: 22px; line-height: 1.38; }
+  header.hero p.sub { margin: 0; color: #cbd5e1; font-size: 14px; }
+  .takeaways {
+    background: #ffffff; border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 18px;
+  }
+  .tk-title { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+  .takeaways ul { margin: 0; padding-left: 18px; color: var(--ink); font-size: 14px; }
+  .takeaways li { margin-bottom: 4px; }
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .pill {
+    background: var(--card); border: 1px solid var(--border); color: var(--body);
+    text-decoration: none; font-size: 12.5px; padding: 5px 11px; border-radius: 999px;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+  h2.sec-title {
+    font-size: 17.5px; margin: 26px 0 12px; padding-bottom: 7px;
+    border-bottom: 2px solid var(--accent); color: var(--ink);
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; margin-bottom: 14px;
+  }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .badge { background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .badge-muted { background: #f1f5f9; color: #475569; }
+  .src-tag { font-size: 12.5px; color: var(--muted); }
+  .deep-card h3, .radar-card h4 { margin: 0 0 8px; font-size: 16.5px; line-height: 1.45; }
+  .deep-card h3 a, .radar-card h4 a, .brief-title a { color: var(--ink); text-decoration: none; }
+  .deep-card h3 a:hover, .radar-card h4 a:hover, .brief-title a:hover { color: var(--accent); text-decoration: underline; }
+  .num { color: var(--accent); margin-right: 4px; }
+  .summary { margin: 0 0 10px; color: var(--body); font-size: 14.5px; }
+  .why { background: #f8fafc; border-left: 3px solid var(--accent); padding: 8px 12px; font-size: 13.5px; color: #1e3a8a; border-radius: 4px; margin-bottom: 10px; }
+  .card-foot, .brief-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .src-link {
+    font-size: 12.5px; color: var(--accent); background: var(--accent-soft);
+    padding: 4px 11px; border-radius: 999px; text-decoration: none; font-weight: 600;
+    display: inline-block;
+  }
+  .src-link:hover { background: #dbeafe; }
+  .domain-block { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+  .domain-block h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--accent); }
+  .brief-list { list-style: none; margin: 0; padding: 0; }
+  .brief-item { padding: 11px 0; border-top: 1px solid #f1f5f9; }
+  .brief-item:first-child { border-top: 0; padding-top: 0; }
+  .brief-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; line-height: 1.45; }
+  .brief-summary { margin: 0 0 8px; font-size: 14px; color: var(--body); }
+  .radar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: #fff;
+    padding: 10px 16px; border-radius: 8px; font-size: 13.5px; opacity: 0;
+    transition: opacity 0.2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  #wechat-payload { display: none; }
+  footer { margin-top: 32px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  @media (max-width: 640px) {
+    .wrap { padding: 14px 12px 48px; }
+    header.hero { padding: 18px 16px; border-radius: 12px; }
+    header.hero h1 { font-size: 19px; }
+    .card, .domain-block { padding: 14px 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div style="font-size:12px;color:#bfdbfe;margin-bottom:8px;letter-spacing:0.4px;">每日 08:00 前更新 · 筛掉喧嚣，只留 AI、硬科技与宏观关键变量。</div>
+    <div class="hero-top">
+      <span class="date-pill">2027-01-02 · 约 7 分钟阅读 · 共 25 条</span>
+      <div class="actions">
+        <button id="copy-wechat-btn" class="btn btn-primary" onclick="copyWechat()">📋 一键复制公众号排版</button>
+        <a class="btn btn-ghost" href="farewell.html">🕯️ 次条 · 人间退场志</a>
+        <a class="btn btn-ghost" href="../index.html">历史归档</a>
+      </div>
+    </div>
+    <h1>平头哥万卡集采、TPU分流与伊以互袭｜01.02参考</h1>
+    <p class="sub">中国移动启动1.1万张平头哥加速卡集采并细化风液冷交付标准；Meta大举租用谷歌TPU引发英伟达订单替代争议；美以对伊朗展开新一轮大规模空袭后伊朗已向以色列发射导弹回击，美众院候任议长呼吁暂停先进AI模型开发。</p>
+  </header>
+
+  <div class="takeaways"><div class="tk-title">30 秒速览 · 今日核心信号</div><ul><li>中国移动启动平头哥八卡服务器集采资格预审（1375台、1.1万张加速卡），96GB风冷与144GB液冷并行并将调试改装责任压向整机厂</li><li>Meta大举租用谷歌TPU引发算力版图讨论，但尚无证据显示其削减英伟达GPU采购；美国众院候任议长杰弗里斯呼吁暂停先进AI模型开发</li><li>美以对伊朗发动新一轮大规模空袭后，以军监测到伊朗向以色列发射导弹回击、以色列全境拉响警报；美已有5州因网络攻击进入紧急状态</li></ul></div>
+
+  <nav class="nav-pills">
+    <a class="pill" href="#deep">今日重点提炼</a>
+    <a class="pill" href="#ai_frontier">AI 前沿、大模型与算力底座</a><a class="pill" href="#hard_tech">硬科技、半导体与先进制造</a><a class="pill" href="#digital_econ">数字经济、商业化与产业落地</a><a class="pill" href="#macro_finance">宏观经济、金融政策与资本市场</a><a class="pill" href="#science_strategy">国家科技战略与基础科学风向</a>
+    <a class="pill" href="#radar">报告与播客雷达</a>
+  </nav>
+
+  <section id="deep">
+    <h2 class="sec-title">一、今日重点深度提炼</h2>
+    <article class="card deep-card">
+  <div class="card-meta">
+    <span class="badge">硬科技 / 国产算力</span>
+    <span class="src-tag">华尔街见闻（2027-01-01）</span>
+  </div>
+  <h3><span class="num">01</span> <a href="https://wallstreetcn.com/articles/3789379" target="_blank" rel="noopener">中国移动万卡集采点名平头哥：1.1万张加速卡落地，交付责任压向整机厂</a></h3>
+  <p class="summary">中国移动正式启动平头哥八卡服务器集采资格预审，拟采购1375台整机、合计1.1万张加速卡，标志国产AI算力卡在运营商万卡级集群中进入规模化招标验证阶段。方案按96GB与144GB两档显存划分四种风冷、液冷及卡间互联配置，其中96GB风冷版互联带宽要求反而达到144GB版的四倍。与此同时，集采规则明确将多卡联调、液冷接口改装等工程交付责任压向整机厂商，历史服务器销售业绩在评分草案中最高占18分，头部整机厂的工程化壁垒进一步放大。</p>
+  <div class="why"><strong>观察要点：</strong>国产算力集采已从“能不能用”转向“大集群怎么稳定交付”，整机工程适配与互联带宽配置正取代单纯峰值算力成为中标关键。</div>
+  <div class="card-foot"><a class="src-link" href="https://wallstreetcn.com/articles/3789379" target="_blank" rel="noopener">查看原文 ↗</a></div>
+</article><article class="card deep-card">
+  <div class="card-meta">
+    <span class="badge">AI 前沿 / 算力底座</span>
+    <span class="src-tag">华尔街见闻（2027-01-01）</span>
+  </div>
+  <h3><span class="num">02</span> <a href="https://wallstreetcn.com/articles/3789380" target="_blank" rel="noopener">Meta租用谷歌TPU，真的替掉了英伟达订单吗？</a></h3>
+  <p class="summary">围绕Meta大举租用谷歌TPU算力，市场一度担忧英伟达核心大客户订单出现实质性流失。但现有供应链与采购线索显示，尚无证据表明Meta因引入TPU而取消、削减或推迟英伟达GPU采购；新租用的TPU算力究竟主要投入模型训练还是推理场景仍有待进一步确认。不过随着谷歌持续推进TPU对外商业化并补齐软件工具链短板，云厂商与模型巨头的算力采购正加速走向多源异构，英伟达面临的真正压力更多体现在新增需求份额争夺与大客户议价权变化上。</p>
+  <div class="why"><strong>观察要点：</strong>大厂异构算力并行并非零和替代，而是为了对冲单卡依赖与压降推理边际成本，自研ASIC与TPU的生态外溢正在重塑云算力定价逻辑。</div>
+  <div class="card-foot"><a class="src-link" href="https://wallstreetcn.com/articles/3789380" target="_blank" rel="noopener">查看原文 ↗</a></div>
+</article><article class="card deep-card">
+  <div class="card-meta">
+    <span class="badge">宏观金融 / 地缘政治</span>
+    <span class="src-tag">华尔街见闻（2027-01-02）</span>
+  </div>
+  <h3><span class="num">03</span> <a href="https://wallstreetcn.com/articles/3789384" target="_blank" rel="noopener">美以空袭伊朗触发导弹反击，以色列全境拉响警报、中东局势骤然升级</a></h3>
+  <p class="summary">新年伊始中东战火骤然升级。美以联合对伊朗境内多个目标展开新一轮大规模空袭，美国国会议员已接获军事打击通知；随后伊朗武装部队向敌方目标发射导弹回击，以色列军方证实监测到伊朗导弹来袭且以色列全境拉响防空警报。值得关注的是，特朗普跨年夜曾公开表态称对伊朗“没有迫在眉睫的行动”，但英国已提前宣布暂时撤离驻伊外交人员，巴基斯坦等五国外交官赴伊斡旋窗口亦被迫中断，国际油价、航运与全球开市避险情绪面临剧烈重定价。</p>
+  <div class="why"><strong>观察要点：</strong>开年地缘冲突超预期升级并进入直接互袭阶段，能源供给扰动与通胀反弹预期将直接考验新年全球央行利率路径与大类资产风险偏好。</div>
+  <div class="card-foot"><a class="src-link" href="https://wallstreetcn.com/articles/3789384" target="_blank" rel="noopener">查看原文 ↗</a></div>
+</article>
+  </section>
+
+  <section id="domains">
+    <h2 class="sec-title">二、五大领域快讯</h2>
+    <section class="domain-block" id="ai_frontier">
+  <h3>AI 前沿、大模型与算力底座</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3789381" target="_blank" rel="noopener">候任众议长杰弗里斯呼吁暂停先进AI模型开发，警示“AI泡沫”与失控风险</a>
+  </div>
+  <p class="brief-summary">美国众议院候任议长杰弗里斯罕见发出强硬信号，呼吁放慢并暂停先进AI模型开发，直至公众与人类安全被置于首位，并直言其正密切关注市场积聚的“AI泡沫”与失控行为事件。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2027-01-01）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3789381" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/520106.html" target="_blank" rel="noopener">高德发布具身仿真平台ABot-Sim 0，打通具身仿真训练全链路</a>
+  </div>
+  <p class="brief-summary">高德推出具身智能仿真平台ABot-Sim 0，打通高保真空间建模到策略迁移训练全链路，官方披露真机补拣货任务成功率超过90%。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-30）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/520106.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/520408.html" target="_blank" rel="noopener">具身大模型拓展跨行业作业边界，加速切入真实产业任务</a>
+  </div>
+  <p class="brief-summary">随着多模态感知与动作规划能力提升，具身大模型正从实验室演示走向商超补货、仓储作业及更多细分行业场景。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-31）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/520408.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.qbitai.com/2026/12/520088.html" target="_blank" rel="noopener">B站「AI无限竞技场」年度测评趋势：00后创作者占比超五成</a>
+  </div>
+  <p class="brief-summary">年度社区盲测显示，年轻创作者已占主导地位，贴近日常学习、娱乐与生活兴趣的非标准测评场景正取代传统跑分成为口碑分水岭。</p>
+  <div class="brief-foot">
+    <span class="src-tag">量子位（2026-12-30）</span>
+    <a class="src-link" href="https://www.qbitai.com/2026/12/520088.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="hard_tech">
+  <h3>硬科技、半导体与先进制造</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.caixin.com/2027-01-01/102521364.html" target="_blank" rel="noopener">特朗普签署网联汽车安全法案，对中国智能网联汽车关上大门</a>
+  </div>
+  <p class="brief-summary">财新网公开标题显示，美国总统特朗普签署《网联汽车安全法案》，围绕软硬件供应链安全进一步封堵中国汽车及关键零部件进入美国市场（付费墙全文未展开）。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财新网（2027-01-01） · 仅公开摘要</span>
+    <a class="src-link" href="https://www.caixin.com/2027-01-01/102521364.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="" target="_blank" rel="noopener">长电科技：江阴长电先进封装B2厂房火情后获批自1月1日起有序复产</a>
+  </div>
+  <p class="brief-summary">长电科技公告称，此前因屋顶火情停工的全资子公司江阴长电先进封装B2厂房已获当地应急管理局批准，于2027年1月1日起逐步有序恢复生产与客户交付。</p>
+  <div class="brief-foot">
+    <span class="src-tag">每日经济新闻 / 公开公告（2027-01-01）</span>
+    
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="" target="_blank" rel="noopener">美《2026年出口管制现代化法案》步入生效节点，约束延伸至设备维保</a>
+  </div>
+  <p class="brief-summary">该法案步入自动生效窗口，限制范围由高端芯片与光刻机扩大至存量设备原厂维保服务及云端远程算力访问，倒逼国内半导体设备与零部件自主替代提速。</p>
+  <div class="brief-foot">
+    <span class="src-tag">公开新闻综合（2027-01-01）</span>
+    
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3789377" target="_blank" rel="noopener">美国已有5个州因州政府系统遭网络攻击宣布进入紧急状态</a>
+  </div>
+  <p class="brief-summary">继马里兰、密苏里、堪萨斯与怀俄明四州后，弗吉尼亚州成为近三周来第5个宣布进入紧急状态的州；全美近40个州立失业救济系统遭攻击并部分暂停发放。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2027-01-01）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3789377" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="digital_econ">
+  <h3>数字经济、商业化与产业落地</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://industry.caijing.com.cn/20270101/5200221.shtml" target="_blank" rel="noopener">胖东来2026年累计销售额292.16亿元，同比增长24.16%</a>
+  </div>
+  <p class="brief-summary">线下零售寒意之中，区域商超标杆胖东来交出全年292.16亿元销售额成绩单，同比增长24.16%，继续验证精细化商品力与员工激励机制的韧性。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财经杂志 / 财经十一人（2027-01-01）</span>
+    <a class="src-link" href="https://industry.caijing.com.cn/20270101/5200221.shtml" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.iii.tsinghua.edu.cn/info/1242/5467.htm" target="_blank" rel="noopener">住建部等9部门推进城乡建设数字化与城市更新基础设施升级</a>
+  </div>
+  <p class="brief-summary">清华大学互联网产业研究院跟踪梳理九部门联合发文动向，聚焦新型城市基础设施建设与数字孪生、智能建造落地路径。</p>
+  <div class="brief-foot">
+    <span class="src-tag">清华大学互联网产业研究院（近期）</span>
+    <a class="src-link" href="https://www.iii.tsinghua.edu.cn/info/1242/5467.htm" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://www.hongshan.com/article/%e8%ae%a4%e8%af%86%e8%87%aa%e5%b7%b1%e7%9a%84%e4%ba%94%e7%a7%8d%e8%b4%a2%e5%af%8c%ef%bc%8c%e8%b7%b3%e5%87%ba%e7%84%a6%e8%99%91%e4%b8%8e%e5%86%85%e5%8d%b7/" target="_blank" rel="noopener">认识自己的五种财富，跳出年度周期里的焦虑与内卷</a>
+  </div>
+  <p class="brief-summary">在跨年复盘节点重新拆解时间、健康、人际关系与复利认知等五维“个人资产负债表”，探讨高波动环境下如何校准长期主义节奏。</p>
+  <div class="brief-foot">
+    <span class="src-tag">红杉汇（近期）</span>
+    <a class="src-link" href="https://www.hongshan.com/article/%e8%ae%a4%e8%af%86%e8%87%aa%e5%b7%b1%e7%9a%84%e4%ba%94%e7%a7%8d%e8%b4%a2%e5%af%8c%ef%bc%8c%e8%b7%b3%e5%87%ba%e7%84%a6%e8%99%91%e4%b8%8e%e5%86%85%e5%8d%b7/" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="macro_finance">
+  <h3>宏观经济、金融政策与资本市场</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://china.caixin.com/2027-01-01/102521349.html" target="_blank" rel="noopener">下周前瞻：刚果总统、冰岛总理访华；2027年国际消费电子展（CES）举办</a>
+  </div>
+  <p class="brief-summary">财新网公开标题披露新年第一周关键日程，高层外交访问与2027年国际消费电子展（CES）端侧AI及硬件新品发布将成为开年焦点（付费墙全文未展开）。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财新网（2027-01-01） · 仅公开摘要</span>
+    <a class="src-link" href="https://china.caixin.com/2027-01-01/102521349.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://finance.caijing.com.cn/20270101/5200179.shtml" target="_blank" rel="noopener">万亿新基收官2026：2027开年密集上新，被动指数成主力</a>
+  </div>
+  <p class="brief-summary">公募基金行业以万亿级新发规模收官2026年，开年档期产品密集排队发行，费率透明、风格清晰的被动指数基金继续担当发行主力。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财经杂志 / 财经十一人（2027-01-01）</span>
+    <a class="src-link" href="https://finance.caijing.com.cn/20270101/5200179.shtml" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://wallstreetcn.com/articles/3789382" target="_blank" rel="noopener">美四家情报机构致信国会：古巴无人机能力增强，暂不构成迫在眉睫威胁</a>
+  </div>
+  <p class="brief-summary">美情报界向国会简报古巴无人技术最新进展，承认其技术能力有所增强但项目现状尚难评估，并未将其定性为即刻安全威胁。</p>
+  <div class="brief-foot">
+    <span class="src-tag">华尔街见闻（2027-01-01）</span>
+    <a class="src-link" href="https://wallstreetcn.com/articles/3789382" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://companies.caixin.com/2027-01-01/102521284.html" target="_blank" rel="noopener">中交集团原董事长王彤宙、原总经理王海怀同日被“双开”</a>
+  </div>
+  <p class="brief-summary">财新网公开标题通报中央基建央企重磅反腐进展，中交集团原“一把手”与原总经理同日被宣布“双开”（付费墙全文未展开）。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财新网（2027-01-01） · 仅公开摘要</span>
+    <a class="src-link" href="https://companies.caixin.com/2027-01-01/102521284.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section><section class="domain-block" id="science_strategy">
+  <h3>国家科技战略与基础科学风向</h3>
+  <ul class="brief-list"><li class="brief-item">
+  <div class="brief-title">
+    <a href="http://www.cass.cn/index2019/newstop/202612/t20261231_6087949.shtml" target="_blank" rel="noopener">回望二〇二六年国内考察足迹：锚定高水平科技自立自强与现代化产业体系</a>
+  </div>
+  <p class="brief-summary">梳理过去一年各地调研释放的战略主线，明确新一年继续围绕因地制宜发展新质生产力、关键核心技术攻关与区域协调推进政策落地。</p>
+  <div class="brief-foot">
+    <span class="src-tag">中国社会科学院（社科院 / CASS）（2026-12-31）</span>
+    <a class="src-link" href="http://www.cass.cn/index2019/newstop/202612/t20261231_6087949.shtml" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="" target="_blank" rel="noopener">大摩与高盛跨年展望：2027年AI芯片融资规模或增135%至3500亿美元</a>
+  </div>
+  <p class="brief-summary">华尔街投行测算AI基建资本开支仍将向纵深推进，以GPU及半导体设备作为质押标的的结构化融资模式占比显著攀升。</p>
+  <div class="brief-foot">
+    <span class="src-tag">公开研报报道（2027-01-01）</span>
+    
+  </div>
+</li><li class="brief-item">
+  <div class="brief-title">
+    <a href="https://opinion.caixin.com/2026-12-31/102521163.html" target="_blank" rel="noopener">纪念谭秦东的另一种方式：废除损害商品声誉罪</a>
+  </div>
+  <p class="brief-summary">财新网评论栏目公开标题借舆论关注的当事人辞世重申法治议题，呼吁反思并推动废除“损害商品声誉罪”以保护正常公共监督（付费墙全文未展开）。</p>
+  <div class="brief-foot">
+    <span class="src-tag">财新网（2026-12-31） · 仅公开摘要</span>
+    <a class="src-link" href="https://opinion.caixin.com/2026-12-31/102521163.html" target="_blank" rel="noopener">前往源头 ↗</a>
+  </div>
+</li></ul>
+</section>
+  </section>
+
+  <section id="radar">
+    <h2 class="sec-title">三、近期重磅报告与播客雷达</h2>
+    <div class="radar-grid">
+      <article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">财经早餐</span>
+    <span class="src-tag">华尔街见闻（2027-01-02）</span>
+  </div>
+  <h4><a href="https://wallstreetcn.com/articles/3789378" target="_blank" rel="noopener">华尔街见闻早餐FM-Radio｜2027年1月2日</a></h4>
+  <p class="summary">五分钟速览新年第二日全球市场、地缘突变与科技算力核心脉络。</p>
+  <div class="card-foot"><a class="src-link" href="https://wallstreetcn.com/articles/3789378" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">深度评论</span>
+    <span class="src-tag">华尔街见闻（2026-12-31） · 仅公开摘要</span>
+  </div>
+  <h4><a href="https://wallstreetcn.com/member/articles/3789353" target="_blank" rel="noopener">AI先被当成了武器，生产力只是副产品</a></h4>
+  <p class="summary">华尔街见闻会员专栏公开标题提出反直觉视角：AI技术在商业生产力全面兑现之前，率先成为大国博弈与信息战的关键工具（付费墙全文未展开）。</p>
+  <div class="card-foot"><a class="src-link" href="https://wallstreetcn.com/member/articles/3789353" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">年度峰会</span>
+    <span class="src-tag">华尔街见闻（近期）</span>
+  </div>
+  <h4><a href="https://wallstreetcn.com/themes/1008392" target="_blank" rel="noopener">2027年经济、市场与AI将如何演变？Alpha峰会解读关键变量</a></h4>
+  <p class="summary">汇集宏观经济学家与一线科技投资人，围绕全球通胀粘性、AI商业变现拐点与地缘重塑展开跨年主题对谈。</p>
+  <div class="card-foot"><a class="src-link" href="https://wallstreetcn.com/themes/1008392" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article><article class="card radar-card">
+  <div class="card-meta">
+    <span class="badge badge-muted">智库文章</span>
+    <span class="src-tag">中国社会科学院（社科院 / CASS）（2026-12-30）</span>
+  </div>
+  <h4><a href="http://www.cass.cn/index2019/newstop/202612/t20261230_6087738.shtml" target="_blank" rel="noopener">引领的力量——中国作为负责任大国的历史主动与时代担当</a></h4>
+  <p class="summary">中国社科院发文阐述多极化变局下的全球治理主张、高水平对外开放与产业供应链合作路线图。</p>
+  <div class="card-foot"><a class="src-link" href="http://www.cass.cn/index2019/newstop/202612/t20261230_6087738.shtml" target="_blank" rel="noopener">直达源头 ↗</a></div>
+</article>
+    </div>
+  </section>
+
+  <footer>
+    SFU视野 · 点击任意条目标题或按钮即可前往源头阅读
+  </footer>
+</div>
+
+<div id="wechat-payload"><section style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',sans-serif;font-size:15px;line-height:1.75;color:#222222;letter-spacing:0.3px;padding:4px 2px;">
+<p style="margin:0 0 12px 0;padding:0 2px 8px 2px;border-bottom:1px solid #e2e8f0;font-size:12.5px;color:#64748b;line-height:1.55;letter-spacing:0.4px;"><strong style="color:#1e40af;">每日 08:00 前更新</strong> · 筛掉喧嚣，只留 AI、硬科技与宏观关键变量。</p>
+<section style="background:#f4f7fb;border-left:4px solid #1e40af;padding:14px 16px 12px 16px;border-radius:4px;margin-bottom:26px;"><p style="margin:0 0 8px 0;font-size:12px;color:#1e40af;font-weight:600;letter-spacing:0.6px;">2027-01-02 · 约 7 分钟阅读 · 共 25 条精选</p><p style="margin:0 0 10px 0;font-size:13.5px;color:#475569;line-height:1.65;">中国移动启动1.1万张平头哥加速卡集采并细化风液冷交付标准；Meta大举租用谷歌TPU引发英伟达订单替代争议；美以对伊朗展开新一轮大规模空袭后伊朗已向以色列发射导弹回击，美众院候任议长呼吁暂停先进AI模型开发。</p><section style="border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:4px;"><p style="margin:0 0 6px 0;font-size:12px;font-weight:700;color:#0f172a;">30 秒速览 · 今日核心信号</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>中国移动启动平头哥八卡服务器集采资格预审（1375台、1.1万张加速卡），96GB风冷与144GB液冷并行并将调试改装责任压向整机厂</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>Meta大举租用谷歌TPU引发算力版图讨论，但尚无证据显示其削减英伟达GPU采购；美国众院候任议长杰弗里斯呼吁暂停先进AI模型开发</p><p style="margin:0 0 6px 0;font-size:14px;color:#1e293b;line-height:1.6;"><span style="color:#1e40af;font-weight:700;margin-right:6px;">▪</span>美以对伊朗发动新一轮大规模空袭后，以军监测到伊朗向以色列发射导弹回击、以色列全境拉响警报；美已有5州因网络攻击进入紧急状态</p></section></section>
+<section style="margin-bottom:28px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">一、今日重点深度提炼</p>
+<section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">01</span>中国移动万卡集采点名平头哥：1.1万张加速卡落地，交付责任压向整机厂</p>
+<p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">硬科技 / 国产算力</span></p>
+<p style="margin:0 0 8px 0;font-size:14.5px;color:#334155;text-align:justify;">中国移动正式启动平头哥八卡服务器集采资格预审，拟采购1375台整机、合计1.1万张加速卡，标志国产AI算力卡在运营商万卡级集群中进入规模化招标验证阶段。方案按96GB与144GB两档显存划分四种风冷、液冷及卡间互联配置，其中96GB风冷版互联带宽要求反而达到144GB版的四倍。与此同时，集采规则明确将多卡联调、液冷接口改装等工程交付责任压向整机厂商，历史服务器销售业绩在评分草案中最高占18分，头部整机厂的工程化壁垒进一步放大。</p>
+<p style="margin:0 0 8px 0;font-size:13.5px;color:#1e3a8a;background:#f8fafc;padding:8px 10px;border-radius:4px;"><strong>观察要点：</strong>国产算力集采已从“能不能用”转向“大集群怎么稳定交付”，整机工程适配与互联带宽配置正取代单纯峰值算力成为中标关键。</p>
+<p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 华尔街见闻（2027-01-01）</p></section>
+<section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">02</span>Meta租用谷歌TPU，真的替掉了英伟达订单吗？</p>
+<p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">AI 前沿 / 算力底座</span></p>
+<p style="margin:0 0 8px 0;font-size:14.5px;color:#334155;text-align:justify;">围绕Meta大举租用谷歌TPU算力，市场一度担忧英伟达核心大客户订单出现实质性流失。但现有供应链与采购线索显示，尚无证据表明Meta因引入TPU而取消、削减或推迟英伟达GPU采购；新租用的TPU算力究竟主要投入模型训练还是推理场景仍有待进一步确认。不过随着谷歌持续推进TPU对外商业化并补齐软件工具链短板，云厂商与模型巨头的算力采购正加速走向多源异构，英伟达面临的真正压力更多体现在新增需求份额争夺与大客户议价权变化上。</p>
+<p style="margin:0 0 8px 0;font-size:13.5px;color:#1e3a8a;background:#f8fafc;padding:8px 10px;border-radius:4px;"><strong>观察要点：</strong>大厂异构算力并行并非零和替代，而是为了对冲单卡依赖与压降推理边际成本，自研ASIC与TPU的生态外溢正在重塑云算力定价逻辑。</p>
+<p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 华尔街见闻（2027-01-01）</p></section>
+<section style="margin-bottom:18px;padding:14px 14px 12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><p style="margin:0 0 8px 0;font-size:16px;font-weight:700;color:#0f172a;line-height:1.5;"><span style="color:#1e40af;margin-right:6px;">03</span>美以空袭伊朗触发导弹反击，以色列全境拉响警报、中东局势骤然升级</p>
+<p style="margin:0 0 8px 0;font-size:12px;color:#475569;"><span style="background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:3px;">宏观金融 / 地缘政治</span></p>
+<p style="margin:0 0 8px 0;font-size:14.5px;color:#334155;text-align:justify;">新年伊始中东战火骤然升级。美以联合对伊朗境内多个目标展开新一轮大规模空袭，美国国会议员已接获军事打击通知；随后伊朗武装部队向敌方目标发射导弹回击，以色列军方证实监测到伊朗导弹来袭且以色列全境拉响防空警报。值得关注的是，特朗普跨年夜曾公开表态称对伊朗“没有迫在眉睫的行动”，但英国已提前宣布暂时撤离驻伊外交人员，巴基斯坦等五国外交官赴伊斡旋窗口亦被迫中断，国际油价、航运与全球开市避险情绪面临剧烈重定价。</p>
+<p style="margin:0 0 8px 0;font-size:13.5px;color:#1e3a8a;background:#f8fafc;padding:8px 10px;border-radius:4px;"><strong>观察要点：</strong>开年地缘冲突超预期升级并进入直接互袭阶段，能源供给扰动与通胀反弹预期将直接考验新年全球央行利率路径与大类资产风险偏好。</p>
+<p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 华尔街见闻（2027-01-02）</p></section>
+</section>
+<section style="margin-bottom:28px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">二、五大领域快讯</p>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ AI 前沿、大模型与算力底座</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 候任众议长杰弗里斯呼吁暂停先进AI模型开发，警示“AI泡沫”与失控风险</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">美国众议院候任议长杰弗里斯罕见发出强硬信号，呼吁放慢并暂停先进AI模型开发，直至公众与人类安全被置于首位，并直言其正密切关注市场积聚的“AI泡沫”与失控行为事件。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2027-01-01）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 高德发布具身仿真平台ABot-Sim 0，打通具身仿真训练全链路</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">高德推出具身智能仿真平台ABot-Sim 0，打通高保真空间建模到策略迁移训练全链路，官方披露真机补拣货任务成功率超过90%。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-30）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 具身大模型拓展跨行业作业边界，加速切入真实产业任务</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">随着多模态感知与动作规划能力提升，具身大模型正从实验室演示走向商超补货、仓储作业及更多细分行业场景。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• B站「AI无限竞技场」年度测评趋势：00后创作者占比超五成</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">年度社区盲测显示，年轻创作者已占主导地位，贴近日常学习、娱乐与生活兴趣的非标准测评场景正取代传统跑分成为口碑分水岭。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">量子位（2026-12-30）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 硬科技、半导体与先进制造</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 特朗普签署网联汽车安全法案，对中国智能网联汽车关上大门</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财新网公开标题显示，美国总统特朗普签署《网联汽车安全法案》，围绕软硬件供应链安全进一步封堵中国汽车及关键零部件进入美国市场（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财新网（2027-01-01） · 仅公开摘要</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 长电科技：江阴长电先进封装B2厂房火情后获批自1月1日起有序复产</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">长电科技公告称，此前因屋顶火情停工的全资子公司江阴长电先进封装B2厂房已获当地应急管理局批准，于2027年1月1日起逐步有序恢复生产与客户交付。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">每日经济新闻 / 公开公告（2027-01-01）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 美《2026年出口管制现代化法案》步入生效节点，约束延伸至设备维保</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">该法案步入自动生效窗口，限制范围由高端芯片与光刻机扩大至存量设备原厂维保服务及云端远程算力访问，倒逼国内半导体设备与零部件自主替代提速。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">公开新闻综合（2027-01-01）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 美国已有5个州因州政府系统遭网络攻击宣布进入紧急状态</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">继马里兰、密苏里、堪萨斯与怀俄明四州后，弗吉尼亚州成为近三周来第5个宣布进入紧急状态的州；全美近40个州立失业救济系统遭攻击并部分暂停发放。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2027-01-01）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 数字经济、商业化与产业落地</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 胖东来2026年累计销售额292.16亿元，同比增长24.16%</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">线下零售寒意之中，区域商超标杆胖东来交出全年292.16亿元销售额成绩单，同比增长24.16%，继续验证精细化商品力与员工激励机制的韧性。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财经杂志 / 财经十一人（2027-01-01）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 住建部等9部门推进城乡建设数字化与城市更新基础设施升级</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">清华大学互联网产业研究院跟踪梳理九部门联合发文动向，聚焦新型城市基础设施建设与数字孪生、智能建造落地路径。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">清华大学互联网产业研究院（近期）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 认识自己的五种财富，跳出年度周期里的焦虑与内卷</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">在跨年复盘节点重新拆解时间、健康、人际关系与复利认知等五维“个人资产负债表”，探讨高波动环境下如何校准长期主义节奏。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">红杉汇（近期）</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 宏观经济、金融政策与资本市场</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 下周前瞻：刚果总统、冰岛总理访华；2027年国际消费电子展（CES）举办</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财新网公开标题披露新年第一周关键日程，高层外交访问与2027年国际消费电子展（CES）端侧AI及硬件新品发布将成为开年焦点（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财新网（2027-01-01） · 仅公开摘要</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 万亿新基收官2026：2027开年密集上新，被动指数成主力</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">公募基金行业以万亿级新发规模收官2026年，开年档期产品密集排队发行，费率透明、风格清晰的被动指数基金继续担当发行主力。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财经杂志 / 财经十一人（2027-01-01）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 美四家情报机构致信国会：古巴无人机能力增强，暂不构成迫在眉睫威胁</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">美情报界向国会简报古巴无人技术最新进展，承认其技术能力有所增强但项目现状尚难评估，并未将其定性为即刻安全威胁。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">华尔街见闻（2027-01-01）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 中交集团原董事长王彤宙、原总经理王海怀同日被“双开”</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财新网公开标题通报中央基建央企重磅反腐进展，中交集团原“一把手”与原总经理同日被宣布“双开”（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财新网（2027-01-01） · 仅公开摘要</p></section>
+<p style="margin:18px 0 10px 0;font-size:15px;font-weight:700;color:#1e40af;">▍ 国家科技战略与基础科学风向</p>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 回望二〇二六年国内考察足迹：锚定高水平科技自立自强与现代化产业体系</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">梳理过去一年各地调研释放的战略主线，明确新一年继续围绕因地制宜发展新质生产力、关键核心技术攻关与区域协调推进政策落地。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">中国社会科学院（社科院 / CASS）（2026-12-31）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 大摩与高盛跨年展望：2027年AI芯片融资规模或增135%至3500亿美元</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">华尔街投行测算AI基建资本开支仍将向纵深推进，以GPU及半导体设备作为质押标的的结构化融资模式占比显著攀升。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">公开研报报道（2027-01-01）</p></section>
+<section style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;"><p style="margin:0 0 4px 0;font-size:15px;font-weight:600;color:#0f172a;line-height:1.5;">• 纪念谭秦东的另一种方式：废除损害商品声誉罪</p><p style="margin:0 0 4px 0;font-size:14px;color:#334155;line-height:1.7;">财新网评论栏目公开标题借舆论关注的当事人辞世重申法治议题，呼吁反思并推动废除“损害商品声誉罪”以保护正常公共监督（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">财新网（2026-12-31） · 仅公开摘要</p></section>
+</section>
+<section style="margin-bottom:24px;"><p style="margin:0 0 14px 0;font-size:17px;font-weight:700;color:#0f172a;border-bottom:2px solid #1e40af;padding-bottom:6px;">三、近期重磅报告与播客雷达</p>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">财经早餐</span>华尔街见闻早餐FM-Radio｜2027年1月2日</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">五分钟速览新年第二日全球市场、地缘突变与科技算力核心脉络。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 华尔街见闻（2027-01-02）</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">深度评论</span>AI先被当成了武器，生产力只是副产品</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">华尔街见闻会员专栏公开标题提出反直觉视角：AI技术在商业生产力全面兑现之前，率先成为大国博弈与信息战的关键工具（付费墙全文未展开）。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 华尔街见闻（2026-12-31） · 仅公开摘要</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">年度峰会</span>2027年经济、市场与AI将如何演变？Alpha峰会解读关键变量</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">汇集宏观经济学家与一线科技投资人，围绕全球通胀粘性、AI商业变现拐点与地缘重塑展开跨年主题对谈。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 华尔街见闻（近期）</p></section>
+<section style="margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:4px;border-left:3px solid #64748b;"><p style="margin:0 0 4px 0;font-size:14.5px;font-weight:600;color:#0f172a;line-height:1.5;"><span style="font-size:11.5px;background:#e2e8f0;color:#334155;padding:1px 6px;border-radius:3px;margin-right:6px;">智库文章</span>引领的力量——中国作为负责任大国的历史主动与时代担当</p><p style="margin:0 0 4px 0;font-size:13.5px;color:#475569;line-height:1.65;">中国社科院发文阐述多极化变局下的全球治理主张、高水平对外开放与产业供应链合作路线图。</p><p style="margin:0;font-size:12px;color:#64748b;text-align:right;">—— 中国社会科学院（社科院 / CASS）（2026-12-30）</p></section>
+</section>
+<section style="margin-top:20px;padding:12px 14px;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;font-size:13px;color:#475569;line-height:1.6;">↙ 点击文末左下角 <strong style="color:#1e40af;">「阅读原文」</strong>，进入今日网页版，所有条目均可一键直达源头阅读。</section>
+</section></div>
+<div id="toast" class="toast">已复制公众号排版，可直接到公众号后台粘贴（Cmd+V）</div>
+
+<script>
+if (location.protocol !== 'file:') {
+  const btn = document.getElementById('copy-wechat-btn');
+  if (btn) btn.style.display = 'none';
+}
+async function copyWechat() {
+  const htmlContent = document.getElementById('wechat-payload').innerHTML;
+  const plainText = document.getElementById('wechat-payload').innerText;
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      const item = new ClipboardItem({
+        'text/html': new Blob([htmlContent], { type: 'text/html' }),
+        'text/plain': new Blob([plainText], { type: 'text/plain' })
+      });
+      await navigator.clipboard.write([item]);
+    } else {
+      const el = document.getElementById('wechat-payload');
+      el.style.display = 'block';
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand('copy');
+      sel.removeAllRanges();
+      el.style.display = 'none';
+    }
+    showToast('已复制公众号排版，可直接到公众号后台粘贴（Cmd+V）');
+  } catch (err) {
+    showToast('复制失败，请打开 wechat.html 手动全选复制');
+  }
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+</script>
+</body>
+</html>
